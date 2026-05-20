@@ -1,0 +1,20 @@
+[2026-05-10T15:17:47.736+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-10T15:17:47.778+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_quality_checks.generate_report scheduled__2026-05-09T00:00:00+00:00 [queued]>
+[2026-05-10T15:17:47.795+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_quality_checks.generate_report scheduled__2026-05-09T00:00:00+00:00 [queued]>
+[2026-05-10T15:17:47.797+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-05-10T15:17:47.814+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): generate_report> on 2026-05-09 00:00:00+00:00
+[2026-05-10T15:17:47.820+0000] {standard_task_runner.py:72} INFO - Started process 410 to run task
+[2026-05-10T15:17:47.823+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_quality_checks', 'generate_report', 'scheduled__2026-05-09T00:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/quality_check_dag.py', '--cfg-path', '/tmp/tmpzvv8t2dv']
+[2026-05-10T15:17:47.828+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask generate_report
+[2026-05-10T15:17:47.877+0000] {task_command.py:467} INFO - Running <TaskInstance: news_quality_checks.generate_report scheduled__2026-05-09T00:00:00+00:00 [running]> on host cc3b6b769ead
+[2026-05-10T15:17:48.116+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_quality_checks' AIRFLOW_CTX_TASK_ID='generate_report' AIRFLOW_CTX_EXECUTION_DATE='2026-05-09T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-09T00:00:00+00:00'
+[2026-05-10T15:17:48.118+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-10T15:17:53.175+0000] {checks.py:175} ERROR - Cannot run quality checks: no Silver data available
+[2026-05-10T15:17:53.206+0000] {report.py:46} INFO - Quality report saved: /opt/***/data/quality_reports/quality_report_20260510_151753.json
+[2026-05-10T15:17:53.208+0000] {report.py:47} INFO - Summary: 0/0 checks passed (0 failed)
+[2026-05-10T15:17:53.210+0000] {python.py:240} INFO - Done. Returned value was: {'generated_at': '2026-05-10T15:17:53.181121+00:00', 'summary': {'total_checks': 0, 'passed': 0, 'failed': 0, 'pass_rate': 'N/A'}, 'checks': []}
+[2026-05-10T15:17:53.235+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-10T15:17:53.237+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_quality_checks, task_id=generate_report, run_id=scheduled__2026-05-09T00:00:00+00:00, execution_date=20260509T000000, start_date=20260510T151747, end_date=20260510T151753
+[2026-05-10T15:17:53.308+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-10T15:17:53.496+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-10T15:17:53.500+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

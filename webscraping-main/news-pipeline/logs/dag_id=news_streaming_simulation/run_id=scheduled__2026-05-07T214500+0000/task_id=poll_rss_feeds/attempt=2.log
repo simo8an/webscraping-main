@@ -1,0 +1,442 @@
+[2026-05-07T22:05:15.979+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T22:05:16.072+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-07T21:45:00+00:00 [queued]>
+[2026-05-07T22:05:16.105+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-07T21:45:00+00:00 [queued]>
+[2026-05-07T22:05:16.109+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 2
+[2026-05-07T22:05:16.155+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): poll_rss_feeds> on 2026-05-07 21:45:00+00:00
+[2026-05-07T22:05:16.173+0000] {standard_task_runner.py:72} INFO - Started process 256 to run task
+[2026-05-07T22:05:16.183+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_streaming_simulation', 'poll_rss_feeds', 'scheduled__2026-05-07T21:45:00+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/streaming_dag.py', '--cfg-path', '/tmp/tmpx3gg06yr']
+[2026-05-07T22:05:16.192+0000] {standard_task_runner.py:105} INFO - Job 10: Subtask poll_rss_feeds
+[2026-05-07T22:05:16.351+0000] {task_command.py:467} INFO - Running <TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-07T21:45:00+00:00 [running]> on host 0efc5f0ea6d1
+[2026-05-07T22:05:16.616+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_streaming_simulation' AIRFLOW_CTX_TASK_ID='poll_rss_feeds' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T21:45:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T21:45:00+00:00'
+[2026-05-07T22:05:16.621+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-07T22:05:16.663+0000] {stream_ingest.py:64} INFO - Starting streaming ingestion...
+[2026-05-07T22:05:16.693+0000] {rss_reader.py:75} INFO - Reading BBC top_stories feed: https://feeds.bbci.co.uk/news/rss.xml
+[2026-05-07T22:05:17.195+0000] {rss_reader.py:77} INFO -   Found 30 articles
+[2026-05-07T22:05:17.198+0000] {rss_reader.py:75} INFO - Reading BBC world feed: https://feeds.bbci.co.uk/news/world/rss.xml
+[2026-05-07T22:05:17.491+0000] {rss_reader.py:77} INFO -   Found 38 articles
+[2026-05-07T22:05:17.495+0000] {rss_reader.py:75} INFO - Reading BBC technology feed: https://feeds.bbci.co.uk/news/technology/rss.xml
+[2026-05-07T22:05:17.791+0000] {rss_reader.py:77} INFO -   Found 21 articles
+[2026-05-07T22:05:17.794+0000] {rss_reader.py:75} INFO - Reading BBC science feed: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+[2026-05-07T22:05:18.031+0000] {rss_reader.py:77} INFO -   Found 42 articles
+[2026-05-07T22:05:18.033+0000] {rss_reader.py:75} INFO - Reading BBC business feed: https://feeds.bbci.co.uk/news/business/rss.xml
+[2026-05-07T22:05:18.238+0000] {rss_reader.py:77} INFO -   Found 50 articles
+[2026-05-07T22:05:18.241+0000] {rss_reader.py:75} INFO - Reading CNN top_stories feed: http://rss.cnn.com/rss/cnn_topstories.rss
+[2026-05-07T22:05:18.619+0000] {rss_reader.py:77} INFO -   Found 69 articles
+[2026-05-07T22:05:18.621+0000] {rss_reader.py:75} INFO - Reading CNN world feed: http://rss.cnn.com/rss/cnn_world.rss
+[2026-05-07T22:05:18.933+0000] {rss_reader.py:77} INFO -   Found 29 articles
+[2026-05-07T22:05:18.935+0000] {rss_reader.py:75} INFO - Reading CNN technology feed: http://rss.cnn.com/rss/cnn_tech.rss
+[2026-05-07T22:05:19.286+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-07T22:05:19.288+0000] {rss_reader.py:75} INFO - Reading CNN business feed: http://rss.cnn.com/rss/money_news_international.rss
+[2026-05-07T22:05:19.610+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-07T22:05:19.612+0000] {rss_reader.py:88} INFO - Total: 319, New: 319
+[2026-05-07T22:05:19.614+0000] {stream_ingest.py:77} INFO - Found 319 new articles
+[2026-05-07T22:05:20.182+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/6635a638-b36e-4662-bee5-89c0cdc8fda8.json
+[2026-05-07T22:05:20.487+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fcd5703f-07d3-46ee-a3e0-4e752ab11092.json
+[2026-05-07T22:05:20.786+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/9d81be52-cbac-44f3-ae69-b61e0f04562c.json
+[2026-05-07T22:05:21.099+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/8f13d219-e7a0-48a6-a198-14803929e6f7.json
+[2026-05-07T22:05:21.403+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/508ef807-465f-4e35-ad26-042997522a84.json
+[2026-05-07T22:05:21.704+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/7474a900-6762-4a8f-870b-c65588bd0df4.json
+[2026-05-07T22:05:22.013+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fe7e2463-2276-406f-a0b9-ca79cb16e441.json
+[2026-05-07T22:05:22.308+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e9939788-b102-4229-a8b6-fafe1114151a.json
+[2026-05-07T22:05:22.598+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/38865b8f-b39d-44d7-8723-e13dda28fe0f.json
+[2026-05-07T22:05:22.891+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e42c2f99-c059-4ac7-b03e-556c34e42f67.json
+[2026-05-07T22:05:23.179+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/532bd111-528b-43a4-acfb-e147b4ab2782.json
+[2026-05-07T22:05:23.475+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/41501412-c8b0-4f6d-9005-e19d1aa3df2a.json
+[2026-05-07T22:05:23.778+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f61d5e91-14f4-4203-a478-4037afb395aa.json
+[2026-05-07T22:05:24.095+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/7be24477-c27c-40a7-be1b-cf2f9045328f.json
+[2026-05-07T22:05:24.373+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/6ca855b0-8e85-41e5-b3b1-677ebda5c9b3.json
+[2026-05-07T22:05:24.885+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fdc52979-1b10-41cf-ae54-2ed1765fcd68.json
+[2026-05-07T22:05:25.412+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f8453172-f9c9-4ff3-b65c-c7a0865b8fc0.json
+[2026-05-07T22:05:25.717+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/b76c0d92-5a81-4446-8a03-f748a032d259.json
+[2026-05-07T22:05:26.058+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/9f4ce7e5-77e7-4c4d-a7b1-faad38ef6fec.json
+[2026-05-07T22:05:26.385+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/afea68d3-dfec-4efd-96bc-c4384e7d883d.json
+[2026-05-07T22:05:26.710+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/7eae85ae-b19d-4efc-88f5-c6d8a9bdc211.json
+[2026-05-07T22:05:27.027+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e2073cc2-1055-4966-8ac2-70a6c3f89c37.json
+[2026-05-07T22:05:27.428+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/b10986bf-9402-4331-b121-3bd20329374d.json
+[2026-05-07T22:05:27.830+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2fe8433e-9279-4b2d-8bbf-4c0006f0cbc2.json
+[2026-05-07T22:05:28.126+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e063f004-a09d-4c02-a4b4-c8792c041509.json
+[2026-05-07T22:05:29.332+0000] {network.py:40} INFO - Using requests library for http requests (alternative cloudscraper library is recommended for bypassing Cloudflare protection)
+[2026-05-07T22:05:29.372+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m002v46m?at_mid=LGSOf6Jgtl&at_campaign=McCartney_The_Hunt_for_the_Lost_Bass&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m002v46m&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=McCartney_The_Hunt_for_the_Lost_Bass&at_bbc_team=BBC: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:29.375+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m002v46m?at_mid=LGSOf6Jgtl&at_campaign=McCartney_The_Hunt_for_the_Lost_Bass&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m002v46m&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=McCartney_The_Hunt_for_the_Lost_Bass&at_bbc_team=BBC: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:05:29.693+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/209dda23-97d8-4fc0-b84a-067bdac663f9.json
+[2026-05-07T22:05:30.007+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/c95fdc93-272b-4998-b1bf-e7598ae351a7.json
+[2026-05-07T22:05:30.337+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e9962755-2dbd-45fd-92cb-7f292fd374a3.json
+[2026-05-07T22:05:30.785+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/715ae8f0-8d60-4fea-9758-6ab5c216a3e3.json
+[2026-05-07T22:05:31.089+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/7b520088-26f8-4f49-aed8-8c01ec2afc54.json
+[2026-05-07T22:05:31.393+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/bd227f43-273e-4fe1-85e3-cf82398da86b.json
+[2026-05-07T22:05:31.695+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/bc806abe-d983-4357-80cb-4517b5c7a411.json
+[2026-05-07T22:05:32.049+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f2b4770d-04ef-478c-84b7-f3ec104dc338.json
+[2026-05-07T22:05:32.581+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/48823ad7-7eb7-4e89-a9df-941812a5ecb0.json
+[2026-05-07T22:05:33.087+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/4d9f0fda-3622-4326-83f0-b144b0e19d49.json
+[2026-05-07T22:05:33.376+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/d62a34db-2345-426b-a7b5-eb14766f5fc6.json
+[2026-05-07T22:05:33.760+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/eaaaf026-2dfb-41c8-b960-7580a82797e5.json
+[2026-05-07T22:05:34.067+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/7c02f625-efc2-45ce-955c-990a85a903e2.json
+[2026-05-07T22:05:34.363+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/64ebbc99-20eb-4ccc-8cd9-212ee22c72e3.json
+[2026-05-07T22:05:34.639+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/dcdebeea-0da9-4d6c-a026-c3304ec0481f.json
+[2026-05-07T22:05:35.233+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/35439a3c-5368-4859-a3ed-5fdf44d70875.json
+[2026-05-07T22:05:35.768+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/5cae64aa-7760-4292-ab97-2c2af4468c13.json
+[2026-05-07T22:05:36.211+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0201eb96-37bb-4a0b-8ecb-cb2a0aeee56e.json
+[2026-05-07T22:05:36.517+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/99055a5d-e791-4b5b-9720-ce631e0c6746.json
+[2026-05-07T22:05:37.047+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/9660bb19-1b63-46b4-b975-7ec13b950de2.json
+[2026-05-07T22:05:37.796+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/c3102a83-9514-41f3-b18f-65ef6919bc7c.json
+[2026-05-07T22:05:38.322+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/286eea26-dc90-4d6a-b8b8-d5785e6e8053.json
+[2026-05-07T22:05:38.605+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/eb9cffd7-a216-46c7-9140-af898965b1e4.json
+[2026-05-07T22:05:39.142+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/a4ddd753-1d37-4d8d-a209-459f78b956e2.json
+[2026-05-07T22:05:39.613+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/88826cc3-d46c-4be5-aa81-52cc5cc78c2f.json
+[2026-05-07T22:05:40.128+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/b3f73b6d-e8f2-49f1-8133-fd51b5c7845a.json
+[2026-05-07T22:05:40.615+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/6316191f-896c-42b6-94d2-9ea78ec9889b.json
+[2026-05-07T22:05:41.043+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/d9a3c4f1-c06c-4bad-aea4-f7af6124e122.json
+[2026-05-07T22:05:41.356+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/77b865b9-04de-4a14-a3cf-82248626a325.json
+[2026-05-07T22:05:41.641+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/a292636f-a7b0-4bbf-a748-dc1b6af6bea6.json
+[2026-05-07T22:05:41.918+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0d6b5281-42d7-475d-85df-e3d731709dc4.json
+[2026-05-07T22:05:42.217+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f2adb060-c1a7-4a81-9b58-27716c74ba35.json
+[2026-05-07T22:05:42.659+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fffa1a31-d56d-4347-8930-6a6105180b47.json
+[2026-05-07T22:05:42.912+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/4d1aab34-17fe-4bdb-bbe1-b97ee23e356f.json
+[2026-05-07T22:05:43.162+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/88e1945f-df32-40d1-8b62-f66b7c038e1e.json
+[2026-05-07T22:05:43.846+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/19be4e4b-6b46-4a76-a41d-1d67add1e192.json
+[2026-05-07T22:05:44.102+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2859fc92-f880-418a-b02a-09f4728ebe6b.json
+[2026-05-07T22:05:44.361+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0b47a3ec-f2bb-4367-af65-be691d76cb87.json
+[2026-05-07T22:05:44.684+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/1d17e62e-3ab3-411e-bf9c-5a2acb45ba67.json
+[2026-05-07T22:05:45.024+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/a5d5a060-2716-4061-9f3e-dc254d77a7d2.json
+[2026-05-07T22:05:45.403+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/68c6f616-7356-4933-9be4-f01fdfe2b1aa.json
+[2026-05-07T22:05:45.659+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/4b546172-0414-4ab2-a2de-eb2490e78bc7.json
+[2026-05-07T22:05:45.893+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/30cae5c1-210f-4266-9e9a-eae982678f71.json
+[2026-05-07T22:05:46.128+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/3363328e-44b4-43e8-9c6e-026b3cd7f53c.json
+[2026-05-07T22:05:46.355+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/181356a9-af18-4c1a-be87-123feb0936e4.json
+[2026-05-07T22:05:46.605+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e7840a0b-c8ee-4a77-bca9-7103f07b0bfa.json
+[2026-05-07T22:05:46.860+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2b957a97-6d7f-4db6-aad2-1fbaace167b9.json
+[2026-05-07T22:05:47.170+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/c61a79aa-b83c-472b-b8d2-dded3d328671.json
+[2026-05-07T22:05:47.471+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/85043a9c-52b6-4b03-a75a-bdd897b3440d.json
+[2026-05-07T22:05:47.757+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/334992be-6151-4861-b8e6-74d9e2f6b968.json
+[2026-05-07T22:05:48.011+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ad3a158c-e16c-42f3-8edc-ccd05ae0d9f4.json
+[2026-05-07T22:05:48.242+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/31d771f3-58ea-426f-a01b-6f1bd4428a69.json
+[2026-05-07T22:05:48.470+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/00407bce-8f62-4872-b729-4582b37bc071.json
+[2026-05-07T22:05:48.858+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/9cd768f9-a3ac-44e8-9cec-f175c60fdaaa.json
+[2026-05-07T22:05:49.102+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/02c00e5b-3489-46c9-bfee-b14926a3a2c3.json
+[2026-05-07T22:05:49.409+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/sounds/play/w3ct8jxt?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (9 chars): 'Tech Life'"]
+[2026-05-07T22:05:49.898+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/sounds/play/w3ct8jxs?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (9 chars): 'Tech Life'"]
+[2026-05-07T22:05:50.200+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/sounds/play/w3ct8jxr?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (9 chars): 'Tech Life'"]
+[2026-05-07T22:05:50.617+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/sounds/play/w3ct8jxq?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (9 chars): 'Tech Life'"]
+[2026-05-07T22:05:51.042+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m002w3sl?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:51.043+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m002w3sl?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (8 chars): 'Tech Now'", 'Content is missing or not a string']
+[2026-05-07T22:05:51.540+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m002tvm7?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:51.542+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m002tvm7?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (8 chars): 'Tech Now'", 'Content is missing or not a string']
+[2026-05-07T22:05:52.018+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m002tkdv?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:52.019+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m002tkdv?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (8 chars): 'Tech Now'", 'Content is missing or not a string']
+[2026-05-07T22:05:52.306+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m002t71c?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:52.308+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m002t71c?at_medium=RSS&at_campaign=rss: validation failed - ["Title too short (8 chars): 'Tech Now'", 'Content is missing or not a string']
+[2026-05-07T22:05:52.548+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/16481ac4-6498-4566-bc9b-64a831543640.json
+[2026-05-07T22:05:52.941+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/78c80ff6-e7ab-49d7-9171-04dd0dd3cd97.json
+[2026-05-07T22:05:53.132+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.com/news/videos/c3d2e581k7do?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:53.134+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.com/news/videos/c3d2e581k7do?at_medium=RSS&at_campaign=rss: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:05:53.411+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ef6f1b40-1364-4b5d-9b8b-90d43972d63e.json
+[2026-05-07T22:05:53.644+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/36fedda4-22e2-4e6a-b10e-29d9be064fae.json
+[2026-05-07T22:05:53.885+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/1349edb4-3e92-4240-8083-1e05643836cd.json
+[2026-05-07T22:05:54.120+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/74de7ab4-602f-4fb0-a5d0-c3bfbf6a082b.json
+[2026-05-07T22:05:54.597+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/3f3bef97-2afb-44f1-bbfc-251ba96e429f.json
+[2026-05-07T22:05:55.089+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/782f290e-d131-4215-bbdb-1f2a72f8df0a.json
+[2026-05-07T22:05:55.352+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/12d17924-3454-4cc7-be36-85b86f83f81c.json
+[2026-05-07T22:05:55.592+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/66a2aedc-455b-4a96-a11b-772e83452cdb.json
+[2026-05-07T22:05:55.827+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/46d1727e-02a5-4c41-8ac1-29b7f91bfefd.json
+[2026-05-07T22:05:56.062+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0046ebf3-e746-4cf5-9a2a-33e8fe4ea4e7.json
+[2026-05-07T22:05:56.297+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/50a0a1cb-b72d-4428-9265-7f689a16ce5c.json
+[2026-05-07T22:05:56.543+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/d00a1745-4169-40e9-a73a-07373c1b66ff.json
+[2026-05-07T22:05:56.734+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.com/news/videos/cn9pvge9g80o?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:56.736+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.com/news/videos/cn9pvge9g80o?at_medium=RSS&at_campaign=rss: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:05:56.962+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/540feddb-f68e-4046-93f8-b01a65b0c455.json
+[2026-05-07T22:05:57.209+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/539d5846-1ab7-4663-9275-127f6dd90d87.json
+[2026-05-07T22:05:57.395+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.com/news/videos/c4g9p39wq91o?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:05:57.397+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.com/news/videos/c4g9p39wq91o?at_medium=RSS&at_campaign=rss: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:05:57.666+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/70e5b945-9efe-4635-92f4-df01082f1d4c.json
+[2026-05-07T22:05:58.090+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/d381225f-2c6a-4485-bbd7-02bd524dd26b.json
+[2026-05-07T22:05:58.328+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/558b1634-c020-4df1-932b-9898d0012de8.json
+[2026-05-07T22:05:58.559+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/64f61e5c-31b5-4105-bbbf-41111a71f7e8.json
+[2026-05-07T22:05:58.783+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/bce0eed7-a6c5-4bae-a2a2-d6c35bfbb1c3.json
+[2026-05-07T22:05:59.029+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/354a27e7-7e5f-4495-a825-90e7cd6c086a.json
+[2026-05-07T22:05:59.471+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/5e2f21bc-97e3-4b13-96f0-13f9f89744b6.json
+[2026-05-07T22:05:59.972+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/54aaf3be-2bf6-4ef5-b013-ecdc300ebc65.json
+[2026-05-07T22:06:00.214+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/50023d11-89c8-498b-9f78-c78dbd4dd9da.json
+[2026-05-07T22:06:00.457+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/210d0a5a-1cc5-441f-a9be-a746457772d2.json
+[2026-05-07T22:06:00.674+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/69eac521-c56e-4737-aeb2-f6b55623fc7a.json
+[2026-05-07T22:06:00.930+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/804cc033-78eb-4e4a-86a1-f08a3476c7db.json
+[2026-05-07T22:06:01.148+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/44a2853d-f1c3-4bfd-aa06-9187d1e51ffa.json
+[2026-05-07T22:06:01.712+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/daa9163b-08a9-4a2e-8e4e-dca81806c016.json
+[2026-05-07T22:06:02.089+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0cf31c92-1364-46c8-93c1-cb714f70eb9a.json
+[2026-05-07T22:06:02.386+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f3b3dcc9-95a1-4116-8f54-52a51bfbdd41.json
+[2026-05-07T22:06:02.712+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/90292213-96c2-4e72-8537-1eef912687c8.json
+[2026-05-07T22:06:03.031+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/aaaf5304-7068-4871-8b89-087f7ffebdd7.json
+[2026-05-07T22:06:03.502+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/309997c2-357b-4d1b-b19e-f27c74670df4.json
+[2026-05-07T22:06:03.815+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ef04d50c-3e22-45ec-9ba0-832211e99808.json
+[2026-05-07T22:06:04.132+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/994f38a0-979d-4446-8686-8e3dd7dbff1e.json
+[2026-05-07T22:06:04.445+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e524a5b0-8536-4a88-b664-ac911a166793.json
+[2026-05-07T22:06:04.757+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ab4fc0a0-e6d8-4d92-9b51-d71671b60ea4.json
+[2026-05-07T22:06:05.240+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/429691ff-8370-4789-8454-dc58a94934c3.json
+[2026-05-07T22:06:05.698+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ef09f507-1cb6-42dc-9734-5b71944d0f27.json
+[2026-05-07T22:06:06.008+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/874719e1-6230-4343-a98a-2e45c9c6fcad.json
+[2026-05-07T22:06:06.308+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/9a66a16f-98be-4fee-ba1c-225be6e8e680.json
+[2026-05-07T22:06:06.606+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2e657c85-dd16-4881-b11f-11a18756737c.json
+[2026-05-07T22:06:06.907+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ba1dcb11-7cea-468b-afae-8a0caacf6417.json
+[2026-05-07T22:06:07.210+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/81cef5ec-2f1f-4581-9654-b6bc284acba4.json
+[2026-05-07T22:06:07.532+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2c0b1086-ea8a-4661-a5f2-eeeb5d153587.json
+[2026-05-07T22:06:08.005+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/989a242b-f6dd-467c-b1f0-b0406557bfd0.json
+[2026-05-07T22:06:08.299+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/5e8061cc-2d1e-48a8-abb9-6ad5ba4e5580.json
+[2026-05-07T22:06:08.592+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/6967c362-fe63-4ed2-9f22-31302e65b73e.json
+[2026-05-07T22:06:08.897+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/1ec40099-0fa9-4e1a-8f1a-e0c346c514ef.json
+[2026-05-07T22:06:09.197+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2cf4b2ed-6e75-4d57-b150-fee06dce5fe1.json
+[2026-05-07T22:06:09.495+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0aca9675-2d88-4504-ab71-4c6078a0c54d.json
+[2026-05-07T22:06:09.784+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/70de8941-995a-4cbe-b53e-4ef4a785df5a.json
+[2026-05-07T22:06:10.086+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/9308e896-79fb-431a-82a5-ac7ef888bbb0.json
+[2026-05-07T22:06:10.381+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fe247365-8a4b-4083-b262-b2059011ddee.json
+[2026-05-07T22:06:10.681+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/df82c32a-769c-4287-bdd5-dbc9a61f63c1.json
+[2026-05-07T22:06:10.974+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/c7ad16b2-0dc2-4319-8f8f-014aa735a072.json
+[2026-05-07T22:06:11.267+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/aa81ae66-8c42-409e-83cf-8d69112edaa1.json
+[2026-05-07T22:06:11.587+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fcd28b14-cff5-4ad7-9a9f-2cabc7319f74.json
+[2026-05-07T22:06:11.888+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/a879a442-458e-4563-84e9-5ca1a72ae8cd.json
+[2026-05-07T22:06:12.181+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f7e90a03-6d61-43fc-8ce6-9296f36b0675.json
+[2026-05-07T22:06:12.473+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/b74be43e-30d1-4b84-bfaf-d91771b8e719.json
+[2026-05-07T22:06:12.781+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/345863ba-e118-4878-a8d9-272a67fbfa15.json
+[2026-05-07T22:06:13.245+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/855cc463-2912-4c66-9a97-1762b1a65ffa.json
+[2026-05-07T22:06:13.564+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/2a0509b5-381c-4dd1-8f7a-f4bbb4e4c6e9.json
+[2026-05-07T22:06:13.868+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/40599505-07ab-448b-911c-b11d6e5f2666.json
+[2026-05-07T22:06:14.170+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/6f56df0a-9c73-4cfd-8af8-b3886ad75002.json
+[2026-05-07T22:06:14.475+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ec1d4e1d-b51d-43f2-8b22-36e3de499347.json
+[2026-05-07T22:06:14.786+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/5bfb42ad-2252-453e-9421-b57112617948.json
+[2026-05-07T22:06:15.153+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/8eb36090-5856-44da-b5ed-58420dde7323.json
+[2026-05-07T22:06:15.472+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/ceae87ea-535d-4b2a-a17d-00b0be81a106.json
+[2026-05-07T22:06:15.775+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/27759fa4-2e9a-4bed-b4a2-ed5764caed94.json
+[2026-05-07T22:06:16.082+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0bc9e293-81c0-4c81-89b0-3b6ad475896a.json
+[2026-05-07T22:06:16.391+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/b4a3d5f4-bedd-45dd-bd86-139a3f8f2df3.json
+[2026-05-07T22:06:16.690+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/de205275-7796-42f6-ac13-f86b8f63f763.json
+[2026-05-07T22:06:17.004+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/43ce1da4-8957-470f-93fc-0a6b632cbc04.json
+[2026-05-07T22:06:17.318+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/85c631b5-aabc-4c3e-bc0c-6f8ecbc8c20b.json
+[2026-05-07T22:06:17.797+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/1e3077e0-a066-446a-b9be-363d8829b872.json
+[2026-05-07T22:06:18.202+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e41a5b64-3237-4ff5-890a-ecebaa84f3b0.json
+[2026-05-07T22:06:18.537+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/5db98841-96de-48c2-a665-8e992bbef74e.json
+[2026-05-07T22:06:18.877+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/fd49d0bc-febc-47f5-85f1-38a704a53b8b.json
+[2026-05-07T22:06:19.398+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/e0e08f60-2d51-4bb8-8783-2172bccc309b.json
+[2026-05-07T22:06:19.722+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/67808778-9e2a-4715-87f3-4ae3e82185b3.json
+[2026-05-07T22:06:20.171+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/f7cc8231-2fb5-4e86-9c60-3a9d54c6f075.json
+[2026-05-07T22:06:20.411+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/d9743401-6e73-4bc8-912e-554d00035f05.json
+[2026-05-07T22:06:20.659+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.com/news/videos/c0l2glxr537o?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:20.661+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.com/news/videos/c0l2glxr537o?at_medium=RSS&at_campaign=rss: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:20.962+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/abfa359e-6882-43d6-a5b9-66d224fc81be.json
+[2026-05-07T22:06:21.250+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/0c965ba5-6a14-4999-b8e6-8f5e5471a125.json
+[2026-05-07T22:06:22.239+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/index.html: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:22.241+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/index.html: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:23.089+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/h_8d51e3ae2714edaa0dace837305d03b8: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:23.090+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/business/live-news/fox-news-dominion-trial-04-18-23/h_8d51e3ae2714edaa0dace837305d03b8: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:24.309+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/7f50e9c0-455d-4626-a866-cc3ec6ee7085.json
+[2026-05-07T22:06:25.330+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/bfe2dbfd-ef95-494a-bde2-cda77cfa9ad2.json
+[2026-05-07T22:06:26.353+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:26.355+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/politics/2023/04/18/jake-tapper-dominion-lawsuit-settlement-fox-news-statement-lead-vpx.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:27.364+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/5b3bd518-f0a7-4c52-a392-fbe2c592f9fa.json
+[2026-05-07T22:06:28.348+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/1c2ad2b1-c1c8-4634-8b92-d0fa574ab767.json
+[2026-05-07T22:06:29.495+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:29.496+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/us/2023/04/18/jeremy-renner-snowplow-accident-bodycam-nc-melas-contd-vpx.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:30.415+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/fd5d67ed-f303-432f-b3a5-9b63581553dc.json
+[2026-05-07T22:06:31.313+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/fb039dab-066c-4803-8d32-fbe670e55c81.json
+[2026-05-07T22:06:32.126+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/a468c2b6-c4ae-4961-a75e-06d818b86610.json
+[2026-05-07T22:06:33.194+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/4b05ebf1-1fe6-4fd0-adb9-699bd25354e4.json
+[2026-05-07T22:06:34.074+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/us/2023/04/18/pizza-guy-trips-perp-moos-cprog-orig-bdk.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:34.076+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/us/2023/04/18/pizza-guy-trips-perp-moos-cprog-orig-bdk.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:35.191+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/08ce930a-150e-4f12-b1d1-9fff484ca9f7.json
+[2026-05-07T22:06:36.469+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/92addc91-d331-416e-914b-6e6b818ed511.json
+[2026-05-07T22:06:37.332+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/91a2ba0d-012b-462d-99bf-e782b5a2267a.json
+[2026-05-07T22:06:38.152+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/74a658fe-1057-4b20-893b-5b5cb0649640.json
+[2026-05-07T22:06:39.184+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2023/04/18/apple-store-mumbai-india-ceo-tim-cook-vedika-sud-ovn-biz-ldn-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:39.186+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2023/04/18/apple-store-mumbai-india-ceo-tim-cook-vedika-sud-ovn-biz-ldn-vpx.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:39.978+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/bee0ab0e-4e1a-4dfc-96d7-90f9dde7fed6.json
+[2026-05-07T22:06:41.135+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/europe/live-news/russia-ukraine-war-news-04-18-23/index.html: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:41.137+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/europe/live-news/russia-ukraine-war-news-04-18-23/index.html: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:42.270+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/9c4b6884-5f4b-4c97-af9d-427d9cccf366.json
+[2026-05-07T22:06:43.306+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/business/2023/04/18/desantis-disney-competition-panel-reax-pt-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:43.308+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/business/2023/04/18/desantis-disney-competition-panel-reax-pt-vpx.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:44.422+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/cc18c50b-0470-4f42-81e0-136cc681d792.json
+[2026-05-07T22:06:45.325+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/187a6d02-562c-45e5-92c3-85cb13ec6856.json
+[2026-05-07T22:06:46.342+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/politics/2023/04/18/kevin-mccarthy-wall-street-speech-debt-ceiling-biden-economy-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:46.343+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/politics/2023/04/18/kevin-mccarthy-wall-street-speech-debt-ceiling-biden-economy-vpx.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:47.444+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/5bb6f828-018f-40cc-8634-c4993a873eb0.json
+[2026-05-07T22:06:48.433+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/world/2023/04/18/india-ex-lawmaker-atiq-ahmed-assassination-sud-pkg-contd-ovn-intl-hnk-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:48.435+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/world/2023/04/18/india-ex-lawmaker-atiq-ahmed-assassination-sud-pkg-contd-ovn-intl-hnk-vpx.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:49.412+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/be19df63-0e5f-4bdc-8997-0ccecf9feb90.json
+[2026-05-07T22:06:50.535+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/cc279106-2e6d-4652-9759-b522acac733f.json
+[2026-05-07T22:06:51.463+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/c0b88c23-fd2f-49ee-aba3-9717879f23b8.json
+[2026-05-07T22:06:52.387+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/41ced250-97d2-4388-b0e2-393a9ba2400d.json
+[2026-05-07T22:06:53.544+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/travel/2023/03/17/pilot-lands-on-dubai-helipad-cprog-orig-aw-ao.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:53.545+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/travel/2023/03/17/pilot-lands-on-dubai-helipad-cprog-orig-aw-ao.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:06:54.477+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/451a10ad-3da5-4651-86b9-fec785b3e7b8.json
+[2026-05-07T22:06:55.414+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/279e4613-c32d-4d35-9825-d8a458abe5b5.json
+[2026-05-07T22:06:56.368+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/8a4dfad0-641f-4253-a73b-48dabd6f8ff9.json
+[2026-05-07T22:06:56.891+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/audio/podcasts/the-assignment/episodes/42a2f0e2-066a-4675-82ff-afe2016a0bb5: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:06:56.893+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/audio/podcasts/the-assignment/episodes/42a2f0e2-066a-4675-82ff-afe2016a0bb5: validation failed - ['Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:06:58.060+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/b4ad7cc1-209a-4713-854d-8b8c3725c1d3.json
+[2026-05-07T22:06:58.976+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/96d5e552-c473-4f78-af8e-50f242c843b3.json
+[2026-05-07T22:06:59.904+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/5d2ae7b4-ae2d-4e33-a3da-da1cdba834ec.json
+[2026-05-07T22:07:00.984+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/259f090c-454f-448e-9bb7-26c0508d116e.json
+[2026-05-07T22:07:01.917+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/a985d299-932b-4d73-83df-8a931900003a.json
+[2026-05-07T22:07:02.978+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/travel/2023/04/18/century-old-shipwrecks-lake-superior-discovery-contd-orig-zt.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:02.979+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/travel/2023/04/18/century-old-shipwrecks-lake-superior-discovery-contd-orig-zt.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:04.492+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/57d47cca-661a-4b6d-8e2d-4ea494843214.json
+[2026-05-07T22:07:05.392+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/34088f2a-2e8b-42b3-81d9-c7ebdf2828fc.json
+[2026-05-07T22:07:06.979+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/d7f4bb63-68f8-4178-8bd8-b53605b7bc7a.json
+[2026-05-07T22:07:08.193+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/f7cd2cd6-b9a7-4874-bd6a-32b6dc1fa762.json
+[2026-05-07T22:07:09.719+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/135ba5b3-34d7-4237-a30a-efa37615dfad.json
+[2026-05-07T22:07:09.952+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/reviews/best-bidets?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/reviews/best-bidets?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:09.956+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/reviews/best-bidets?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:10.213+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/home/editors-favorite-sustainable-products?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/home/editors-favorite-sustainable-products?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:10.216+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/home/editors-favorite-sustainable-products?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:10.490+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/gifts/best-mothers-day-gifts-2023?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/gifts/best-mothers-day-gifts-2023?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:10.494+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/gifts/best-mothers-day-gifts-2023?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:10.731+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/fashion/mens-spring-fashion-style-guide?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/fashion/mens-spring-fashion-style-guide?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:10.734+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/fashion/mens-spring-fashion-style-guide?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:10.975+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/travel/amazon-travel-products?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/travel/amazon-travel-products?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:10.978+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/travel/amazon-travel-products?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:11.230+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/money/high-yield-savings-accounts?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/money/high-yield-savings-accounts?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:11.233+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/money/high-yield-savings-accounts?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:11.494+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/money/how-to-file-taxes?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/money/how-to-file-taxes?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:11.497+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/money/how-to-file-taxes?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:11.739+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/home/how-to-compost-at-home?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/home/how-to-compost-at-home?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:11.741+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/home/how-to-compost-at-home?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:11.974+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/reviews/mmmat-silicone-mats?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/reviews/mmmat-silicone-mats?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:11.976+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/reviews/mmmat-silicone-mats?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:12.267+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/deals/dyson-supersonic-sale-2023-04-17?iid=CNNUnderscoredHPcontainer?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/deals/dyson-supersonic-sale-2023-04-17?iid=CNNUnderscoredHPcontainer?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:12.270+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/deals/dyson-supersonic-sale-2023-04-17?iid=CNNUnderscoredHPcontainer?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:12.521+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/deals/wayfair-way-day-2023-04-17?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/deals/wayfair-way-day-2023-04-17?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:12.524+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/deals/wayfair-way-day-2023-04-17?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:12.771+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/cnn-underscored/deals/best-amazon-deals-2023-04-12?iid=CNNUnderscoredHPcontainer: 403 Client Error: Forbidden for url: https://www.cnn.com/cnn-underscored/deals/best-amazon-deals-2023-04-12?iid=CNNUnderscoredHPcontainer
+[2026-05-07T22:07:12.779+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/cnn-underscored/deals/best-amazon-deals-2023-04-12?iid=CNNUnderscoredHPcontainer: could not fetch content
+[2026-05-07T22:07:13.711+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/e621c25d-9889-4734-a498-0c21af242fdd.json
+[2026-05-07T22:07:14.801+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/9141fc40-ab8c-4713-9d83-869808d7d0f4.json
+[2026-05-07T22:07:16.161+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/0216b0cc-ce36-43eb-8c54-b0614782bc7f.json
+[2026-05-07T22:07:16.976+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/910aee94-6c13-4667-aa50-8a818053470c.json
+[2026-05-07T22:07:18.596+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/6fb55c14-e860-4baa-97cf-9746c8d30196.json
+[2026-05-07T22:07:19.675+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/137dbf46-c634-4e77-b6a9-69b0ee2a48d3.json
+[2026-05-07T22:07:20.717+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/e152e434-8ca5-452d-9586-5e6b4e8cb215.json
+[2026-05-07T22:07:21.608+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/35e47e68-b20c-478c-b958-e59930c1d7ee.json
+[2026-05-07T22:07:22.731+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/02e6f5e1-c397-48c7-8ce6-5c4e11c572e5.json
+[2026-05-07T22:07:23.556+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/f061bd63-ee2e-4218-ba16-c02277dd9e7c.json
+[2026-05-07T22:07:24.459+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/business/live-news/stock-market-bank-earnings/index.html: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:24.460+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/business/live-news/stock-market-bank-earnings/index.html: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:25.599+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/f37301f6-85ed-4782-86fd-41e108164ed6.json
+[2026-05-07T22:07:26.502+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/bef95602-2eb1-4a7b-b412-8cb5afece62a.json
+[2026-05-07T22:07:27.390+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/da59d99f-e92d-4621-925b-89f3ad15fe61.json
+[2026-05-07T22:07:28.440+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/7b97637d-81b5-491c-acc5-c9e3b761f9cb.json
+[2026-05-07T22:07:29.398+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/2ee5004b-88f6-4d06-b854-220c70deb3fb.json
+[2026-05-07T22:07:30.307+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/1c3fa4c1-736d-4e13-8e73-b9ca3fc17e4b.json
+[2026-05-07T22:07:31.140+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/91847624-fbde-45c1-8076-ae82c579bef6.json
+[2026-05-07T22:07:32.082+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/73b94afc-7c0d-4581-855d-0c474bbd924e.json
+[2026-05-07T22:07:33.079+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/2409057c-3a31-40d5-b74c-6be702ff17d6.json
+[2026-05-07T22:07:33.927+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/177aaea9-530f-4865-b908-186f21f9f0de.json
+[2026-05-07T22:07:34.707+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/a63353b9-02a7-4225-a114-71d2acbe3729.json
+[2026-05-07T22:07:35.696+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/82aa3413-ed85-4fbe-a9df-eed9b944e484.json
+[2026-05-07T22:07:36.724+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/94034d16-5771-4c4d-a9f3-3c1391f5e884.json
+[2026-05-07T22:07:37.643+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/e821e1c6-75fe-4356-b5f1-d2df71ad82d5.json
+[2026-05-07T22:07:38.717+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/c1c798c3-a213-4aaa-be6d-48c5ad850639.json
+[2026-05-07T22:07:39.790+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/581106d8-eedb-4cc4-8612-bfddbc3e5b46.json
+[2026-05-07T22:07:40.618+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/57f1fe00-b07b-4c68-a944-096398d70e77.json
+[2026-05-07T22:07:41.523+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/9cef5e9e-83ca-4b92-aa6a-2bb555667a7d.json
+[2026-05-07T22:07:42.593+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/specials/travel-newsletter: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:42.595+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/specials/travel-newsletter: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:43.538+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/3bbf8c66-fbc8-484d-886c-6d5ccd09bec9.json
+[2026-05-07T22:07:44.405+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/specials/cnn-heroes-salutes-special: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:44.406+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/specials/cnn-heroes-salutes-special: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:45.458+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tv/2021/11/26/how-to-donate-matching-cnnheroes.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:45.460+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tv/2021/11/26/how-to-donate-matching-cnnheroes.cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:45.986+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.fool.com/the-ascent/credit-cards/landing/wells-fargo-reflect-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-welref2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:45.987+0000] {stream_ingest.py:103} WARNING - Skipping https://www.fool.com/the-ascent/credit-cards/landing/wells-fargo-reflect-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-welref2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:46.380+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.fool.com/the-ascent/credit-cards/landing/citi-simplicity-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-citisimp2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:46.382+0000] {stream_ingest.py:103} WARNING - Skipping https://www.fool.com/the-ascent/credit-cards/landing/citi-simplicity-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-citisimp2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:46.832+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.fool.com/the-ascent/credit-cards/landing/wells-fargo-active-cash-card-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-welac2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:46.834+0000] {stream_ingest.py:103} WARNING - Skipping https://www.fool.com/the-ascent/credit-cards/landing/wells-fargo-active-cash-card-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-welac2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:07:46.992+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=risingequitycash_housemoneystack&placement_name=sectionfronts&ad_headline=risingequitycash&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616: 403 Client Error: Forbidden for url: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=risingequitycash_housemoneystack&placement_name=sectionfronts&ad_headline=risingequitycash&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616
+[2026-05-07T22:07:46.995+0000] {stream_ingest.py:91} WARNING - Skipping https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=risingequitycash_housemoneystack&placement_name=sectionfronts&ad_headline=risingequitycash&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616: could not fetch content
+[2026-05-07T22:07:47.156+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=dreambighomeequity_housemoneystack&placement_name=sectionfronts&ad_headline=dreambighomeequity&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616: 403 Client Error: Forbidden for url: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=dreambighomeequity_housemoneystack&placement_name=sectionfronts&ad_headline=dreambighomeequity&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616
+[2026-05-07T22:07:47.160+0000] {stream_ingest.py:91} WARNING - Skipping https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=dreambighomeequity_housemoneystack&placement_name=sectionfronts&ad_headline=dreambighomeequity&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616: could not fetch content
+[2026-05-07T22:07:47.324+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=cashoutoptions_housemoneystack&placement_name=sectionfronts&ad_headline=cashoutoptions&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616: 403 Client Error: Forbidden for url: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=cashoutoptions_housemoneystack&placement_name=sectionfronts&ad_headline=cashoutoptions&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616
+[2026-05-07T22:07:47.331+0000] {stream_ingest.py:91} WARNING - Skipping https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=cashoutoptions_housemoneystack&placement_name=sectionfronts&ad_headline=cashoutoptions&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616: could not fetch content
+[2026-05-07T22:07:48.815+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/07/20/smr-clarke-on-summmer-2024-blackout.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:48.817+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/07/20/smr-clarke-on-summmer-2024-blackout.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:50.156+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/06/15/mobile-phone-theft-on-the-rise.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:50.158+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/06/15/mobile-phone-theft-on-the-rise.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:51.324+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/04/06/smr-haidt-anxious-generation.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:51.326+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/04/06/smr-haidt-anxious-generation.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:52.681+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/04/05/ne-yo-ai-impact-music-contd-lcl-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:52.682+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/04/05/ne-yo-ai-impact-music-contd-lcl-vpx.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:54.124+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/03/17/gps-0317-tiktok-ban-in-the-us.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:54.126+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/03/17/gps-0317-tiktok-ban-in-the-us.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:55.840+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/03/16/smr-ai-threat-to-existence-of-humans.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:55.842+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/03/16/smr-ai-threat-to-existence-of-humans.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:57.512+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/03/01/exp-qatar-hosts-middle-east-web-summit-spc-intl.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:57.513+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/03/01/exp-qatar-hosts-middle-east-web-summit-spc-intl.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:07:59.004+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/02/26/matt-schruers-supreme-court-social-media-censorship-free-speech-florida-texas-the-lead-jake-tapper.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:07:59.005+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/02/26/matt-schruers-supreme-court-social-media-censorship-free-speech-florida-texas-the-lead-jake-tapper.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:00.211+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/02/02/apple-headset-3500-scott-stein-cnet-cnntm-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:00.212+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/02/02/apple-headset-3500-scott-stein-cnet-cnntm-vpx.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:01.984+0000] {stream_ingest.py:58} WARNING - Failed to fetch https://www.cnn.com/tech/live-news/meta-x-discord-tiktok-snap-chiefs-testimony-senate/index.html: 500 Server Error: Internal Server Error for url: https://edition.cnn.com/tech/live-news/meta-x-discord-tiktok-snap-chiefs-testimony-senate/index.html
+[2026-05-07T22:08:01.988+0000] {stream_ingest.py:91} WARNING - Skipping https://www.cnn.com/tech/live-news/meta-x-discord-tiktok-snap-chiefs-testimony-senate/index.html: could not fetch content
+[2026-05-07T22:08:03.624+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/31/nasa-water-space-hubble-sa-orig.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:03.626+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/31/nasa-water-space-hubble-sa-orig.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:05.270+0000] {storage.py:46} INFO - Uploaded JSON: bronze/cnn/2026/05/07/5a2989c3-c305-4911-9d74-7816677235d2.json
+[2026-05-07T22:08:07.033+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/tech/live-news/meta-x-discord-tiktok-snap-chiefs-testify-senate/index.html: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:07.035+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/tech/live-news/meta-x-discord-tiktok-snap-chiefs-testify-senate/index.html: validation failed - ['Content is missing or not a string']
+[2026-05-07T22:08:08.934+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/28/gps-0128-gates-on-how-ai-can-save-millions-of-lives.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:08.935+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/28/gps-0128-gates-on-how-ai-can-save-millions-of-lives.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:10.439+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/28/gps-0128-sam-altman-on-the-future-of-ai.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:10.440+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/28/gps-0128-sam-altman-on-the-future-of-ai.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:12.084+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/27/gps-gates-money.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:12.086+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/27/gps-gates-money.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:13.625+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/26/gps-gates-web-extra-on-work-life-balance.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:13.626+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/26/gps-gates-web-extra-on-work-life-balance.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:15.493+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/24/north-carolina-ai-guidebook-schools-sa.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:15.495+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/24/north-carolina-ai-guidebook-schools-sa.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:17.066+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/11/meta-social-media-protection-orig-contd-nn.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:17.068+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/11/meta-social-media-protection-orig-contd-nn.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:18.174+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.cnn.com/videos/tech/2024/01/11/social-media-protection-orig-contd-nn.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:08:18.175+0000] {stream_ingest.py:103} WARNING - Skipping https://www.cnn.com/videos/tech/2024/01/11/social-media-protection-orig-contd-nn.cnn: validation failed - ['Title is missing or not a string', 'Date is missing', 'Content is missing or not a string']
+[2026-05-07T22:08:18.541+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/news/economy/mexico-trump-us-corn/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/news/economy/mexico-trump-us-corn/index.html?section=money_news_international
+[2026-05-07T22:08:18.545+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/news/economy/mexico-trump-us-corn/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:18.898+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/technology/apple-wireless-charging/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/technology/apple-wireless-charging/index.html?section=money_news_international
+[2026-05-07T22:08:18.901+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/technology/apple-wireless-charging/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:19.230+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/technology/india-h1b-visa-trump-nandan-nilekani/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/technology/india-h1b-visa-trump-nandan-nilekani/index.html?section=money_news_international
+[2026-05-07T22:08:19.233+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/technology/india-h1b-visa-trump-nandan-nilekani/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:19.579+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/pf/taxes/switzerland-tax-referendum-vote/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/pf/taxes/switzerland-tax-referendum-vote/index.html?section=money_news_international
+[2026-05-07T22:08:19.587+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/pf/taxes/switzerland-tax-referendum-vote/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:19.942+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/investing/stocks-all-time-highs-donald-trump-janet-yellen-fed/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/investing/stocks-all-time-highs-donald-trump-janet-yellen-fed/index.html?section=money_news_international
+[2026-05-07T22:08:19.945+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/investing/stocks-all-time-highs-donald-trump-janet-yellen-fed/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:20.285+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/technology/apple-stock-record/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/technology/apple-stock-record/index.html?section=money_news_international
+[2026-05-07T22:08:20.288+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/technology/apple-stock-record/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:20.617+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/news/economy/nafta-canada-trudeau-trump-mexico/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/news/economy/nafta-canada-trudeau-trump-mexico/index.html?section=money_news_international
+[2026-05-07T22:08:20.620+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/news/economy/nafta-canada-trudeau-trump-mexico/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:20.948+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/investing/verizon-stock-unlimited-data-plan/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/investing/verizon-stock-unlimited-data-plan/index.html?section=money_news_international
+[2026-05-07T22:08:20.952+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/investing/verizon-stock-unlimited-data-plan/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:21.283+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/investing/oil-prices-opec-deal/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/investing/oil-prices-opec-deal/index.html?section=money_news_international
+[2026-05-07T22:08:21.286+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/investing/oil-prices-opec-deal/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:21.633+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/investing/tesla-uae-elon-musk/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/investing/tesla-uae-elon-musk/index.html?section=money_news_international
+[2026-05-07T22:08:21.636+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/investing/tesla-uae-elon-musk/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:21.969+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/13/technology/uber-ola-india-pranay-jivrajka/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/13/technology/uber-ola-india-pranay-jivrajka/index.html?section=money_news_international
+[2026-05-07T22:08:21.972+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/13/technology/uber-ola-india-pranay-jivrajka/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:22.308+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/11/media/fake-news-apple-ceo-tim-cook/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/11/media/fake-news-apple-ceo-tim-cook/index.html?section=money_news_international
+[2026-05-07T22:08:22.313+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/11/media/fake-news-apple-ceo-tim-cook/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:22.648+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/12/news/companies/trump-brand-sears-kmart/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/12/news/companies/trump-brand-sears-kmart/index.html?section=money_news_international
+[2026-05-07T22:08:22.652+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/12/news/companies/trump-brand-sears-kmart/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:22.993+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/12/news/thailand-bamboo-cassava-packaging-universal-biopack/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/12/news/thailand-bamboo-cassava-packaging-universal-biopack/index.html?section=money_news_international
+[2026-05-07T22:08:22.996+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/12/news/thailand-bamboo-cassava-packaging-universal-biopack/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:23.328+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/12/news/companies/nike-equality-lebron-serena/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/12/news/companies/nike-equality-lebron-serena/index.html?section=money_news_international
+[2026-05-07T22:08:23.332+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/12/news/companies/nike-equality-lebron-serena/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:23.667+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/12/media/lego-batman-movie-steven-mnuchin/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/12/media/lego-batman-movie-steven-mnuchin/index.html?section=money_news_international
+[2026-05-07T22:08:23.674+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/12/media/lego-batman-movie-steven-mnuchin/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:24.012+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/08/news/economy/greece-imf-bailout-eurozone/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/08/news/economy/greece-imf-bailout-eurozone/index.html?section=money_news_international
+[2026-05-07T22:08:24.015+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/08/news/economy/greece-imf-bailout-eurozone/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:24.359+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/12/technology/verizon-unlimited-data-plan/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/12/technology/verizon-unlimited-data-plan/index.html?section=money_news_international
+[2026-05-07T22:08:24.362+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/12/technology/verizon-unlimited-data-plan/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:24.707+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/10/news/economy/visa-ban-rural-doctor-shortage/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/10/news/economy/visa-ban-rural-doctor-shortage/index.html?section=money_news_international
+[2026-05-07T22:08:24.710+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/10/news/economy/visa-ban-rural-doctor-shortage/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:25.054+0000] {stream_ingest.py:58} WARNING - Failed to fetch http://money.cnn.com/2017/02/10/investing/stocks-united-states-trump-europe-china-japan/index.html?section=money_news_international: 503 Server Error: No healthy IP available for the backend for url: https://money.cnn.com/2017/02/10/investing/stocks-united-states-trump-europe-china-japan/index.html?section=money_news_international
+[2026-05-07T22:08:25.058+0000] {stream_ingest.py:91} WARNING - Skipping http://money.cnn.com/2017/02/10/investing/stocks-united-states-trump-europe-china-japan/index.html?section=money_news_international: could not fetch content
+[2026-05-07T22:08:25.067+0000] {stream_ingest.py:118} INFO - Stream ingestion complete: 232 stored, 87 skipped
+[2026-05-07T22:08:25.069+0000] {python.py:240} INFO - Done. Returned value was: (232, 87)
+[2026-05-07T22:08:25.117+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-07T22:08:25.119+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_streaming_simulation, task_id=poll_rss_feeds, run_id=scheduled__2026-05-07T21:45:00+00:00, execution_date=20260507T214500, start_date=20260507T220516, end_date=20260507T220825
+[2026-05-07T22:08:25.243+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T22:08:25.267+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T22:08:25.271+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

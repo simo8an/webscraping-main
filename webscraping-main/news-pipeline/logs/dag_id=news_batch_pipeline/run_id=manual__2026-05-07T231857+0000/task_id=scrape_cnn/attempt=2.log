@@ -1,0 +1,120 @@
+[2026-05-07T23:27:14.725+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T23:27:14.796+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_cnn manual__2026-05-07T23:18:57+00:00 [queued]>
+[2026-05-07T23:27:14.827+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_cnn manual__2026-05-07T23:18:57+00:00 [queued]>
+[2026-05-07T23:27:14.833+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 3
+[2026-05-07T23:27:14.882+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): scrape_cnn> on 2026-05-07 23:18:57+00:00
+[2026-05-07T23:27:14.897+0000] {standard_task_runner.py:72} INFO - Started process 241 to run task
+[2026-05-07T23:27:14.913+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'scrape_cnn', 'manual__2026-05-07T23:18:57+00:00', '--job-id', '39', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmp_kw10_ij']
+[2026-05-07T23:27:14.933+0000] {standard_task_runner.py:105} INFO - Job 39: Subtask scrape_cnn
+[2026-05-07T23:27:15.214+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.scrape_cnn manual__2026-05-07T23:18:57+00:00 [running]> on host 5cded6209f17
+[2026-05-07T23:27:15.680+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='scrape_cnn' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T23:18:57+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-07T23:18:57+00:00'
+[2026-05-07T23:27:15.685+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-07T23:27:15.831+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-07T23:27:15.836+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/project/scraper/scrapy_project && scrapy crawl cnn_spider']
+[2026-05-07T23:27:15.881+0000] {subprocess.py:99} INFO - Output:
+[2026-05-07T23:27:21.976+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:21 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: news_scraper)
+[2026-05-07T23:27:21.986+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:21 [scrapy.utils.log] INFO: Versions: lxml 5.2.0.0, libxml2 2.12.6, cssselect 1.4.0, parsel 1.11.0, w3lib 2.4.1, Twisted 25.5.0, Python 3.11.11 (main, Feb  4 2025, 04:55:09) [GCC 12.2.0], pyOpenSSL 24.3.0 (OpenSSL 3.2.2 4 Jun 2024), cryptography 42.0.8, Platform Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2026-05-07T23:27:21.993+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:21 [scrapy.addons] INFO: Enabled addons:
+[2026-05-07T23:27:21.996+0000] {subprocess.py:106} INFO - []
+[2026-05-07T23:27:21.999+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:21 [py.warnings] WARNING: /home/***/.local/lib/python3.11/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+[2026-05-07T23:27:22.002+0000] {subprocess.py:106} INFO - 
+[2026-05-07T23:27:22.005+0000] {subprocess.py:106} INFO - It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+[2026-05-07T23:27:22.008+0000] {subprocess.py:106} INFO - 
+[2026-05-07T23:27:22.010+0000] {subprocess.py:106} INFO - See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+[2026-05-07T23:27:22.012+0000] {subprocess.py:106} INFO -   return cls(crawler)
+[2026-05-07T23:27:22.015+0000] {subprocess.py:106} INFO - 
+[2026-05-07T23:27:22.029+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:22 [scrapy.extensions.telnet] INFO: Telnet Password: e506484c582262d6
+[2026-05-07T23:27:23.484+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:23 [scrapy.middleware] INFO: Enabled extensions:
+[2026-05-07T23:27:23.492+0000] {subprocess.py:106} INFO - ['scrapy.extensions.corestats.CoreStats',
+[2026-05-07T23:27:23.503+0000] {subprocess.py:106} INFO -  'scrapy.extensions.telnet.TelnetConsole',
+[2026-05-07T23:27:23.516+0000] {subprocess.py:106} INFO -  'scrapy.extensions.memusage.MemoryUsage',
+[2026-05-07T23:27:23.524+0000] {subprocess.py:106} INFO -  'scrapy.extensions.logstats.LogStats']
+[2026-05-07T23:27:23.530+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:23 [scrapy.crawler] INFO: Overridden settings:
+[2026-05-07T23:27:23.537+0000] {subprocess.py:106} INFO - {'BOT_NAME': 'news_scraper',
+[2026-05-07T23:27:23.546+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS': 4,
+[2026-05-07T23:27:23.549+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+[2026-05-07T23:27:23.559+0000] {subprocess.py:106} INFO -  'DOWNLOAD_DELAY': 2,
+[2026-05-07T23:27:23.565+0000] {subprocess.py:106} INFO -  'DOWNLOAD_TIMEOUT': 30,
+[2026-05-07T23:27:23.576+0000] {subprocess.py:106} INFO -  'LOG_LEVEL': 'INFO',
+[2026-05-07T23:27:23.579+0000] {subprocess.py:106} INFO -  'NEWSPIDER_MODULE': 'news_scraper.spiders',
+[2026-05-07T23:27:23.585+0000] {subprocess.py:106} INFO -  'RETRY_HTTP_CODES': [500, 502, 503, 504, 408, 429],
+[2026-05-07T23:27:23.589+0000] {subprocess.py:106} INFO -  'RETRY_TIMES': 3,
+[2026-05-07T23:27:23.593+0000] {subprocess.py:106} INFO -  'ROBOTSTXT_OBEY': True,
+[2026-05-07T23:27:23.603+0000] {subprocess.py:106} INFO -  'SPIDER_MODULES': ['news_scraper.spiders'],
+[2026-05-07T23:27:23.605+0000] {subprocess.py:106} INFO -  'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+[2026-05-07T23:27:23.626+0000] {subprocess.py:106} INFO -                '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+[2026-05-07T23:27:23.951+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:23 [scrapy.middleware] INFO: Enabled downloader middlewares:
+[2026-05-07T23:27:23.963+0000] {subprocess.py:106} INFO - ['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+[2026-05-07T23:27:23.969+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.robotstxt.RobotsTxtMiddleware',
+[2026-05-07T23:27:23.993+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+[2026-05-07T23:27:23.998+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+[2026-05-07T23:27:24.001+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+[2026-05-07T23:27:24.005+0000] {subprocess.py:106} INFO -  'news_scraper.middlewares.RotateUserAgentMiddleware',
+[2026-05-07T23:27:24.015+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+[2026-05-07T23:27:24.022+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+[2026-05-07T23:27:24.026+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+[2026-05-07T23:27:24.031+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+[2026-05-07T23:27:24.039+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+[2026-05-07T23:27:24.042+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+[2026-05-07T23:27:24.045+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+[2026-05-07T23:27:24.048+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.stats.DownloaderStats']
+[2026-05-07T23:27:24.051+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:23 [scrapy.middleware] INFO: Enabled spider middlewares:
+[2026-05-07T23:27:24.056+0000] {subprocess.py:106} INFO - ['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+[2026-05-07T23:27:24.058+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.referer.RefererMiddleware',
+[2026-05-07T23:27:24.061+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+[2026-05-07T23:27:24.063+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.depth.DepthMiddleware']
+[2026-05-07T23:27:24.066+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:24 [scrapy.middleware] INFO: Enabled item pipelines:
+[2026-05-07T23:27:24.068+0000] {subprocess.py:106} INFO - ['news_scraper.pipelines.ArticleValidationPipeline',
+[2026-05-07T23:27:24.071+0000] {subprocess.py:106} INFO -  'news_scraper.pipelines.ArticleStoragePipeline']
+[2026-05-07T23:27:24.074+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:24 [scrapy.core.engine] INFO: Spider opened
+[2026-05-07T23:27:24.077+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:24 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+[2026-05-07T23:27:24.079+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:24 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6024
+[2026-05-07T23:27:35.545+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:35 [news_scraper.spiders.base_spider] ERROR: Article request failed: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=cashoutoptions_housemoneystack&placement_name=sectionfronts&ad_headline=cashoutoptions&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616 - Ignoring non-200 response
+[2026-05-07T23:27:39.781+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:39 [news_scraper.pipelines] INFO: Stored article: Some on-air claims about Dominion Voting Systems w -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/cnn/2026/05/07/dcd5fdd6-c8bd-4b03-a136-8fb9dfd4a34d.json
+[2026-05-07T23:27:42.570+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:42 [news_scraper.pipelines] INFO: Stored article: Review: 'Barry' takes a whack at its farewell seas -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/cnn/2026/05/07/0054abb9-d17f-4483-9a30-814421055e23.json
+[2026-05-07T23:27:46.673+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:46 [newspaper.network] INFO: Using requests library for http requests (alternative cloudscraper library is recommended for bypassing Cloudflare protection)
+[2026-05-07T23:27:46.745+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:46 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/11/social-media-protection-orig-contd-nn.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:27:46.747+0000] {subprocess.py:106} INFO - 2026-05-07 23:27:46 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/11/social-media-protection-orig-contd-nn.cnn
+[2026-05-07T23:28:24.073+0000] {subprocess.py:106} INFO - 2026-05-07 23:28:24 [scrapy.extensions.logstats] INFO: Crawled 13 pages (at 13 pages/min), scraped 2 items (at 2 items/min)
+[2026-05-07T23:29:24.073+0000] {subprocess.py:106} INFO - 2026-05-07 23:29:24 [scrapy.extensions.logstats] INFO: Crawled 13 pages (at 0 pages/min), scraped 2 items (at 0 items/min)
+[2026-05-07T23:30:24.073+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:24 [scrapy.extensions.logstats] INFO: Crawled 13 pages (at 0 pages/min), scraped 2 items (at 0 items/min)
+[2026-05-07T23:30:44.413+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:44 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/11/meta-social-media-protection-orig-contd-nn.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:30:44.415+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:44 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/11/meta-social-media-protection-orig-contd-nn.cnn
+[2026-05-07T23:30:52.304+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:52 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/24/north-carolina-ai-guidebook-schools-sa.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:30:52.306+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:52 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/24/north-carolina-ai-guidebook-schools-sa.cnn
+[2026-05-07T23:30:54.818+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:54 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/26/gps-gates-web-extra-on-work-life-balance.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:30:54.820+0000] {subprocess.py:106} INFO - 2026-05-07 23:30:54 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/26/gps-gates-web-extra-on-work-life-balance.cnn
+[2026-05-07T23:31:08.392+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:08 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/27/gps-gates-money.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:08.394+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:08 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/27/gps-gates-money.cnn
+[2026-05-07T23:31:11.009+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:11 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/28/gps-0128-sam-altman-on-the-future-of-ai.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:11.011+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:11 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/28/gps-0128-sam-altman-on-the-future-of-ai.cnn
+[2026-05-07T23:31:14.293+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:14 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/28/gps-0128-gates-on-how-ai-can-save-millions-of-lives.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:14.295+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:14 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/28/gps-0128-gates-on-how-ai-can-save-millions-of-lives.cnn
+[2026-05-07T23:31:16.098+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:16 [news_scraper.pipelines] INFO: Stored article: CEOs of Meta, X, Discord, TikTok and Snap testify  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/cnn/2026/05/07/b8c84f90-d191-4b4a-a2db-dd4fc7c1d04a.json
+[2026-05-07T23:31:24.073+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:24 [scrapy.extensions.logstats] INFO: Crawled 20 pages (at 7 pages/min), scraped 3 items (at 1 items/min)
+[2026-05-07T23:31:28.312+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:28 [news_scraper.pipelines] INFO: Stored article: What is catfishing and what can you do if you are  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/cnn/2026/05/07/2ad9c895-84b0-4476-bde2-5b00677d48e6.json
+[2026-05-07T23:31:31.117+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:31 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/31/nasa-water-space-hubble-sa-orig.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:31.119+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:31 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/31/nasa-water-space-hubble-sa-orig.cnn
+[2026-05-07T23:31:37.199+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:37 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/02/02/apple-headset-3500-scott-stein-cnet-cnntm-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:37.200+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:37 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/02/02/apple-headset-3500-scott-stein-cnet-cnntm-vpx.cnn
+[2026-05-07T23:31:49.920+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:49 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/02/26/matt-schruers-supreme-court-social-media-censorship-free-speech-florida-texas-the-lead-jake-tapper.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:49.921+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:49 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/02/26/matt-schruers-supreme-court-social-media-censorship-free-speech-florida-texas-the-lead-jake-tapper.cnn
+[2026-05-07T23:31:52.496+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:52 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/03/01/exp-qatar-hosts-middle-east-web-summit-spc-intl.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:52.497+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:52 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/03/01/exp-qatar-hosts-middle-east-web-summit-spc-intl.cnn
+[2026-05-07T23:31:57.508+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:57 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/03/16/smr-ai-threat-to-existence-of-humans.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:31:57.510+0000] {subprocess.py:106} INFO - 2026-05-07 23:31:57 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/03/16/smr-ai-threat-to-existence-of-humans.cnn
+[2026-05-07T23:32:09.873+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:09 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/03/17/gps-0317-tiktok-ban-in-the-us.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:32:09.876+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:09 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/03/17/gps-0317-tiktok-ban-in-the-us.cnn
+[2026-05-07T23:32:12.010+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:12 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/04/05/ne-yo-ai-impact-music-contd-lcl-vpx.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:32:12.013+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:12 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/04/05/ne-yo-ai-impact-music-contd-lcl-vpx.cnn
+[2026-05-07T23:32:12.115+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:12 [news_scraper.spiders.base_spider] ERROR: Article request failed: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=dreambighomeequity_housemoneystack&placement_name=sectionfronts&ad_headline=dreambighomeequity&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616 - Ignoring non-200 response
+[2026-05-07T23:32:14.336+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:14 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/04/06/smr-haidt-anxious-generation.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:32:14.339+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:14 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/04/06/smr-haidt-anxious-generation.cnn
+[2026-05-07T23:32:14.604+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:14 [news_scraper.spiders.base_spider] ERROR: Article request failed: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=risingequitycash_housemoneystack&placement_name=sectionfronts&ad_headline=risingequitycash&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616 - Ignoring non-200 response
+[2026-05-07T23:32:16.837+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:16 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/06/15/mobile-phone-theft-on-the-rise.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:32:16.839+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:16 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/06/15/mobile-phone-theft-on-the-rise.cnn
+[2026-05-07T23:32:21.067+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:21 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/07/20/smr-clarke-on-summmer-2024-blackout.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:32:21.068+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:21 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/07/20/smr-clarke-on-summmer-2024-blackout.cnn
+[2026-05-07T23:32:21.551+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:21 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.fool.com/the-ascent/credit-cards/landing/wells-fargo-active-cash-card-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-welac2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:32:21.554+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:21 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.fool.com/the-ascent/credit-cards/landing/wells-fargo-active-cash-card-review/?utm_site=theascent&utm_campaign=ta-cc-co-cnn-welac2-ron-5-hp-sfpb&utm_medium=cpc&utm_source=cnn
+[2026-05-07T23:32:24.073+0000] {subprocess.py:106} INFO - 2026-05-07 23:32:24 [scrapy.extensions.logstats] INFO: Crawled 35 pages (at 15 pages/min), scraped 4 items (at 1 items/min)

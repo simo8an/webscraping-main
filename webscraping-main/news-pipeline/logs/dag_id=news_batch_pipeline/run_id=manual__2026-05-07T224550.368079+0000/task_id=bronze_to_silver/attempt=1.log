@@ -1,0 +1,146 @@
+[2026-05-07T22:58:14.044+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T22:58:14.083+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.bronze_to_silver manual__2026-05-07T22:45:50.368079+00:00 [queued]>
+[2026-05-07T22:58:14.101+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.bronze_to_silver manual__2026-05-07T22:45:50.368079+00:00 [queued]>
+[2026-05-07T22:58:14.103+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-07T22:58:14.126+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): bronze_to_silver> on 2026-05-07 22:45:50.368079+00:00
+[2026-05-07T22:58:14.134+0000] {standard_task_runner.py:72} INFO - Started process 3006 to run task
+[2026-05-07T22:58:14.139+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'bronze_to_silver', 'manual__2026-05-07T22:45:50.368079+00:00', '--job-id', '24', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmp3c0nj6ug']
+[2026-05-07T22:58:14.146+0000] {standard_task_runner.py:105} INFO - Job 24: Subtask bronze_to_silver
+[2026-05-07T22:58:14.256+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.bronze_to_silver manual__2026-05-07T22:45:50.368079+00:00 [running]> on host 0efc5f0ea6d1
+[2026-05-07T22:58:14.419+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T22:45:50.368079+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-07T22:45:50.368079+00:00'
+[2026-05-07T22:58:14.421+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-07T22:58:14.442+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-07T22:58:14.446+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'spark-submit --master local[*] /opt/***/project/processing/bronze_to_silver.py']
+[2026-05-07T22:58:14.462+0000] {subprocess.py:99} INFO - Output:
+[2026-05-07T22:58:21.632+0000] {subprocess.py:106} INFO - 26/05/07 22:58:21 INFO SparkContext: Running Spark version 3.5.8
+[2026-05-07T22:58:21.636+0000] {subprocess.py:106} INFO - 26/05/07 22:58:21 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-05-07T22:58:21.639+0000] {subprocess.py:106} INFO - 26/05/07 22:58:21 INFO SparkContext: Java version 17.0.19
+[2026-05-07T22:58:21.790+0000] {subprocess.py:106} INFO - 26/05/07 22:58:21 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-07T22:58:22.117+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO ResourceUtils: ==============================================================
+[2026-05-07T22:58:22.120+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-07T22:58:22.122+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO ResourceUtils: ==============================================================
+[2026-05-07T22:58:22.125+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO SparkContext: Submitted application: BronzeToSilver
+[2026-05-07T22:58:22.192+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-07T22:58:22.220+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-07T22:58:22.223+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-07T22:58:22.411+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO SecurityManager: Changing view acls to: ***
+[2026-05-07T22:58:22.416+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO SecurityManager: Changing modify acls to: ***
+[2026-05-07T22:58:22.419+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO SecurityManager: Changing view acls groups to:
+[2026-05-07T22:58:22.421+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-07T22:58:22.438+0000] {subprocess.py:106} INFO - 26/05/07 22:58:22 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-05-07T22:58:23.214+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO Utils: Successfully started service 'sparkDriver' on port 41103.
+[2026-05-07T22:58:23.292+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-07T22:58:23.394+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-07T22:58:23.440+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-07T22:58:23.443+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-07T22:58:23.455+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-07T22:58:23.514+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-9a83c770-4bef-41dd-bad2-16c3803c2628
+[2026-05-07T22:58:23.544+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-07T22:58:23.589+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-07T22:58:23.960+0000] {subprocess.py:106} INFO - 26/05/07 22:58:23 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-07T22:58:24.106+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-07T22:58:24.346+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Executor: Starting executor ID driver on host 0efc5f0ea6d1
+[2026-05-07T22:58:24.352+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-05-07T22:58:24.355+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Executor: Java version 17.0.19
+[2026-05-07T22:58:24.376+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-07T22:58:24.379+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@6d63ba47 for default.
+[2026-05-07T22:58:24.419+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43905.
+[2026-05-07T22:58:24.421+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO NettyBlockTransferService: Server created on 0efc5f0ea6d1:43905
+[2026-05-07T22:58:24.424+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-07T22:58:24.434+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 0efc5f0ea6d1, 43905, None)
+[2026-05-07T22:58:24.440+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO BlockManagerMasterEndpoint: Registering block manager 0efc5f0ea6d1:43905 with 434.4 MiB RAM, BlockManagerId(driver, 0efc5f0ea6d1, 43905, None)
+[2026-05-07T22:58:24.447+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 0efc5f0ea6d1, 43905, None)
+[2026-05-07T22:58:24.450+0000] {subprocess.py:106} INFO - 26/05/07 22:58:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 0efc5f0ea6d1, 43905, None)
+[2026-05-07T22:58:25.284+0000] {subprocess.py:106} INFO - INFO:__main__:Processing Bronze data for date partition: 2026/05/07
+[2026-05-07T22:58:25.287+0000] {subprocess.py:106} INFO - INFO:__main__:Reading from: s3a://bronze
+[2026-05-07T22:58:25.423+0000] {subprocess.py:106} INFO - 26/05/07 22:58:25 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-05-07T22:58:25.439+0000] {subprocess.py:106} INFO - 26/05/07 22:58:25 INFO SharedState: Warehouse path is 'file:/tmp/***tmpcs6ri10t/spark-warehouse'.
+[2026-05-07T22:58:26.900+0000] {subprocess.py:106} INFO - 26/05/07 22:58:26 WARN FileStreamSink: Assume no metadata directory. Error while looking for metadata directory in the path: s3a://bronze/**/*.json.
+[2026-05-07T22:58:26.905+0000] {subprocess.py:106} INFO - java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T22:58:26.907+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-07T22:58:26.910+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-07T22:58:26.912+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-07T22:58:26.915+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-07T22:58:26.918+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-07T22:58:26.921+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-07T22:58:26.924+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-07T22:58:26.927+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-07T22:58:26.929+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.FileStreamSink$.hasMetadata(FileStreamSink.scala:53)
+[2026-05-07T22:58:26.931+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:366)
+[2026-05-07T22:58:26.934+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:229)
+[2026-05-07T22:58:26.936+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.$anonfun$load$2(DataFrameReader.scala:211)
+[2026-05-07T22:58:26.939+0000] {subprocess.py:106} INFO - 	at scala.Option.getOrElse(Option.scala:189)
+[2026-05-07T22:58:26.941+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:211)
+[2026-05-07T22:58:26.944+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.json(DataFrameReader.scala:362)
+[2026-05-07T22:58:26.947+0000] {subprocess.py:106} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-07T22:58:26.949+0000] {subprocess.py:106} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-07T22:58:26.951+0000] {subprocess.py:106} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-07T22:58:26.954+0000] {subprocess.py:106} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-07T22:58:26.956+0000] {subprocess.py:106} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-07T22:58:26.958+0000] {subprocess.py:106} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-07T22:58:26.960+0000] {subprocess.py:106} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-07T22:58:26.962+0000] {subprocess.py:106} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-07T22:58:26.965+0000] {subprocess.py:106} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-07T22:58:26.967+0000] {subprocess.py:106} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-07T22:58:26.969+0000] {subprocess.py:106} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-07T22:58:26.972+0000] {subprocess.py:106} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-07T22:58:26.974+0000] {subprocess.py:106} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T22:58:26.976+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-07T22:58:26.979+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-07T22:58:26.981+0000] {subprocess.py:106} INFO - 	... 26 more
+[2026-05-07T22:58:27.088+0000] {subprocess.py:106} INFO - ERROR:__main__:Failed to read Bronze data: An error occurred while calling o46.json.
+[2026-05-07T22:58:27.091+0000] {subprocess.py:106} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T22:58:27.093+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-07T22:58:27.096+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-07T22:58:27.099+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-07T22:58:27.101+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-07T22:58:27.103+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-07T22:58:27.106+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-07T22:58:27.109+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-07T22:58:27.111+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-07T22:58:27.114+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource$.$anonfun$checkAndGlobPathIfNecessary$1(DataSource.scala:724)
+[2026-05-07T22:58:27.118+0000] {subprocess.py:106} INFO - 	at scala.collection.immutable.List.map(List.scala:293)
+[2026-05-07T22:58:27.120+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource$.checkAndGlobPathIfNecessary(DataSource.scala:722)
+[2026-05-07T22:58:27.123+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.checkAndGlobPathIfNecessary(DataSource.scala:551)
+[2026-05-07T22:58:27.126+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:404)
+[2026-05-07T22:58:27.129+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:229)
+[2026-05-07T22:58:27.131+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.$anonfun$load$2(DataFrameReader.scala:211)
+[2026-05-07T22:58:27.133+0000] {subprocess.py:106} INFO - 	at scala.Option.getOrElse(Option.scala:189)
+[2026-05-07T22:58:27.136+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:211)
+[2026-05-07T22:58:27.139+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.DataFrameReader.json(DataFrameReader.scala:362)
+[2026-05-07T22:58:27.141+0000] {subprocess.py:106} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-07T22:58:27.146+0000] {subprocess.py:106} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-07T22:58:27.149+0000] {subprocess.py:106} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-07T22:58:27.151+0000] {subprocess.py:106} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-07T22:58:27.154+0000] {subprocess.py:106} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-07T22:58:27.156+0000] {subprocess.py:106} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-07T22:58:27.159+0000] {subprocess.py:106} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-07T22:58:27.161+0000] {subprocess.py:106} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-07T22:58:27.164+0000] {subprocess.py:106} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-07T22:58:27.168+0000] {subprocess.py:106} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-07T22:58:27.171+0000] {subprocess.py:106} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-07T22:58:27.175+0000] {subprocess.py:106} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-07T22:58:27.177+0000] {subprocess.py:106} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T22:58:27.180+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-07T22:58:27.183+0000] {subprocess.py:106} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-07T22:58:27.185+0000] {subprocess.py:106} INFO - 	... 29 more
+[2026-05-07T22:58:27.188+0000] {subprocess.py:106} INFO - 
+[2026-05-07T22:58:27.190+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-05-07T22:58:27.193+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO SparkUI: Stopped Spark web UI at http://0efc5f0ea6d1:4040
+[2026-05-07T22:58:27.196+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-05-07T22:58:27.201+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO MemoryStore: MemoryStore cleared
+[2026-05-07T22:58:27.204+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO BlockManager: BlockManager stopped
+[2026-05-07T22:58:27.225+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-05-07T22:58:27.235+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-05-07T22:58:27.267+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO SparkContext: Successfully stopped SparkContext
+[2026-05-07T22:58:27.468+0000] {subprocess.py:106} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-05-07T22:58:27.631+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO ShutdownHookManager: Shutdown hook called
+[2026-05-07T22:58:27.635+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-85adb3f1-4aa8-43e8-a825-026f99aa9dca/pyspark-cee19d0d-06e9-4adc-baaa-1e5f9b1bba5c
+[2026-05-07T22:58:27.647+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-85adb3f1-4aa8-43e8-a825-026f99aa9dca
+[2026-05-07T22:58:27.659+0000] {subprocess.py:106} INFO - 26/05/07 22:58:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-bd6654c4-4ece-45d8-8ced-8919b4af8815
+[2026-05-07T22:58:27.736+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-05-07T22:58:27.799+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-07T22:58:27.802+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=bronze_to_silver, run_id=manual__2026-05-07T22:45:50.368079+00:00, execution_date=20260507T224550, start_date=20260507T225814, end_date=20260507T225827
+[2026-05-07T22:58:27.880+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T22:58:27.930+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T22:58:27.935+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

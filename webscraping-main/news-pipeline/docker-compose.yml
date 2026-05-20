@@ -1,0 +1,125 @@
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  environment:
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+    - AIRFLOW__CORE__FERNET_KEY=${FERNET_KEY}
+    - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=false
+    - AIRFLOW__CORE__LOAD_EXAMPLES=false
+    - AIRFLOW__WEBSERVER__SECRET_KEY=${WEBSERVER_SECRET_KEY}
+    - SPARK_HOME=/opt/spark
+    - JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+    - MINIO_ENDPOINT=http://minio:9000
+    - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
+    - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin}
+    - MINIO_BUCKET_BRONZE=bronze
+    - MINIO_BUCKET_SILVER=silver
+    - MINIO_BUCKET_GOLD=gold
+    - POSTGRES_ANALYTICS_HOST=postgres
+    - POSTGRES_ANALYTICS_PORT=5432
+    - POSTGRES_ANALYTICS_DB=news_analytics
+    - POSTGRES_ANALYTICS_USER=airflow
+    - POSTGRES_ANALYTICS_PASSWORD=airflow
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./data:/opt/airflow/data
+    - ./scraper:/opt/airflow/project/scraper
+    - ./processing:/opt/airflow/project/processing
+    - ./quality:/opt/airflow/project/quality
+    - ./governance:/opt/airflow/project/governance
+    - ./ingestion:/opt/airflow/project/ingestion
+    - ./visualization:/opt/airflow/project/visualization
+    - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+  depends_on:
+    postgres:
+      condition: service_healthy
+    minio:
+      condition: service_started
+
+services:
+  # ─── PostgreSQL (Airflow metadata + analytics for Power BI) ──
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ─── MinIO (Data Lake / S3-compatible storage) ────────────
+  minio:
+    image: minio/minio:RELEASE.2024-01-18T22-51-28Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: unless-stopped
+
+  # ─── MinIO Initialization (creates buckets) ───────────────
+  minio-init:
+    image: minio/mc:RELEASE.2024-01-18T07-03-39Z
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >
+      /bin/sh -c "
+        echo 'Waiting for MinIO to be ready...';
+        until /usr/bin/mc alias set local http://minio:9000 $${MINIO_ACCESS_KEY:-minioadmin} $${MINIO_SECRET_KEY:-minioadmin} > /dev/null 2>&1; do
+          echo 'MinIO not ready yet...'; sleep 2;
+        done;
+        /usr/bin/mc mb --ignore-existing local/bronze;
+        /usr/bin/mc mb --ignore-existing local/silver;
+        /usr/bin/mc mb --ignore-existing local/gold;
+        echo 'MinIO buckets created successfully';
+      "
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+
+  # ─── Airflow Initialization (runs once) ───────────────────
+  airflow-init:
+    <<: *airflow-common
+    command: ["init"]
+    restart: "no"
+
+  # ─── Airflow Webserver ────────────────────────────────────
+  airflow-webserver:
+    <<: *airflow-common
+    command: ["webserver"]
+    ports:
+      - "8080:8080"
+      - "8501:8501"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+  # ─── Airflow Scheduler ────────────────────────────────────
+  airflow-scheduler:
+    <<: *airflow-common
+    command: ["scheduler"]
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  minio_data:

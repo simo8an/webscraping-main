@@ -1,0 +1,176 @@
+[2026-05-16T15:11:29.769+0000] {processor.py:186} INFO - Started process (PID=237) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:11:29.771+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:11:29.774+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:29.774+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:11:38.165+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:11:40.374+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.373+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG:news_streaming_simulation
+[2026-05-16T15:11:40.417+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.416+0000] {override.py:1912} INFO - Created Permission View: can read on DAG:news_streaming_simulation
+[2026-05-16T15:11:40.444+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.443+0000] {override.py:1912} INFO - Created Permission View: can edit on DAG:news_streaming_simulation
+[2026-05-16T15:11:40.487+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.486+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG Run:news_streaming_simulation
+[2026-05-16T15:11:40.524+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.523+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Run:news_streaming_simulation
+[2026-05-16T15:11:40.559+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.557+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Run:news_streaming_simulation
+[2026-05-16T15:11:40.888+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.887+0000] {override.py:1912} INFO - Created Permission View: can create on DAG Run:news_streaming_simulation
+[2026-05-16T15:11:40.890+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.889+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:11:40.930+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.930+0000] {dag.py:3262} INFO - Creating ORM DAG for news_streaming_simulation
+[2026-05-16T15:11:40.966+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:11:40.965+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 14:45:00+00:00, run_after=2026-05-16 15:00:00+00:00
+[2026-05-16T15:11:41.043+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 11.282 seconds
+[2026-05-16T15:12:12.255+0000] {processor.py:186} INFO - Started process (PID=374) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:12:12.281+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:12:12.317+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:12:12.315+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:12:16.290+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:12:16.426+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:12:16.425+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:12:16.535+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:12:16.534+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:00:00+00:00, run_after=2026-05-16 15:15:00+00:00
+[2026-05-16T15:12:17.842+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 5.776 seconds
+[2026-05-16T15:12:48.215+0000] {processor.py:186} INFO - Started process (PID=533) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:12:48.219+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:12:48.234+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:12:48.232+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:12:49.563+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:12:49.621+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:12:49.621+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:12:49.670+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:12:49.669+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:00:00+00:00, run_after=2026-05-16 15:15:00+00:00
+[2026-05-16T15:12:49.706+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.512 seconds
+[2026-05-16T15:13:19.865+0000] {processor.py:186} INFO - Started process (PID=557) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:13:19.868+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:13:19.880+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:13:19.879+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:13:20.904+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:13:20.946+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:13:20.945+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:13:20.978+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:13:20.977+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:00:00+00:00, run_after=2026-05-16 15:15:00+00:00
+[2026-05-16T15:13:21.005+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.162 seconds
+[2026-05-16T15:13:51.521+0000] {processor.py:186} INFO - Started process (PID=574) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:13:51.522+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:13:51.526+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:13:51.525+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:13:52.270+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:13:52.336+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:13:52.335+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:13:52.374+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:13:52.374+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:00:00+00:00, run_after=2026-05-16 15:15:00+00:00
+[2026-05-16T15:13:52.405+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.891 seconds
+[2026-05-16T15:14:23.260+0000] {processor.py:186} INFO - Started process (PID=591) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:14:23.261+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:14:23.264+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:14:23.264+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:14:23.882+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:14:23.914+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:14:23.914+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:14:24.100+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:14:24.100+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:00:00+00:00, run_after=2026-05-16 15:15:00+00:00
+[2026-05-16T15:14:24.156+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.904 seconds
+[2026-05-16T15:14:54.588+0000] {processor.py:186} INFO - Started process (PID=608) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:14:54.589+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:14:54.593+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:14:54.592+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:14:55.258+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:14:55.318+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:14:55.318+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:14:55.383+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:14:55.382+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:00:00+00:00, run_after=2026-05-16 15:15:00+00:00
+[2026-05-16T15:14:55.426+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.845 seconds
+[2026-05-16T15:15:26.025+0000] {processor.py:186} INFO - Started process (PID=629) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:15:26.027+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:15:26.030+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:15:26.029+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:15:26.682+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:15:26.713+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:15:26.712+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:15:26.743+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:15:26.743+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:15:26.769+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.757 seconds
+[2026-05-16T15:15:57.428+0000] {processor.py:186} INFO - Started process (PID=646) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:15:57.429+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:15:57.432+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:15:57.432+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:15:58.139+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:15:58.184+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:15:58.184+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:15:58.222+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:15:58.222+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:15:58.247+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.828 seconds
+[2026-05-16T15:16:28.854+0000] {processor.py:186} INFO - Started process (PID=663) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:16:28.858+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:16:28.862+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:16:28.860+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:16:29.743+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:16:29.792+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:16:29.791+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:16:29.995+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:16:29.995+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:16:30.021+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.183 seconds
+[2026-05-16T15:17:00.269+0000] {processor.py:186} INFO - Started process (PID=690) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:17:00.270+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:17:00.275+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:17:00.274+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:17:01.111+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:17:01.145+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:17:01.145+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:17:01.175+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:17:01.174+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:17:01.198+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.937 seconds
+[2026-05-16T15:17:31.685+0000] {processor.py:186} INFO - Started process (PID=705) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:17:31.717+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:17:31.726+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:17:31.725+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:17:32.488+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:17:32.523+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:17:32.522+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:17:32.557+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:17:32.557+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:17:32.584+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.909 seconds
+[2026-05-16T15:18:03.088+0000] {processor.py:186} INFO - Started process (PID=724) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:18:03.090+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:18:03.097+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:18:03.095+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:18:04.198+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:18:04.255+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:18:04.254+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:18:04.307+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:18:04.306+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:18:04.347+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.274 seconds
+[2026-05-16T15:18:34.891+0000] {processor.py:186} INFO - Started process (PID=741) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:18:34.930+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:18:34.935+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:18:34.935+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:18:35.896+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:18:35.933+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:18:35.933+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:18:36.154+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:18:36.154+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:18:36.184+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.300 seconds
+[2026-05-16T15:19:06.420+0000] {processor.py:186} INFO - Started process (PID=758) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:19:06.421+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:19:06.427+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:19:06.425+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:19:07.175+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:19:07.214+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:19:07.213+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:19:07.248+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:19:07.248+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:19:07.273+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.861 seconds
+[2026-05-16T15:19:37.790+0000] {processor.py:186} INFO - Started process (PID=775) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:19:37.794+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:19:37.799+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:19:37.799+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:19:38.547+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:19:38.585+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:19:38.584+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:19:38.618+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:19:38.617+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:19:38.648+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.868 seconds
+[2026-05-16T15:20:09.211+0000] {processor.py:186} INFO - Started process (PID=792) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:20:09.212+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:20:09.216+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:20:09.215+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:20:09.962+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:20:10.003+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:20:10.002+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:20:10.046+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:20:10.046+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:15:00+00:00, run_after=2026-05-16 15:30:00+00:00
+[2026-05-16T15:20:10.093+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.891 seconds
+[2026-05-16T15:45:56.162+0000] {processor.py:186} INFO - Started process (PID=244) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:45:56.169+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:45:56.181+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:45:56.180+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:46:07.639+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:46:07.775+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:46:07.774+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:46:07.860+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:46:07.859+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:46:07.963+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 11.821 seconds
+[2026-05-16T15:46:39.061+0000] {processor.py:186} INFO - Started process (PID=273) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:46:39.067+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:46:39.121+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:46:39.102+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:46:43.531+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:46:43.638+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:46:43.637+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:46:43.694+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:46:43.694+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:46:43.717+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 4.807 seconds
+[2026-05-16T15:47:14.333+0000] {processor.py:186} INFO - Started process (PID=290) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:47:14.367+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:47:14.376+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:47:14.374+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:47:15.986+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:47:16.018+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:47:16.017+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:47:16.159+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:47:16.158+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:47:16.404+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 2.100 seconds
+[2026-05-16T15:47:46.928+0000] {processor.py:186} INFO - Started process (PID=308) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:47:46.930+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:47:46.933+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:47:46.933+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:47:47.762+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:47:47.793+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:47:47.793+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:47:47.820+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:47:47.819+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:47:47.838+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.917 seconds
+[2026-05-16T15:48:18.292+0000] {processor.py:186} INFO - Started process (PID=327) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:48:18.293+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:48:18.296+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:48:18.296+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:48:19.572+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:48:19.607+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:48:19.606+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:48:19.637+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:48:19.637+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:48:19.665+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.380 seconds
+[2026-05-16T15:48:49.893+0000] {processor.py:186} INFO - Started process (PID=344) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:48:49.894+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:48:49.897+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:48:49.896+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:48:50.819+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:48:50.847+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:48:50.847+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:48:50.878+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:48:50.877+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:48:50.898+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 1.013 seconds
+[2026-05-16T15:49:21.358+0000] {processor.py:186} INFO - Started process (PID=361) to work on /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:49:21.359+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/streaming_dag.py for tasks to queue
+[2026-05-16T15:49:21.362+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:49:21.362+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:49:22.172+0000] {processor.py:925} INFO - DAG(s) 'news_streaming_simulation' retrieved from /opt/airflow/dags/streaming_dag.py
+[2026-05-16T15:49:22.199+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:49:22.198+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-16T15:49:22.223+0000] {logging_mixin.py:190} INFO - [2026-05-16T15:49:22.223+0000] {dag.py:4180} INFO - Setting next_dagrun for news_streaming_simulation to 2026-05-16 15:45:00+00:00, run_after=2026-05-16 16:00:00+00:00
+[2026-05-16T15:49:22.244+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/streaming_dag.py took 0.894 seconds

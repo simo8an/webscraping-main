@@ -1,0 +1,26 @@
+[2026-05-10T15:29:55.054+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-10T15:29:55.075+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.bronze_to_silver scheduled__2026-05-10T14:00:00+00:00 [queued]>
+[2026-05-10T15:29:55.088+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.bronze_to_silver scheduled__2026-05-10T14:00:00+00:00 [queued]>
+[2026-05-10T15:29:55.089+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-10T15:29:55.102+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): bronze_to_silver> on 2026-05-10 14:00:00+00:00
+[2026-05-10T15:29:55.109+0000] {standard_task_runner.py:72} INFO - Started process 964 to run task
+[2026-05-10T15:29:55.112+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'bronze_to_silver', 'scheduled__2026-05-10T14:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpjzwyyjgn']
+[2026-05-10T15:29:55.116+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask bronze_to_silver
+[2026-05-10T15:29:55.169+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.bronze_to_silver scheduled__2026-05-10T14:00:00+00:00 [running]> on host cc3b6b769ead
+[2026-05-10T15:29:55.246+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-10T14:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-10T14:00:00+00:00'
+[2026-05-10T15:29:55.248+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-10T15:29:58.320+0000] {bronze_to_silver.py:48} INFO - Processing Bronze data for date partition: 2026/05/10
+[2026-05-10T15:29:58.322+0000] {bronze_to_silver.py:53} INFO - Reading from: s3a://bronze
+[2026-05-10T15:30:05.206+0000] {bronze_to_silver.py:60} INFO - Read 60 rows from s3a://bronze/bbc
+[2026-05-10T15:30:05.323+0000] {bronze_to_silver.py:63} WARNING - No Bronze data for cnn: [PATH_NOT_FOUND] Path does not exist: s3a://bronze/cnn/*/*/*/*.json.
+[2026-05-10T15:30:05.589+0000] {bronze_to_silver.py:76} INFO - Read 60 rows from Bronze layer
+[2026-05-10T15:30:06.666+0000] {bronze_to_silver.py:126} INFO - Transformation complete: 60 input -> 54 output (6 dropped)
+[2026-05-10T15:30:06.668+0000] {logging_mixin.py:190} INFO - {"row_counts": {"input": 60, "output": 54, "dropped": 6}}
+[2026-05-10T15:30:07.242+0000] {bronze_to_silver.py:138} INFO - Writing 54 rows to s3a://silver/bbc/2026/05/10
+[2026-05-10T15:30:09.704+0000] {bronze_to_silver.py:142} INFO - Bronze to Silver processing complete
+[2026-05-10T15:30:09.722+0000] {python.py:240} INFO - Done. Returned value was: {'input': 60, 'output': 54, 'dropped': 6}
+[2026-05-10T15:30:09.746+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-10T15:30:09.748+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=bronze_to_silver, run_id=scheduled__2026-05-10T14:00:00+00:00, execution_date=20260510T140000, start_date=20260510T152955, end_date=20260510T153009
+[2026-05-10T15:30:09.799+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-10T15:30:09.826+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-10T15:30:09.831+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

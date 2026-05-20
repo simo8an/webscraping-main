@@ -1,0 +1,39 @@
+[2026-05-08T12:00:01.295+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T12:00:01.319+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-08T11:45:00+00:00 [queued]>
+[2026-05-08T12:00:01.329+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-08T11:45:00+00:00 [queued]>
+[2026-05-08T12:00:01.331+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-05-08T12:00:01.345+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): poll_rss_feeds> on 2026-05-08 11:45:00+00:00
+[2026-05-08T12:00:01.352+0000] {standard_task_runner.py:72} INFO - Started process 334 to run task
+[2026-05-08T12:00:01.356+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_streaming_simulation', 'poll_rss_feeds', 'scheduled__2026-05-08T11:45:00+00:00', '--job-id', '97', '--raw', '--subdir', 'DAGS_FOLDER/streaming_dag.py', '--cfg-path', '/tmp/tmp6jvs73me']
+[2026-05-08T12:00:01.360+0000] {standard_task_runner.py:105} INFO - Job 97: Subtask poll_rss_feeds
+[2026-05-08T12:00:01.434+0000] {task_command.py:467} INFO - Running <TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-08T11:45:00+00:00 [running]> on host 10fff3231465
+[2026-05-08T12:00:01.726+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_streaming_simulation' AIRFLOW_CTX_TASK_ID='poll_rss_feeds' AIRFLOW_CTX_EXECUTION_DATE='2026-05-08T11:45:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-08T11:45:00+00:00'
+[2026-05-08T12:00:01.729+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T12:00:01.745+0000] {stream_ingest.py:64} INFO - Starting streaming ingestion...
+[2026-05-08T12:00:01.763+0000] {rss_reader.py:75} INFO - Reading BBC top_stories feed: https://feeds.bbci.co.uk/news/rss.xml
+[2026-05-08T12:00:02.089+0000] {rss_reader.py:77} INFO -   Found 35 articles
+[2026-05-08T12:00:02.092+0000] {rss_reader.py:75} INFO - Reading BBC world feed: https://feeds.bbci.co.uk/news/world/rss.xml
+[2026-05-08T12:00:02.336+0000] {rss_reader.py:77} INFO -   Found 40 articles
+[2026-05-08T12:00:02.338+0000] {rss_reader.py:75} INFO - Reading BBC technology feed: https://feeds.bbci.co.uk/news/technology/rss.xml
+[2026-05-08T12:00:02.549+0000] {rss_reader.py:77} INFO -   Found 21 articles
+[2026-05-08T12:00:02.550+0000] {rss_reader.py:75} INFO - Reading BBC science feed: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+[2026-05-08T12:00:02.735+0000] {rss_reader.py:77} INFO -   Found 42 articles
+[2026-05-08T12:00:02.737+0000] {rss_reader.py:75} INFO - Reading BBC business feed: https://feeds.bbci.co.uk/news/business/rss.xml
+[2026-05-08T12:00:02.913+0000] {rss_reader.py:77} INFO -   Found 49 articles
+[2026-05-08T12:00:02.915+0000] {rss_reader.py:75} INFO - Reading CNN top_stories feed: http://rss.cnn.com/rss/cnn_topstories.rss
+[2026-05-08T12:00:03.270+0000] {rss_reader.py:77} INFO -   Found 69 articles
+[2026-05-08T12:00:03.271+0000] {rss_reader.py:75} INFO - Reading CNN world feed: http://rss.cnn.com/rss/cnn_world.rss
+[2026-05-08T12:00:03.551+0000] {rss_reader.py:77} INFO -   Found 29 articles
+[2026-05-08T12:00:03.553+0000] {rss_reader.py:75} INFO - Reading CNN technology feed: http://rss.cnn.com/rss/cnn_tech.rss
+[2026-05-08T12:00:03.780+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-08T12:00:03.781+0000] {rss_reader.py:75} INFO - Reading CNN business feed: http://rss.cnn.com/rss/money_news_international.rss
+[2026-05-08T12:00:04.017+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-08T12:00:04.019+0000] {rss_reader.py:88} INFO - Total: 325, New: 0
+[2026-05-08T12:00:04.020+0000] {stream_ingest.py:77} INFO - Found 0 new articles
+[2026-05-08T12:00:04.026+0000] {stream_ingest.py:118} INFO - Stream ingestion complete: 0 stored, 0 skipped
+[2026-05-08T12:00:04.027+0000] {python.py:240} INFO - Done. Returned value was: (0, 0)
+[2026-05-08T12:00:04.060+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T12:00:04.062+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_streaming_simulation, task_id=poll_rss_feeds, run_id=scheduled__2026-05-08T11:45:00+00:00, execution_date=20260508T114500, start_date=20260508T120001, end_date=20260508T120004
+[2026-05-08T12:00:04.146+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T12:00:04.164+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T12:00:04.169+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

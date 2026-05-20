@@ -1,0 +1,28 @@
+{
+  "run_id": "scheduled__2026-05-08T13:00:00+00:00",
+  "timestamp": "2026-05-08T14:16:43.857388+00:00",
+  "source_files": [
+    "bronze/bbc",
+    "bronze/cnn"
+  ],
+  "output_files": [
+    "silver/bbc",
+    "silver/cnn",
+    "gold/articles_per_day",
+    "gold/articles_per_source",
+    "gold/articles_per_category",
+    "gold/top_keywords"
+  ],
+  "transformations": [
+    "strip_html",
+    "normalize_whitespace",
+    "deduplicate",
+    "aggregate"
+  ],
+  "row_counts": {
+    "input": 535,
+    "output": 271,
+    "dropped": 264
+  },
+  "quality_checks": {}
+}

@@ -1,0 +1,39 @@
+# ─── Airflow ──────────────────────────────────────────────
+apache-airflow==2.10.5
+apache-airflow-providers-apache-spark==4.11.3
+apache-airflow-providers-http==4.13.3
+
+# ─── Spark / Data Processing ──────────────────────────────
+pyspark==3.5.8
+pyarrow==14.0.2
+pandas==2.1.4
+
+# ─── Database (Airflow metadata) ──────────────────────────
+# CRITICAL: Must be <2.0 for Airflow 2.10
+SQLAlchemy==1.4.53
+psycopg2-binary==2.9.9
+
+# ─── Scraping ─────────────────────────────────────────────
+scrapy==2.11.2
+beautifulsoup4==4.12.3
+lxml==5.2.0
+requests==2.31.0
+feedparser==6.0.11
+newspaper4k==0.9.5
+fake-useragent==1.5.1
+
+# ─── Text Processing ──────────────────────────────────────
+langdetect==1.0.9
+python-dateutil==2.9.0.post0
+nltk==3.8.1
+
+# ─── Storage ──────────────────────────────────────────────
+minio==7.2.5
+
+# ─── Utilities ────────────────────────────────────────────
+python-dotenv==1.0.1
+tenacity==8.2.3
+
+# ─── Visualization ────────────────────────────────────────
+streamlit==1.30.0
+plotly==5.18.0

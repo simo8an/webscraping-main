@@ -1,0 +1,40 @@
+[2026-05-07T23:30:01.280+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T23:30:01.302+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-07T23:15:00+00:00 [queued]>
+[2026-05-07T23:30:01.313+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-07T23:15:00+00:00 [queued]>
+[2026-05-07T23:30:01.316+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-05-07T23:30:01.334+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): poll_rss_feeds> on 2026-05-07 23:15:00+00:00
+[2026-05-07T23:30:01.343+0000] {standard_task_runner.py:72} INFO - Started process 359 to run task
+[2026-05-07T23:30:01.349+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_streaming_simulation', 'poll_rss_feeds', 'scheduled__2026-05-07T23:15:00+00:00', '--job-id', '41', '--raw', '--subdir', 'DAGS_FOLDER/streaming_dag.py', '--cfg-path', '/tmp/tmpbl98asxb']
+[2026-05-07T23:30:01.355+0000] {standard_task_runner.py:105} INFO - Job 41: Subtask poll_rss_feeds
+[2026-05-07T23:30:01.455+0000] {task_command.py:467} INFO - Running <TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-07T23:15:00+00:00 [running]> on host 5cded6209f17
+[2026-05-07T23:30:01.585+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_streaming_simulation' AIRFLOW_CTX_TASK_ID='poll_rss_feeds' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T23:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T23:15:00+00:00'
+[2026-05-07T23:30:01.587+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-07T23:30:01.602+0000] {stream_ingest.py:64} INFO - Starting streaming ingestion...
+[2026-05-07T23:30:01.621+0000] {rss_reader.py:75} INFO - Reading BBC top_stories feed: https://feeds.bbci.co.uk/news/rss.xml
+[2026-05-07T23:30:01.916+0000] {rss_reader.py:77} INFO -   Found 33 articles
+[2026-05-07T23:30:01.918+0000] {rss_reader.py:75} INFO - Reading BBC world feed: https://feeds.bbci.co.uk/news/world/rss.xml
+[2026-05-07T23:30:02.084+0000] {rss_reader.py:77} INFO -   Found 38 articles
+[2026-05-07T23:30:02.086+0000] {rss_reader.py:75} INFO - Reading BBC technology feed: https://feeds.bbci.co.uk/news/technology/rss.xml
+[2026-05-07T23:30:02.273+0000] {rss_reader.py:77} INFO -   Found 21 articles
+[2026-05-07T23:30:02.275+0000] {rss_reader.py:75} INFO - Reading BBC science feed: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+[2026-05-07T23:30:02.446+0000] {rss_reader.py:77} INFO -   Found 42 articles
+[2026-05-07T23:30:02.447+0000] {rss_reader.py:75} INFO - Reading BBC business feed: https://feeds.bbci.co.uk/news/business/rss.xml
+[2026-05-07T23:30:02.625+0000] {rss_reader.py:77} INFO -   Found 50 articles
+[2026-05-07T23:30:02.627+0000] {rss_reader.py:75} INFO - Reading CNN top_stories feed: http://rss.cnn.com/rss/cnn_topstories.rss
+[2026-05-07T23:30:03.046+0000] {rss_reader.py:77} INFO -   Found 69 articles
+[2026-05-07T23:30:03.053+0000] {rss_reader.py:75} INFO - Reading CNN world feed: http://rss.cnn.com/rss/cnn_world.rss
+[2026-05-07T23:30:03.407+0000] {rss_reader.py:77} INFO -   Found 29 articles
+[2026-05-07T23:30:03.408+0000] {rss_reader.py:75} INFO - Reading CNN technology feed: http://rss.cnn.com/rss/cnn_tech.rss
+[2026-05-07T23:30:03.801+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-07T23:30:03.802+0000] {rss_reader.py:75} INFO - Reading CNN business feed: http://rss.cnn.com/rss/money_news_international.rss
+[2026-05-07T23:30:04.122+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-07T23:30:04.124+0000] {rss_reader.py:88} INFO - Total: 322, New: 1
+[2026-05-07T23:30:04.126+0000] {stream_ingest.py:77} INFO - Found 1 new articles
+[2026-05-07T23:30:04.526+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/07/67016560-491d-4992-b5e2-34239d0c2c1b.json
+[2026-05-07T23:30:04.533+0000] {stream_ingest.py:118} INFO - Stream ingestion complete: 1 stored, 0 skipped
+[2026-05-07T23:30:04.534+0000] {python.py:240} INFO - Done. Returned value was: (1, 0)
+[2026-05-07T23:30:04.566+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-07T23:30:04.567+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_streaming_simulation, task_id=poll_rss_feeds, run_id=scheduled__2026-05-07T23:15:00+00:00, execution_date=20260507T231500, start_date=20260507T233001, end_date=20260507T233004
+[2026-05-07T23:30:04.618+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T23:30:04.637+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T23:30:04.642+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

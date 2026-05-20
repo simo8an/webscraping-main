@@ -1,0 +1,904 @@
+[2026-05-08T00:52:46.075+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T00:52:46.152+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.silver_to_gold scheduled__2026-05-07T23:00:00+00:00 [queued]>
+[2026-05-08T00:52:46.184+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.silver_to_gold scheduled__2026-05-07T23:00:00+00:00 [queued]>
+[2026-05-08T00:52:46.187+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-08T00:52:46.227+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): silver_to_gold> on 2026-05-07 23:00:00+00:00
+[2026-05-08T00:52:46.244+0000] {standard_task_runner.py:72} INFO - Started process 1768 to run task
+[2026-05-08T00:52:46.263+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'silver_to_gold', 'scheduled__2026-05-07T23:00:00+00:00', '--job-id', '74', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmp830_d53v']
+[2026-05-08T00:52:46.272+0000] {standard_task_runner.py:105} INFO - Job 74: Subtask silver_to_gold
+[2026-05-08T00:52:46.481+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.silver_to_gold scheduled__2026-05-07T23:00:00+00:00 [running]> on host 10fff3231465
+[2026-05-08T00:52:46.780+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='silver_to_gold' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T23:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T23:00:00+00:00'
+[2026-05-08T00:52:46.784+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T00:52:46.824+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-08T00:52:46.829+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'spark-submit --master local[2] /opt/***/project/processing/silver_to_gold.py']
+[2026-05-08T00:52:46.869+0000] {subprocess.py:99} INFO - Output:
+[2026-05-08T00:52:57.336+0000] {subprocess.py:106} INFO - 26/05/08 00:52:57 INFO SparkContext: Running Spark version 3.5.8
+[2026-05-08T00:52:57.345+0000] {subprocess.py:106} INFO - 26/05/08 00:52:57 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-05-08T00:52:57.348+0000] {subprocess.py:106} INFO - 26/05/08 00:52:57 INFO SparkContext: Java version 17.0.19
+[2026-05-08T00:52:57.642+0000] {subprocess.py:106} INFO - 26/05/08 00:52:57 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-08T00:52:58.013+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO ResourceUtils: ==============================================================
+[2026-05-08T00:52:58.016+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-08T00:52:58.020+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO ResourceUtils: ==============================================================
+[2026-05-08T00:52:58.023+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SparkContext: Submitted application: SilverToGold
+[2026-05-08T00:52:58.093+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-08T00:52:58.110+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-08T00:52:58.112+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-08T00:52:58.238+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SecurityManager: Changing view acls to: ***
+[2026-05-08T00:52:58.258+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SecurityManager: Changing modify acls to: ***
+[2026-05-08T00:52:58.269+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SecurityManager: Changing view acls groups to:
+[2026-05-08T00:52:58.276+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-08T00:52:58.279+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-05-08T00:52:58.742+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO Utils: Successfully started service 'sparkDriver' on port 45743.
+[2026-05-08T00:52:58.803+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-08T00:52:58.873+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-08T00:52:58.902+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-08T00:52:58.904+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-08T00:52:58.912+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-08T00:52:58.948+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-61ea56a1-0a09-4aeb-9547-f1ebbc7b4e84
+[2026-05-08T00:52:58.970+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-08T00:52:58.995+0000] {subprocess.py:106} INFO - 26/05/08 00:52:58 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-08T00:52:59.198+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-08T00:52:59.281+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-08T00:52:59.450+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Executor: Starting executor ID driver on host 10fff3231465
+[2026-05-08T00:52:59.452+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-05-08T00:52:59.455+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Executor: Java version 17.0.19
+[2026-05-08T00:52:59.465+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-08T00:52:59.468+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3d149bb1 for default.
+[2026-05-08T00:52:59.506+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35127.
+[2026-05-08T00:52:59.508+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO NettyBlockTransferService: Server created on 10fff3231465:35127
+[2026-05-08T00:52:59.510+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-08T00:52:59.521+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10fff3231465, 35127, None)
+[2026-05-08T00:52:59.527+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO BlockManagerMasterEndpoint: Registering block manager 10fff3231465:35127 with 434.4 MiB RAM, BlockManagerId(driver, 10fff3231465, 35127, None)
+[2026-05-08T00:52:59.532+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10fff3231465, 35127, None)
+[2026-05-08T00:52:59.535+0000] {subprocess.py:106} INFO - 26/05/08 00:52:59 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10fff3231465, 35127, None)
+[2026-05-08T00:53:00.390+0000] {subprocess.py:106} INFO - INFO:__main__:Processing Silver data for date partition: 2026/05/08
+[2026-05-08T00:53:00.516+0000] {subprocess.py:106} INFO - 26/05/08 00:53:00 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-05-08T00:53:00.532+0000] {subprocess.py:106} INFO - 26/05/08 00:53:00 INFO SharedState: Warehouse path is 'file:/tmp/***tmpbq4o45gc/spark-warehouse'.
+[2026-05-08T00:53:02.473+0000] {subprocess.py:106} INFO - 26/05/08 00:53:02 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-05-08T00:53:02.499+0000] {subprocess.py:106} INFO - 26/05/08 00:53:02 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+[2026-05-08T00:53:02.502+0000] {subprocess.py:106} INFO - 26/05/08 00:53:02 INFO MetricsSystemImpl: s3a-file-system metrics system started
+[2026-05-08T00:53:04.583+0000] {subprocess.py:106} INFO - 26/05/08 00:53:04 INFO InMemoryFileIndex: It took 127 ms to list leaf files for 1 paths.
+[2026-05-08T00:53:05.392+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:05.421+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:05.423+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:05.425+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:05.426+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:05.434+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:05.563+0000] {subprocess.py:106} INFO - 26/05/08 00:53:05 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 104.5 KiB, free 434.3 MiB)
+[2026-05-08T00:53:06.066+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 37.7 KiB, free 434.3 MiB)
+[2026-05-08T00:53:06.072+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 10fff3231465:35127 (size: 37.7 KiB, free: 434.4 MiB)
+[2026-05-08T00:53:06.080+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:06.111+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:06.113+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:06.203+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 8987 bytes)
+[2026-05-08T00:53:06.242+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+[2026-05-08T00:53:06.563+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:06.967+0000] {subprocess.py:106} INFO - 26/05/08 00:53:06 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1347 bytes result sent to driver
+[2026-05-08T00:53:07.011+0000] {subprocess.py:106} INFO - 26/05/08 00:53:07 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 836 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:07.020+0000] {subprocess.py:106} INFO - 26/05/08 00:53:07 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:07.030+0000] {subprocess.py:106} INFO - 26/05/08 00:53:07 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 1.572 s
+[2026-05-08T00:53:07.052+0000] {subprocess.py:106} INFO - 26/05/08 00:53:07 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:07.054+0000] {subprocess.py:106} INFO - 26/05/08 00:53:07 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+[2026-05-08T00:53:07.068+0000] {subprocess.py:106} INFO - 26/05/08 00:53:07 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 1.672241 s
+[2026-05-08T00:53:08.425+0000] {subprocess.py:106} INFO - 26/05/08 00:53:08 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 10fff3231465:35127 in memory (size: 37.7 KiB, free: 434.4 MiB)
+[2026-05-08T00:53:09.408+0000] {subprocess.py:106} INFO - 26/05/08 00:53:09 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:09.411+0000] {subprocess.py:106} INFO - 26/05/08 00:53:09 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:10.195+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO CodeGenerator: Code generated in 423.95561 ms
+[2026-05-08T00:53:10.271+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 203.1 KiB, free 434.2 MiB)
+[2026-05-08T00:53:10.301+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 35.4 KiB, free 434.2 MiB)
+[2026-05-08T00:53:10.304+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 10fff3231465:35127 (size: 35.4 KiB, free: 434.4 MiB)
+[2026-05-08T00:53:10.309+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO SparkContext: Created broadcast 1 from count at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:10.345+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:10.462+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Registering RDD 5 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 0
+[2026-05-08T00:53:10.469+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Got map stage job 1 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:10.472+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Final stage: ShuffleMapStage 1 (count at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:10.474+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:10.476+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:10.479+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[5] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:10.698+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 17.0 KiB, free 434.2 MiB)
+[2026-05-08T00:53:10.704+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 7.8 KiB, free 434.1 MiB)
+[2026-05-08T00:53:10.708+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 10fff3231465:35127 (size: 7.8 KiB, free: 434.4 MiB)
+[2026-05-08T00:53:10.710+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:10.716+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[5] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:10.718+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:10.728+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 9646 bytes)
+[2026-05-08T00:53:10.734+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+[2026-05-08T00:53:10.911+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO CodeGenerator: Code generated in 55.252663 ms
+[2026-05-08T00:53:10.937+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO FileScanRDD: Reading File path: s3a://silver/bbc/2026/05/08/part-00000-ad7bcd68-7cf8-465c-9d68-80180b91d60f-c000.snappy.parquet, range: 0-488742, partition values: [empty row]
+[2026-05-08T00:53:10.974+0000] {subprocess.py:106} INFO - 26/05/08 00:53:10 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:11.203+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 2111 bytes result sent to driver
+[2026-05-08T00:53:11.210+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 490 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:11.214+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:11.216+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: ShuffleMapStage 1 (count at NativeMethodAccessorImpl.java:0) finished in 0.727 s
+[2026-05-08T00:53:11.224+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:11.228+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:11.230+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:11.232+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:11.299+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO CodeGenerator: Code generated in 19.83023 ms
+[2026-05-08T00:53:11.332+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO SparkContext: Starting job: count at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:11.336+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Got job 2 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:11.338+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Final stage: ResultStage 3 (count at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:11.340+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+[2026-05-08T00:53:11.344+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:11.346+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[8] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:11.358+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 12.5 KiB, free 434.1 MiB)
+[2026-05-08T00:53:11.380+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 5.9 KiB, free 434.1 MiB)
+[2026-05-08T00:53:11.382+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 10fff3231465:35127 (size: 5.9 KiB, free: 434.4 MiB)
+[2026-05-08T00:53:11.385+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:11.388+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 3 (MapPartitionsRDD[8] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:11.392+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 10fff3231465:35127 in memory (size: 7.8 KiB, free: 434.4 MiB)
+[2026-05-08T00:53:11.394+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSchedulerImpl: Adding task set 3.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:11.400+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 2) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:11.402+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO Executor: Running task 0.0 in stage 3.0 (TID 2)
+[2026-05-08T00:53:11.482+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO ShuffleBlockFetcherIterator: Getting 1 (60.0 B) non-empty blocks including 1 (60.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:11.487+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 24 ms
+[2026-05-08T00:53:11.533+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO CodeGenerator: Code generated in 36.199693 ms
+[2026-05-08T00:53:11.576+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO Executor: Finished task 0.0 in stage 3.0 (TID 2). 3894 bytes result sent to driver
+[2026-05-08T00:53:11.586+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 2) in 196 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:11.588+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSchedulerImpl: Removed TaskSet 3.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:11.592+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: ResultStage 3 (count at NativeMethodAccessorImpl.java:0) finished in 0.235 s
+[2026-05-08T00:53:11.594+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:11.596+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSchedulerImpl: Killing all running tasks in stage 3: Stage finished
+[2026-05-08T00:53:11.598+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Job 2 finished: count at NativeMethodAccessorImpl.java:0, took 0.259597 s
+[2026-05-08T00:53:11.603+0000] {subprocess.py:106} INFO - INFO:__main__:Read 160 rows from s3a://silver/bbc/2026/05/08
+[2026-05-08T00:53:11.687+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO InMemoryFileIndex: It took 19 ms to list leaf files for 1 paths.
+[2026-05-08T00:53:11.787+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:11.794+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Got job 3 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:11.797+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Final stage: ResultStage 4 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:11.799+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:11.802+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:11.805+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[10] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:11.826+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 104.5 KiB, free 434.0 MiB)
+[2026-05-08T00:53:11.847+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 37.8 KiB, free 434.0 MiB)
+[2026-05-08T00:53:11.849+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 10fff3231465:35127 (size: 37.8 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:11.854+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:11.857+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[10] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:11.864+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:11.868+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 10fff3231465:35127 in memory (size: 5.9 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:11.872+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 3) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 8987 bytes)
+[2026-05-08T00:53:11.875+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO Executor: Running task 0.0 in stage 4.0 (TID 3)
+[2026-05-08T00:53:11.990+0000] {subprocess.py:106} INFO - 26/05/08 00:53:11 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:12.020+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO Executor: Finished task 0.0 in stage 4.0 (TID 3). 1304 bytes result sent to driver
+[2026-05-08T00:53:12.026+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 3) in 165 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:12.035+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: ResultStage 4 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.225 s
+[2026-05-08T00:53:12.038+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Removed TaskSet 4.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:12.040+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:12.042+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
+[2026-05-08T00:53:12.050+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Job 3 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.242129 s
+[2026-05-08T00:53:12.158+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:12.161+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:12.223+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 203.1 KiB, free 433.8 MiB)
+[2026-05-08T00:53:12.244+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 35.4 KiB, free 433.8 MiB)
+[2026-05-08T00:53:12.246+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 10fff3231465:35127 (size: 35.4 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:12.253+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO SparkContext: Created broadcast 5 from count at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:12.255+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:12.266+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Registering RDD 14 (count at NativeMethodAccessorImpl.java:0) as input to shuffle 1
+[2026-05-08T00:53:12.268+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Got map stage job 4 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:12.271+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Final stage: ShuffleMapStage 5 (count at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:12.273+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:12.276+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:12.278+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Submitting ShuffleMapStage 5 (MapPartitionsRDD[14] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:12.280+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 17.0 KiB, free 433.8 MiB)
+[2026-05-08T00:53:12.281+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 7.8 KiB, free 433.8 MiB)
+[2026-05-08T00:53:12.285+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 10fff3231465:35127 (size: 7.8 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:12.286+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:12.288+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 5 (MapPartitionsRDD[14] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:12.291+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Adding task set 5.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:12.292+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 4) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 9646 bytes)
+[2026-05-08T00:53:12.294+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO Executor: Running task 0.0 in stage 5.0 (TID 4)
+[2026-05-08T00:53:12.309+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileScanRDD: Reading File path: s3a://silver/cnn/2026/05/08/part-00000-e9dc7ccd-48dc-4c05-aadb-04d0a23b29aa-c000.snappy.parquet, range: 0-252605, partition values: [empty row]
+[2026-05-08T00:53:12.330+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:12.374+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO Executor: Finished task 0.0 in stage 5.0 (TID 4). 2068 bytes result sent to driver
+[2026-05-08T00:53:12.376+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 4) in 88 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:12.380+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:12.382+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: ShuffleMapStage 5 (count at NativeMethodAccessorImpl.java:0) finished in 0.106 s
+[2026-05-08T00:53:12.389+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:12.391+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:12.392+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:12.396+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:12.430+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO SparkContext: Starting job: count at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:12.440+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Got job 5 (count at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:12.442+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Final stage: ResultStage 7 (count at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:12.444+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+[2026-05-08T00:53:12.446+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:12.448+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[17] at count at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:12.450+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 12.5 KiB, free 433.8 MiB)
+[2026-05-08T00:53:12.452+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 5.9 KiB, free 433.8 MiB)
+[2026-05-08T00:53:12.456+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 10fff3231465:35127 (size: 5.9 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:12.458+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:12.461+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[17] at count at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:12.463+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:12.465+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 5) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:12.468+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO Executor: Running task 0.0 in stage 7.0 (TID 5)
+[2026-05-08T00:53:12.475+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO ShuffleBlockFetcherIterator: Getting 1 (60.0 B) non-empty blocks including 1 (60.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:12.477+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-05-08T00:53:12.482+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO Executor: Finished task 0.0 in stage 7.0 (TID 5). 3851 bytes result sent to driver
+[2026-05-08T00:53:12.486+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 5) in 26 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:12.488+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Removed TaskSet 7.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:12.493+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: ResultStage 7 (count at NativeMethodAccessorImpl.java:0) finished in 0.050 s
+[2026-05-08T00:53:12.495+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:12.497+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO TaskSchedulerImpl: Killing all running tasks in stage 7: Stage finished
+[2026-05-08T00:53:12.499+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO DAGScheduler: Job 5 finished: count at NativeMethodAccessorImpl.java:0, took 0.060921 s
+[2026-05-08T00:53:12.503+0000] {subprocess.py:106} INFO - INFO:__main__:Read 64 rows from s3a://silver/cnn/2026/05/08
+[2026-05-08T00:53:12.849+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:12.851+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:12.854+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:12.856+0000] {subprocess.py:106} INFO - 26/05/08 00:53:12 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:13.155+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodeGenerator: Code generated in 169.838204 ms
+[2026-05-08T00:53:13.163+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 203.3 KiB, free 433.6 MiB)
+[2026-05-08T00:53:13.184+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 35.5 KiB, free 433.5 MiB)
+[2026-05-08T00:53:13.188+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 10fff3231465:35127 (size: 35.5 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:13.190+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO SparkContext: Created broadcast 8 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:13.193+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:13.205+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 203.3 KiB, free 433.3 MiB)
+[2026-05-08T00:53:13.225+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 35.5 KiB, free 433.3 MiB)
+[2026-05-08T00:53:13.229+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 10fff3231465:35127 (size: 35.5 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:13.232+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO SparkContext: Created broadcast 9 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:13.234+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:13.326+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Registering RDD 24 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 2
+[2026-05-08T00:53:13.329+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Got map stage job 6 (parquet at NativeMethodAccessorImpl.java:0) with 2 output partitions
+[2026-05-08T00:53:13.335+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Final stage: ShuffleMapStage 8 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:13.338+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:13.340+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:13.342+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Submitting ShuffleMapStage 8 (MapPartitionsRDD[24] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:13.346+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 42.3 KiB, free 433.2 MiB)
+[2026-05-08T00:53:13.351+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 18.9 KiB, free 433.2 MiB)
+[2026-05-08T00:53:13.356+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on 10fff3231465:35127 (size: 18.9 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:13.368+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:13.370+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 8 (MapPartitionsRDD[24] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+[2026-05-08T00:53:13.372+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO TaskSchedulerImpl: Adding task set 8.0 with 2 tasks resource profile 0
+[2026-05-08T00:53:13.382+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 6) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:13.384+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO TaskSetManager: Starting task 1.0 in stage 8.0 (TID 7) (10fff3231465, executor driver, partition 1, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:13.387+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO Executor: Running task 1.0 in stage 8.0 (TID 7)
+[2026-05-08T00:53:13.389+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO Executor: Running task 0.0 in stage 8.0 (TID 6)
+[2026-05-08T00:53:13.500+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodeGenerator: Code generated in 108.121042 ms
+[2026-05-08T00:53:13.578+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodeGenerator: Code generated in 50.355785 ms
+[2026-05-08T00:53:13.623+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodeGenerator: Code generated in 27.181897 ms
+[2026-05-08T00:53:13.664+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodeGenerator: Code generated in 19.806228 ms
+[2026-05-08T00:53:13.702+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodeGenerator: Code generated in 19.542008 ms
+[2026-05-08T00:53:13.728+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO FileScanRDD: Reading File path: s3a://silver/bbc/2026/05/08/part-00000-ad7bcd68-7cf8-465c-9d68-80180b91d60f-c000.snappy.parquet, range: 0-488742, partition values: [empty row]
+[2026-05-08T00:53:13.735+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO FileScanRDD: Reading File path: s3a://silver/cnn/2026/05/08/part-00000-e9dc7ccd-48dc-4c05-aadb-04d0a23b29aa-c000.snappy.parquet, range: 0-252605, partition values: [empty row]
+[2026-05-08T00:53:13.767+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:13.780+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:13.914+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodecPool: Got brand-new decompressor [.snappy]
+[2026-05-08T00:53:13.916+0000] {subprocess.py:106} INFO - 26/05/08 00:53:13 INFO CodecPool: Got brand-new decompressor [.snappy]
+[2026-05-08T00:53:14.302+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO Executor: Finished task 1.0 in stage 8.0 (TID 7). 2943 bytes result sent to driver
+[2026-05-08T00:53:14.306+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO Executor: Finished task 0.0 in stage 8.0 (TID 6). 2943 bytes result sent to driver
+[2026-05-08T00:53:14.309+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO TaskSetManager: Finished task 1.0 in stage 8.0 (TID 7) in 945 ms on 10fff3231465 (executor driver) (1/2)
+[2026-05-08T00:53:14.316+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 6) in 951 ms on 10fff3231465 (executor driver) (2/2)
+[2026-05-08T00:53:14.318+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO TaskSchedulerImpl: Removed TaskSet 8.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:14.321+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: ShuffleMapStage 8 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.980 s
+[2026-05-08T00:53:14.326+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:14.329+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:14.331+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:14.333+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:14.341+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO ShufflePartitionsUtil: For shuffle(2), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-05-08T00:53:14.675+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:14.695+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:14.700+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:14.702+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:14.705+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:14.707+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:14.709+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:14.780+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+[2026-05-08T00:53:14.843+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO CodeGenerator: Code generated in 42.405178 ms
+[2026-05-08T00:53:14.908+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:14.912+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: Got job 7 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:14.915+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: Final stage: ResultStage 10 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:14.917+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 9)
+[2026-05-08T00:53:14.919+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:14.921+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO DAGScheduler: Submitting ResultStage 10 (MapPartitionsRDD[27] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:14.996+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 244.2 KiB, free 433.0 MiB)
+[2026-05-08T00:53:14.998+0000] {subprocess.py:106} INFO - 26/05/08 00:53:14 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 90.8 KiB, free 432.9 MiB)
+[2026-05-08T00:53:15.004+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on 10fff3231465:35127 (size: 90.8 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:15.007+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:15.010+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 10 (MapPartitionsRDD[27] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:15.012+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO TaskSchedulerImpl: Adding task set 10.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:15.016+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 8) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:15.025+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO Executor: Running task 0.0 in stage 10.0 (TID 8)
+[2026-05-08T00:53:15.238+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO ShuffleBlockFetcherIterator: Getting 2 (160.0 B) non-empty blocks including 2 (160.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:15.247+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 6 ms
+[2026-05-08T00:53:15.311+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO CodeGenerator: Code generated in 69.505073 ms
+[2026-05-08T00:53:15.316+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:15.324+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:15.326+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:15.329+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:15.331+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:15.334+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:15.337+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:15.339+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:15.381+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+[2026-05-08T00:53:15.404+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+[2026-05-08T00:53:15.409+0000] {subprocess.py:106} INFO - {
+[2026-05-08T00:53:15.418+0000] {subprocess.py:106} INFO -   "type" : "struct",
+[2026-05-08T00:53:15.421+0000] {subprocess.py:106} INFO -   "fields" : [ {
+[2026-05-08T00:53:15.423+0000] {subprocess.py:106} INFO -     "name" : "date",
+[2026-05-08T00:53:15.431+0000] {subprocess.py:106} INFO -     "type" : "date",
+[2026-05-08T00:53:15.441+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:15.443+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:15.446+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:15.448+0000] {subprocess.py:106} INFO -     "name" : "source",
+[2026-05-08T00:53:15.454+0000] {subprocess.py:106} INFO -     "type" : "string",
+[2026-05-08T00:53:15.457+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:15.464+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:15.466+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:15.470+0000] {subprocess.py:106} INFO -     "name" : "count",
+[2026-05-08T00:53:15.477+0000] {subprocess.py:106} INFO -     "type" : "long",
+[2026-05-08T00:53:15.481+0000] {subprocess.py:106} INFO -     "nullable" : false,
+[2026-05-08T00:53:15.488+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:15.490+0000] {subprocess.py:106} INFO -   } ]
+[2026-05-08T00:53:15.492+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:15.495+0000] {subprocess.py:106} INFO - and corresponding Parquet message type:
+[2026-05-08T00:53:15.497+0000] {subprocess.py:106} INFO - message spark_schema {
+[2026-05-08T00:53:15.506+0000] {subprocess.py:106} INFO -   optional int32 date (DATE);
+[2026-05-08T00:53:15.508+0000] {subprocess.py:106} INFO -   optional binary source (STRING);
+[2026-05-08T00:53:15.510+0000] {subprocess.py:106} INFO -   required int64 count;
+[2026-05-08T00:53:15.517+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:15.521+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:15.525+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:15.552+0000] {subprocess.py:106} INFO - 26/05/08 00:53:15 INFO CodecPool: Got brand-new compressor [.snappy]
+[2026-05-08T00:53:16.393+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO FileOutputCommitter: Saved output of task 'attempt_202605080053141632720444465179674_0010_m_000000_8' to s3a://gold/articles_per_day/date=2026-05-08/_temporary/0/task_202605080053141632720444465179674_0010_m_000000
+[2026-05-08T00:53:16.403+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO SparkHadoopMapRedUtil: attempt_202605080053141632720444465179674_0010_m_000000_8: Committed. Elapsed time: 271 ms.
+[2026-05-08T00:53:16.407+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO Executor: Finished task 0.0 in stage 10.0 (TID 8). 5553 bytes result sent to driver
+[2026-05-08T00:53:16.421+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 8) in 1403 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:16.429+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO TaskSchedulerImpl: Removed TaskSet 10.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:16.444+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO DAGScheduler: ResultStage 10 (parquet at NativeMethodAccessorImpl.java:0) finished in 1.516 s
+[2026-05-08T00:53:16.446+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO DAGScheduler: Job 7 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:16.449+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO TaskSchedulerImpl: Killing all running tasks in stage 10: Stage finished
+[2026-05-08T00:53:16.452+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO DAGScheduler: Job 7 finished: parquet at NativeMethodAccessorImpl.java:0, took 1.531279 s
+[2026-05-08T00:53:16.459+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO FileFormatWriter: Start to commit write Job f9ed03bc-e8c9-47d1-a2b7-b6934292b772.
+[2026-05-08T00:53:16.784+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO FileFormatWriter: Write Job f9ed03bc-e8c9-47d1-a2b7-b6934292b772 committed. Elapsed time: 335 ms.
+[2026-05-08T00:53:16.795+0000] {subprocess.py:106} INFO - 26/05/08 00:53:16 INFO FileFormatWriter: Finished processing stats for write job f9ed03bc-e8c9-47d1-a2b7-b6934292b772.
+[2026-05-08T00:53:16.803+0000] {subprocess.py:106} INFO - INFO:__main__:Wrote articles_per_day to s3a://gold/articles_per_day/date=2026-05-08
+[2026-05-08T00:53:17.189+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:17.192+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:17.198+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:17.203+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:17.412+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO CodeGenerator: Code generated in 69.698989 ms
+[2026-05-08T00:53:17.430+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 203.4 KiB, free 432.7 MiB)
+[2026-05-08T00:53:17.455+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 35.6 KiB, free 432.7 MiB)
+[2026-05-08T00:53:17.465+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on 10fff3231465:35127 (size: 35.6 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:17.470+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO SparkContext: Created broadcast 12 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:17.474+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:17.484+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 203.4 KiB, free 432.5 MiB)
+[2026-05-08T00:53:17.520+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 35.6 KiB, free 432.4 MiB)
+[2026-05-08T00:53:17.528+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on 10fff3231465:35127 (size: 35.6 KiB, free: 434.0 MiB)
+[2026-05-08T00:53:17.532+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO SparkContext: Created broadcast 13 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:17.538+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:17.584+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Registering RDD 35 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 3
+[2026-05-08T00:53:17.591+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Got map stage job 8 (parquet at NativeMethodAccessorImpl.java:0) with 2 output partitions
+[2026-05-08T00:53:17.604+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Final stage: ShuffleMapStage 11 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:17.606+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:17.610+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:17.612+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Submitting ShuffleMapStage 11 (MapPartitionsRDD[35] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:17.623+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 35.6 KiB, free 432.4 MiB)
+[2026-05-08T00:53:17.638+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 16.1 KiB, free 432.4 MiB)
+[2026-05-08T00:53:17.641+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on 10fff3231465:35127 (size: 16.1 KiB, free: 434.0 MiB)
+[2026-05-08T00:53:17.648+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:17.651+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 11 (MapPartitionsRDD[35] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+[2026-05-08T00:53:17.659+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO TaskSchedulerImpl: Adding task set 11.0 with 2 tasks resource profile 0
+[2026-05-08T00:53:17.665+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 9) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:17.668+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO TaskSetManager: Starting task 1.0 in stage 11.0 (TID 10) (10fff3231465, executor driver, partition 1, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:17.673+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO Executor: Running task 1.0 in stage 11.0 (TID 10)
+[2026-05-08T00:53:17.680+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO Executor: Running task 0.0 in stage 11.0 (TID 9)
+[2026-05-08T00:53:17.759+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO CodeGenerator: Code generated in 61.83378 ms
+[2026-05-08T00:53:17.964+0000] {subprocess.py:106} INFO - 26/05/08 00:53:17 INFO CodeGenerator: Code generated in 164.921951 ms
+[2026-05-08T00:53:18.053+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 35.206022 ms
+[2026-05-08T00:53:18.076+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO FileScanRDD: Reading File path: s3a://silver/bbc/2026/05/08/part-00000-ad7bcd68-7cf8-465c-9d68-80180b91d60f-c000.snappy.parquet, range: 0-488742, partition values: [empty row]
+[2026-05-08T00:53:18.088+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO FileScanRDD: Reading File path: s3a://silver/cnn/2026/05/08/part-00000-e9dc7ccd-48dc-4c05-aadb-04d0a23b29aa-c000.snappy.parquet, range: 0-252605, partition values: [empty row]
+[2026-05-08T00:53:18.106+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:18.120+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:18.264+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 23.41141 ms
+[2026-05-08T00:53:18.394+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 45.370608 ms
+[2026-05-08T00:53:18.421+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 18.50613 ms
+[2026-05-08T00:53:18.468+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 27.517127 ms
+[2026-05-08T00:53:18.503+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 26.198426 ms
+[2026-05-08T00:53:18.527+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO Executor: Finished task 1.0 in stage 11.0 (TID 10). 2793 bytes result sent to driver
+[2026-05-08T00:53:18.530+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO Executor: Finished task 0.0 in stage 11.0 (TID 9). 2793 bytes result sent to driver
+[2026-05-08T00:53:18.534+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 9) in 878 ms on 10fff3231465 (executor driver) (1/2)
+[2026-05-08T00:53:18.558+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO TaskSetManager: Finished task 1.0 in stage 11.0 (TID 10) in 901 ms on 10fff3231465 (executor driver) (2/2)
+[2026-05-08T00:53:18.561+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO TaskSchedulerImpl: Removed TaskSet 11.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:18.566+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO DAGScheduler: ShuffleMapStage 11 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.969 s
+[2026-05-08T00:53:18.569+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:18.580+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:18.585+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:18.587+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:18.589+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO ShufflePartitionsUtil: For shuffle(3), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-05-08T00:53:18.681+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:18.685+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:18.688+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:18.691+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:18.694+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:18.696+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:18.698+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:18.924+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO CodeGenerator: Code generated in 152.75451 ms
+[2026-05-08T00:53:18.993+0000] {subprocess.py:106} INFO - 26/05/08 00:53:18 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:19.003+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Got job 9 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:19.006+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Final stage: ResultStage 13 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:19.013+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 12)
+[2026-05-08T00:53:19.015+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:19.051+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Submitting ResultStage 13 (MapPartitionsRDD[39] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:19.097+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 242.1 KiB, free 432.1 MiB)
+[2026-05-08T00:53:19.115+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 90.0 KiB, free 432.1 MiB)
+[2026-05-08T00:53:19.120+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on 10fff3231465:35127 (size: 90.0 KiB, free: 433.9 MiB)
+[2026-05-08T00:53:19.124+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:19.127+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 13 (MapPartitionsRDD[39] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:19.131+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO TaskSchedulerImpl: Adding task set 13.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:19.133+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO TaskSetManager: Starting task 0.0 in stage 13.0 (TID 11) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:19.136+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO Executor: Running task 0.0 in stage 13.0 (TID 11)
+[2026-05-08T00:53:19.264+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO ShuffleBlockFetcherIterator: Getting 2 (258.0 B) non-empty blocks including 2 (258.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:19.269+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-05-08T00:53:19.290+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 24.901226 ms
+[2026-05-08T00:53:19.312+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 12.28965 ms
+[2026-05-08T00:53:19.339+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 20.901916 ms
+[2026-05-08T00:53:19.394+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 30.673371 ms
+[2026-05-08T00:53:19.416+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 16.745195 ms
+[2026-05-08T00:53:19.464+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 21.607271 ms
+[2026-05-08T00:53:19.496+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodeGenerator: Code generated in 20.078153 ms
+[2026-05-08T00:53:19.506+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:19.508+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:19.513+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:19.515+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:19.519+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:19.521+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:19.525+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:19.529+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:19.534+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+[2026-05-08T00:53:19.539+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+[2026-05-08T00:53:19.542+0000] {subprocess.py:106} INFO - {
+[2026-05-08T00:53:19.545+0000] {subprocess.py:106} INFO -   "type" : "struct",
+[2026-05-08T00:53:19.548+0000] {subprocess.py:106} INFO -   "fields" : [ {
+[2026-05-08T00:53:19.550+0000] {subprocess.py:106} INFO -     "name" : "source",
+[2026-05-08T00:53:19.552+0000] {subprocess.py:106} INFO -     "type" : "string",
+[2026-05-08T00:53:19.555+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:19.557+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:19.561+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:19.564+0000] {subprocess.py:106} INFO -     "name" : "total_articles",
+[2026-05-08T00:53:19.573+0000] {subprocess.py:106} INFO -     "type" : "long",
+[2026-05-08T00:53:19.576+0000] {subprocess.py:106} INFO -     "nullable" : false,
+[2026-05-08T00:53:19.579+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:19.581+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:19.584+0000] {subprocess.py:106} INFO -     "name" : "avg_word_count",
+[2026-05-08T00:53:19.598+0000] {subprocess.py:106} INFO -     "type" : "double",
+[2026-05-08T00:53:19.600+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:19.608+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:19.614+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:19.617+0000] {subprocess.py:106} INFO -     "name" : "latest_scraped_at",
+[2026-05-08T00:53:19.621+0000] {subprocess.py:106} INFO -     "type" : "string",
+[2026-05-08T00:53:19.626+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:19.630+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:19.637+0000] {subprocess.py:106} INFO -   } ]
+[2026-05-08T00:53:19.652+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:19.661+0000] {subprocess.py:106} INFO - and corresponding Parquet message type:
+[2026-05-08T00:53:19.672+0000] {subprocess.py:106} INFO - message spark_schema {
+[2026-05-08T00:53:19.674+0000] {subprocess.py:106} INFO -   optional binary source (STRING);
+[2026-05-08T00:53:19.680+0000] {subprocess.py:106} INFO -   required int64 total_articles;
+[2026-05-08T00:53:19.689+0000] {subprocess.py:106} INFO -   optional double avg_word_count;
+[2026-05-08T00:53:19.694+0000] {subprocess.py:106} INFO -   optional binary latest_scraped_at (STRING);
+[2026-05-08T00:53:19.704+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:19.706+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:19.709+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:19.823+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO FileOutputCommitter: Saved output of task 'attempt_202605080053184204380617763794184_0013_m_000000_11' to s3a://gold/articles_per_source/_temporary/0/task_202605080053184204380617763794184_0013_m_000000
+[2026-05-08T00:53:19.831+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO SparkHadoopMapRedUtil: attempt_202605080053184204380617763794184_0013_m_000000_11: Committed. Elapsed time: 149 ms.
+[2026-05-08T00:53:19.834+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO Executor: Finished task 0.0 in stage 13.0 (TID 11). 5248 bytes result sent to driver
+[2026-05-08T00:53:19.837+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO TaskSetManager: Finished task 0.0 in stage 13.0 (TID 11) in 701 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:19.839+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO TaskSchedulerImpl: Removed TaskSet 13.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:19.841+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: ResultStage 13 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.822 s
+[2026-05-08T00:53:19.844+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Job 9 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:19.846+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO TaskSchedulerImpl: Killing all running tasks in stage 13: Stage finished
+[2026-05-08T00:53:19.848+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO DAGScheduler: Job 9 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.839505 s
+[2026-05-08T00:53:19.851+0000] {subprocess.py:106} INFO - 26/05/08 00:53:19 INFO FileFormatWriter: Start to commit write Job 5430b56a-cb85-476c-89dc-5a13ea649e70.
+[2026-05-08T00:53:20.154+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileFormatWriter: Write Job 5430b56a-cb85-476c-89dc-5a13ea649e70 committed. Elapsed time: 318 ms.
+[2026-05-08T00:53:20.158+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileFormatWriter: Finished processing stats for write job 5430b56a-cb85-476c-89dc-5a13ea649e70.
+[2026-05-08T00:53:20.166+0000] {subprocess.py:106} INFO - INFO:__main__:Wrote articles_per_source to s3a://gold/articles_per_source
+[2026-05-08T00:53:20.325+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:20.328+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:20.332+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:20.334+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:20.491+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO CodeGenerator: Code generated in 88.948077 ms
+[2026-05-08T00:53:20.505+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 203.4 KiB, free 431.9 MiB)
+[2026-05-08T00:53:20.529+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 35.6 KiB, free 431.8 MiB)
+[2026-05-08T00:53:20.532+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on 10fff3231465:35127 (size: 35.6 KiB, free: 433.9 MiB)
+[2026-05-08T00:53:20.535+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO SparkContext: Created broadcast 16 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:20.541+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:20.550+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 203.4 KiB, free 431.6 MiB)
+[2026-05-08T00:53:20.577+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 35.6 KiB, free 431.6 MiB)
+[2026-05-08T00:53:20.585+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on 10fff3231465:35127 (size: 35.6 KiB, free: 433.9 MiB)
+[2026-05-08T00:53:20.589+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO SparkContext: Created broadcast 17 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:20.592+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:20.612+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Registering RDD 46 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 4
+[2026-05-08T00:53:20.617+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Got map stage job 10 (parquet at NativeMethodAccessorImpl.java:0) with 2 output partitions
+[2026-05-08T00:53:20.621+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Final stage: ShuffleMapStage 14 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:20.623+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:20.633+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:20.636+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Submitting ShuffleMapStage 14 (MapPartitionsRDD[46] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:20.639+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 44.3 KiB, free 431.5 MiB)
+[2026-05-08T00:53:20.642+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 19.3 KiB, free 431.5 MiB)
+[2026-05-08T00:53:20.645+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 10fff3231465:35127 (size: 19.3 KiB, free: 433.8 MiB)
+[2026-05-08T00:53:20.651+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO SparkContext: Created broadcast 18 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:20.653+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 14 (MapPartitionsRDD[46] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+[2026-05-08T00:53:20.657+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO TaskSchedulerImpl: Adding task set 14.0 with 2 tasks resource profile 0
+[2026-05-08T00:53:20.659+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO TaskSetManager: Starting task 0.0 in stage 14.0 (TID 12) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:20.663+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO TaskSetManager: Starting task 1.0 in stage 14.0 (TID 13) (10fff3231465, executor driver, partition 1, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:20.665+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO Executor: Running task 0.0 in stage 14.0 (TID 12)
+[2026-05-08T00:53:20.668+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO Executor: Running task 1.0 in stage 14.0 (TID 13)
+[2026-05-08T00:53:20.776+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO CodeGenerator: Code generated in 96.471259 ms
+[2026-05-08T00:53:20.821+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO CodeGenerator: Code generated in 31.28942 ms
+[2026-05-08T00:53:20.861+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_15_piece0 on 10fff3231465:35127 in memory (size: 90.0 KiB, free: 433.9 MiB)
+[2026-05-08T00:53:20.875+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO CodeGenerator: Code generated in 14.126692 ms
+[2026-05-08T00:53:20.877+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_7_piece0 on 10fff3231465:35127 in memory (size: 5.9 KiB, free: 433.9 MiB)
+[2026-05-08T00:53:20.881+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileScanRDD: Reading File path: s3a://silver/bbc/2026/05/08/part-00000-ad7bcd68-7cf8-465c-9d68-80180b91d60f-c000.snappy.parquet, range: 0-488742, partition values: [empty row]
+[2026-05-08T00:53:20.883+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO FileScanRDD: Reading File path: s3a://silver/cnn/2026/05/08/part-00000-e9dc7ccd-48dc-4c05-aadb-04d0a23b29aa-c000.snappy.parquet, range: 0-252605, partition values: [empty row]
+[2026-05-08T00:53:20.897+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_14_piece0 on 10fff3231465:35127 in memory (size: 16.1 KiB, free: 434.0 MiB)
+[2026-05-08T00:53:20.906+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:20.911+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:20.927+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 10fff3231465:35127 in memory (size: 7.8 KiB, free: 434.0 MiB)
+[2026-05-08T00:53:20.952+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_11_piece0 on 10fff3231465:35127 in memory (size: 90.8 KiB, free: 434.0 MiB)
+[2026-05-08T00:53:20.967+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 10fff3231465:35127 in memory (size: 35.5 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:20.970+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO Executor: Finished task 0.0 in stage 14.0 (TID 12). 2986 bytes result sent to driver
+[2026-05-08T00:53:20.972+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO Executor: Finished task 1.0 in stage 14.0 (TID 13). 2986 bytes result sent to driver
+[2026-05-08T00:53:20.975+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO TaskSetManager: Finished task 0.0 in stage 14.0 (TID 12) in 321 ms on 10fff3231465 (executor driver) (1/2)
+[2026-05-08T00:53:20.981+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO TaskSetManager: Finished task 1.0 in stage 14.0 (TID 13) in 328 ms on 10fff3231465 (executor driver) (2/2)
+[2026-05-08T00:53:20.988+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO TaskSchedulerImpl: Removed TaskSet 14.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:20.991+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: ShuffleMapStage 14 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.359 s
+[2026-05-08T00:53:20.994+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:20.997+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:21.000+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:21.002+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:21.005+0000] {subprocess.py:106} INFO - 26/05/08 00:53:20 INFO BlockManagerInfo: Removed broadcast_13_piece0 on 10fff3231465:35127 in memory (size: 35.6 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:21.007+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 10fff3231465:35127 in memory (size: 35.4 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:21.009+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO ShufflePartitionsUtil: For shuffle(4), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-05-08T00:53:21.023+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Removed broadcast_12_piece0 on 10fff3231465:35127 in memory (size: 35.6 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:21.036+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 10fff3231465:35127 in memory (size: 35.5 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:21.048+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Removed broadcast_10_piece0 on 10fff3231465:35127 in memory (size: 18.9 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:21.065+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 10fff3231465:35127 in memory (size: 37.8 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:21.085+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:21.094+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:21.096+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:21.100+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:21.102+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:21.105+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:21.107+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:21.159+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+[2026-05-08T00:53:21.194+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO CodeGenerator: Code generated in 24.617503 ms
+[2026-05-08T00:53:21.205+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:21.208+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Got job 11 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:21.211+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Final stage: ResultStage 16 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:21.213+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 15)
+[2026-05-08T00:53:21.215+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:21.220+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Submitting ResultStage 16 (MapPartitionsRDD[49] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:21.254+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 245.6 KiB, free 433.4 MiB)
+[2026-05-08T00:53:21.262+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 91.0 KiB, free 433.3 MiB)
+[2026-05-08T00:53:21.265+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 10fff3231465:35127 (size: 91.0 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:21.267+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SparkContext: Created broadcast 19 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:21.273+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 16 (MapPartitionsRDD[49] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:21.276+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO TaskSchedulerImpl: Adding task set 16.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:21.278+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO TaskSetManager: Starting task 0.0 in stage 16.0 (TID 14) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:21.282+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO Executor: Running task 0.0 in stage 16.0 (TID 14)
+[2026-05-08T00:53:21.363+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO ShuffleBlockFetcherIterator: Getting 2 (668.0 B) non-empty blocks including 2 (668.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:21.377+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-05-08T00:53:21.397+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO CodeGenerator: Code generated in 30.860286 ms
+[2026-05-08T00:53:21.400+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:21.404+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:21.409+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:21.411+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:21.414+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:21.416+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:21.419+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:21.423+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:21.429+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+[2026-05-08T00:53:21.431+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+[2026-05-08T00:53:21.433+0000] {subprocess.py:106} INFO - {
+[2026-05-08T00:53:21.437+0000] {subprocess.py:106} INFO -   "type" : "struct",
+[2026-05-08T00:53:21.439+0000] {subprocess.py:106} INFO -   "fields" : [ {
+[2026-05-08T00:53:21.442+0000] {subprocess.py:106} INFO -     "name" : "category",
+[2026-05-08T00:53:21.444+0000] {subprocess.py:106} INFO -     "type" : "string",
+[2026-05-08T00:53:21.446+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:21.450+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:21.453+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:21.456+0000] {subprocess.py:106} INFO -     "name" : "source",
+[2026-05-08T00:53:21.458+0000] {subprocess.py:106} INFO -     "type" : "string",
+[2026-05-08T00:53:21.463+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:21.465+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:21.469+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:21.474+0000] {subprocess.py:106} INFO -     "name" : "date",
+[2026-05-08T00:53:21.478+0000] {subprocess.py:106} INFO -     "type" : "date",
+[2026-05-08T00:53:21.481+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:21.486+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:21.496+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:21.501+0000] {subprocess.py:106} INFO -     "name" : "count",
+[2026-05-08T00:53:21.503+0000] {subprocess.py:106} INFO -     "type" : "long",
+[2026-05-08T00:53:21.505+0000] {subprocess.py:106} INFO -     "nullable" : false,
+[2026-05-08T00:53:21.507+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:21.510+0000] {subprocess.py:106} INFO -   } ]
+[2026-05-08T00:53:21.512+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:21.515+0000] {subprocess.py:106} INFO - and corresponding Parquet message type:
+[2026-05-08T00:53:21.517+0000] {subprocess.py:106} INFO - message spark_schema {
+[2026-05-08T00:53:21.520+0000] {subprocess.py:106} INFO -   optional binary category (STRING);
+[2026-05-08T00:53:21.523+0000] {subprocess.py:106} INFO -   optional binary source (STRING);
+[2026-05-08T00:53:21.526+0000] {subprocess.py:106} INFO -   optional int32 date (DATE);
+[2026-05-08T00:53:21.532+0000] {subprocess.py:106} INFO -   required int64 count;
+[2026-05-08T00:53:21.536+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:21.539+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:21.546+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:21.637+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileOutputCommitter: Saved output of task 'attempt_202605080053216021733064209565659_0016_m_000000_14' to s3a://gold/articles_per_category/_temporary/0/task_202605080053216021733064209565659_0016_m_000000
+[2026-05-08T00:53:21.645+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SparkHadoopMapRedUtil: attempt_202605080053216021733064209565659_0016_m_000000_14: Committed. Elapsed time: 136 ms.
+[2026-05-08T00:53:21.647+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO Executor: Finished task 0.0 in stage 16.0 (TID 14). 5510 bytes result sent to driver
+[2026-05-08T00:53:21.652+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO TaskSetManager: Finished task 0.0 in stage 16.0 (TID 14) in 375 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:21.655+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO TaskSchedulerImpl: Removed TaskSet 16.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:21.657+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: ResultStage 16 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.431 s
+[2026-05-08T00:53:21.659+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Job 11 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:21.661+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO TaskSchedulerImpl: Killing all running tasks in stage 16: Stage finished
+[2026-05-08T00:53:21.664+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO DAGScheduler: Job 11 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.443360 s
+[2026-05-08T00:53:21.666+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileFormatWriter: Start to commit write Job f86e07c8-261f-450e-88f6-b199c26987b5.
+[2026-05-08T00:53:21.850+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileFormatWriter: Write Job f86e07c8-261f-450e-88f6-b199c26987b5 committed. Elapsed time: 198 ms.
+[2026-05-08T00:53:21.853+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO FileFormatWriter: Finished processing stats for write job f86e07c8-261f-450e-88f6-b199c26987b5.
+[2026-05-08T00:53:21.856+0000] {subprocess.py:106} INFO - INFO:__main__:Wrote articles_per_category to s3a://gold/articles_per_category
+[2026-05-08T00:53:21.899+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 208.0 B, free 433.3 MiB)
+[2026-05-08T00:53:21.918+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 979.0 B, free 433.3 MiB)
+[2026-05-08T00:53:21.949+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on 10fff3231465:35127 (size: 979.0 B, free: 434.2 MiB)
+[2026-05-08T00:53:21.963+0000] {subprocess.py:106} INFO - 26/05/08 00:53:21 INFO SparkContext: Created broadcast 20 from broadcast at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:22.715+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:22.718+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:22.724+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO FileSourceStrategy: Pushed Filters:
+[2026-05-08T00:53:22.726+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-05-08T00:53:22.888+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO CodeGenerator: Code generated in 42.563594 ms
+[2026-05-08T00:53:22.931+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO CodeGenerator: Code generated in 26.826876 ms
+[2026-05-08T00:53:22.968+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO CodeGenerator: Code generated in 17.95319 ms
+[2026-05-08T00:53:22.990+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO CodeGenerator: Code generated in 18.73395 ms
+[2026-05-08T00:53:22.998+0000] {subprocess.py:106} INFO - 26/05/08 00:53:22 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 203.3 KiB, free 433.1 MiB)
+[2026-05-08T00:53:23.017+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 35.5 KiB, free 433.1 MiB)
+[2026-05-08T00:53:23.020+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 10fff3231465:35127 (size: 35.5 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:23.023+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO SparkContext: Created broadcast 21 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:23.026+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:23.120+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO CodeGenerator: Code generated in 12.515969 ms
+[2026-05-08T00:53:23.140+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO CodeGenerator: Code generated in 11.534693 ms
+[2026-05-08T00:53:23.161+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO CodeGenerator: Code generated in 15.396792 ms
+[2026-05-08T00:53:23.171+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 203.3 KiB, free 432.9 MiB)
+[2026-05-08T00:53:23.191+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 35.5 KiB, free 432.8 MiB)
+[2026-05-08T00:53:23.204+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 10fff3231465:35127 (size: 35.5 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:23.206+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO SparkContext: Created broadcast 22 from parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:23.209+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-05-08T00:53:23.260+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Registering RDD 70 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 5
+[2026-05-08T00:53:23.267+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Got map stage job 12 (parquet at NativeMethodAccessorImpl.java:0) with 2 output partitions
+[2026-05-08T00:53:23.270+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Final stage: ShuffleMapStage 17 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:23.273+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Parents of final stage: List()
+[2026-05-08T00:53:23.276+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:23.279+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Submitting ShuffleMapStage 17 (MapPartitionsRDD[70] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:23.282+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO MemoryStore: Block broadcast_23 stored as values in memory (estimated size 74.0 KiB, free 432.8 MiB)
+[2026-05-08T00:53:23.285+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 29.0 KiB, free 432.7 MiB)
+[2026-05-08T00:53:23.288+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 10fff3231465:35127 (size: 29.0 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:23.296+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO SparkContext: Created broadcast 23 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:23.298+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 17 (MapPartitionsRDD[70] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+[2026-05-08T00:53:23.301+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO TaskSchedulerImpl: Adding task set 17.0 with 2 tasks resource profile 0
+[2026-05-08T00:53:23.303+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO TaskSetManager: Starting task 0.0 in stage 17.0 (TID 15) (10fff3231465, executor driver, partition 0, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:23.306+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO TaskSetManager: Starting task 1.0 in stage 17.0 (TID 16) (10fff3231465, executor driver, partition 1, PROCESS_LOCAL, 9755 bytes)
+[2026-05-08T00:53:23.310+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO Executor: Running task 0.0 in stage 17.0 (TID 15)
+[2026-05-08T00:53:23.313+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO Executor: Running task 1.0 in stage 17.0 (TID 16)
+[2026-05-08T00:53:23.336+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO CodeGenerator: Code generated in 14.868551 ms
+[2026-05-08T00:53:23.340+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO CodeGenerator: Code generated in 18.60274 ms
+[2026-05-08T00:53:23.360+0000] {subprocess.py:106} INFO - 26/05/08 00:53:23 INFO CodeGenerator: Code generated in 10.215891 ms
+[2026-05-08T00:53:25.642+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO FileScanRDD: Reading File path: s3a://silver/cnn/2026/05/08/part-00000-e9dc7ccd-48dc-4c05-aadb-04d0a23b29aa-c000.snappy.parquet, range: 0-252605, partition values: [empty row]
+[2026-05-08T00:53:25.656+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO FileScanRDD: Reading File path: s3a://silver/bbc/2026/05/08/part-00000-ad7bcd68-7cf8-465c-9d68-80180b91d60f-c000.snappy.parquet, range: 0-488742, partition values: [empty row]
+[2026-05-08T00:53:25.671+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:25.688+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO S3AInputStream: Switching to Random IO seek policy
+[2026-05-08T00:53:25.704+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 26.61876 ms
+[2026-05-08T00:53:25.726+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 24.504196 ms
+[2026-05-08T00:53:25.729+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 29.617492 ms
+[2026-05-08T00:53:25.823+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 15.783521 ms
+[2026-05-08T00:53:25.884+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 57.583356 ms
+[2026-05-08T00:53:25.920+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 74.735483 ms
+[2026-05-08T00:53:25.960+0000] {subprocess.py:106} INFO - 26/05/08 00:53:25 INFO CodeGenerator: Code generated in 64.601899 ms
+[2026-05-08T00:53:26.021+0000] {subprocess.py:106} INFO - 26/05/08 00:53:26 INFO CodeGenerator: Code generated in 27.571734 ms
+[2026-05-08T00:53:26.803+0000] {subprocess.py:106} INFO - 26/05/08 00:53:26 INFO PythonUDFRunner: Times: total = 3171, boot = 2212, init = 833, finish = 126
+[2026-05-08T00:53:26.916+0000] {subprocess.py:106} INFO - 26/05/08 00:53:26 INFO PythonUDFRunner: Times: total = 3259, boot = 2231, init = 849, finish = 179
+[2026-05-08T00:53:27.119+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO PythonUDFRunner: Times: total = 1179, boot = 57, init = 1034, finish = 88
+[2026-05-08T00:53:27.241+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO Executor: Finished task 1.0 in stage 17.0 (TID 16). 4789 bytes result sent to driver
+[2026-05-08T00:53:27.262+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO TaskSetManager: Finished task 1.0 in stage 17.0 (TID 16) in 3979 ms on 10fff3231465 (executor driver) (1/2)
+[2026-05-08T00:53:27.269+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO PythonAccumulatorV2: Connected to AccumulatorServer at host: 127.0.0.1 port: 45679
+[2026-05-08T00:53:27.284+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO PythonUDFRunner: Times: total = 1315, boot = 77, init = 1019, finish = 219
+[2026-05-08T00:53:27.372+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO Executor: Finished task 0.0 in stage 17.0 (TID 15). 4789 bytes result sent to driver
+[2026-05-08T00:53:27.378+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO TaskSetManager: Finished task 0.0 in stage 17.0 (TID 15) in 4093 ms on 10fff3231465 (executor driver) (2/2)
+[2026-05-08T00:53:27.381+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO TaskSchedulerImpl: Removed TaskSet 17.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:27.384+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: ShuffleMapStage 17 (parquet at NativeMethodAccessorImpl.java:0) finished in 4.118 s
+[2026-05-08T00:53:27.392+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:27.397+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:27.400+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:27.402+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:27.425+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO ShufflePartitionsUtil: For shuffle(5), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-05-08T00:53:27.472+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+[2026-05-08T00:53:27.542+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 10fff3231465:35127 in memory (size: 19.3 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:27.546+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO CodeGenerator: Code generated in 69.152052 ms
+[2026-05-08T00:53:27.560+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 10fff3231465:35127 in memory (size: 91.0 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:27.578+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO BlockManagerInfo: Removed broadcast_23_piece0 on 10fff3231465:35127 in memory (size: 29.0 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:27.595+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO CodeGenerator: Code generated in 29.321169 ms
+[2026-05-08T00:53:27.629+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO BlockManagerInfo: Removed broadcast_17_piece0 on 10fff3231465:35127 in memory (size: 35.6 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:27.658+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO BlockManagerInfo: Removed broadcast_16_piece0 on 10fff3231465:35127 in memory (size: 35.6 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:27.697+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:27.702+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: Got job 13 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:27.705+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: Final stage: ResultStage 19 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:27.708+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 18)
+[2026-05-08T00:53:27.714+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:27.719+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: Submitting ResultStage 19 (MapPartitionsRDD[75] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:27.722+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO MemoryStore: Block broadcast_24 stored as values in memory (estimated size 56.1 KiB, free 433.6 MiB)
+[2026-05-08T00:53:27.725+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 24.9 KiB, free 433.6 MiB)
+[2026-05-08T00:53:27.729+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 10fff3231465:35127 (size: 24.9 KiB, free: 434.3 MiB)
+[2026-05-08T00:53:27.733+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO SparkContext: Created broadcast 24 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:27.738+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 19 (MapPartitionsRDD[75] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:27.741+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO TaskSchedulerImpl: Adding task set 19.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:27.743+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO TaskSetManager: Starting task 0.0 in stage 19.0 (TID 17) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:27.745+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO Executor: Running task 0.0 in stage 19.0 (TID 17)
+[2026-05-08T00:53:27.772+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO ShuffleBlockFetcherIterator: Getting 2 (412.1 KiB) non-empty blocks including 2 (412.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:27.777+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-05-08T00:53:27.799+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO CodeGenerator: Code generated in 28.285489 ms
+[2026-05-08T00:53:27.820+0000] {subprocess.py:106} INFO - 26/05/08 00:53:27 INFO CodeGenerator: Code generated in 11.580196 ms
+[2026-05-08T00:53:28.092+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO Executor: Finished task 0.0 in stage 19.0 (TID 17). 40341 bytes result sent to driver
+[2026-05-08T00:53:28.109+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSetManager: Finished task 0.0 in stage 19.0 (TID 17) in 374 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:28.113+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSchedulerImpl: Removed TaskSet 19.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:28.120+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: ResultStage 19 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.400 s
+[2026-05-08T00:53:28.124+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Job 13 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:28.129+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 19: Stage finished
+[2026-05-08T00:53:28.131+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Job 13 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.430877 s
+[2026-05-08T00:53:28.168+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Registering RDD 76 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 6
+[2026-05-08T00:53:28.173+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Got map stage job 14 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:28.176+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Final stage: ShuffleMapStage 21 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:28.182+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 20)
+[2026-05-08T00:53:28.184+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:28.189+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Submitting ShuffleMapStage 21 (MapPartitionsRDD[76] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:28.195+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 55.7 KiB, free 433.6 MiB)
+[2026-05-08T00:53:28.199+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 24.9 KiB, free 433.5 MiB)
+[2026-05-08T00:53:28.202+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 10fff3231465:35127 (size: 24.9 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:28.204+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO SparkContext: Created broadcast 25 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:28.206+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 21 (MapPartitionsRDD[76] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:28.209+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSchedulerImpl: Adding task set 21.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:28.217+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSetManager: Starting task 0.0 in stage 21.0 (TID 18) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8988 bytes)
+[2026-05-08T00:53:28.219+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO Executor: Running task 0.0 in stage 21.0 (TID 18)
+[2026-05-08T00:53:28.256+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 9.56174 ms
+[2026-05-08T00:53:28.268+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO ShuffleBlockFetcherIterator: Getting 2 (412.1 KiB) non-empty blocks including 2 (412.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:28.270+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-05-08T00:53:28.404+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO Executor: Finished task 0.0 in stage 21.0 (TID 18). 8113 bytes result sent to driver
+[2026-05-08T00:53:28.408+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSetManager: Finished task 0.0 in stage 21.0 (TID 18) in 200 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:28.413+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSchedulerImpl: Removed TaskSet 21.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:28.422+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: ShuffleMapStage 21 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.242 s
+[2026-05-08T00:53:28.426+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:28.429+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:28.438+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:28.443+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:28.445+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO ShufflePartitionsUtil: For shuffle(6), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-05-08T00:53:28.506+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 18.549635 ms
+[2026-05-08T00:53:28.523+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Registering RDD 80 (parquet at NativeMethodAccessorImpl.java:0) as input to shuffle 7
+[2026-05-08T00:53:28.527+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Got map stage job 15 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:28.532+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Final stage: ShuffleMapStage 24 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:28.534+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 23)
+[2026-05-08T00:53:28.543+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:28.549+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Submitting ShuffleMapStage 24 (MapPartitionsRDD[80] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:28.567+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 58.4 KiB, free 433.5 MiB)
+[2026-05-08T00:53:28.573+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 25.6 KiB, free 433.5 MiB)
+[2026-05-08T00:53:28.581+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 10fff3231465:35127 (size: 25.6 KiB, free: 434.2 MiB)
+[2026-05-08T00:53:28.584+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO SparkContext: Created broadcast 26 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:28.587+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 24 (MapPartitionsRDD[80] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:28.589+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSchedulerImpl: Adding task set 24.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:28.594+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSetManager: Starting task 0.0 in stage 24.0 (TID 19) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8988 bytes)
+[2026-05-08T00:53:28.596+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO Executor: Running task 0.0 in stage 24.0 (TID 19)
+[2026-05-08T00:53:28.609+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO ShuffleBlockFetcherIterator: Getting 1 (325.4 KiB) non-empty blocks including 1 (325.4 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:28.613+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-05-08T00:53:28.639+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 27.818053 ms
+[2026-05-08T00:53:28.664+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 13.993183 ms
+[2026-05-08T00:53:28.680+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 9.839561 ms
+[2026-05-08T00:53:28.693+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 8.220036 ms
+[2026-05-08T00:53:28.710+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 8.818882 ms
+[2026-05-08T00:53:28.731+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 12.735986 ms
+[2026-05-08T00:53:28.848+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO CodeGenerator: Code generated in 10.753732 ms
+[2026-05-08T00:53:28.901+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO Executor: Finished task 0.0 in stage 24.0 (TID 19). 9807 bytes result sent to driver
+[2026-05-08T00:53:28.905+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSetManager: Finished task 0.0 in stage 24.0 (TID 19) in 327 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:28.907+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO TaskSchedulerImpl: Removed TaskSet 24.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:28.911+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: ShuffleMapStage 24 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.381 s
+[2026-05-08T00:53:28.915+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: looking for newly runnable stages
+[2026-05-08T00:53:28.919+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: running: Set()
+[2026-05-08T00:53:28.923+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: waiting: Set()
+[2026-05-08T00:53:28.926+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO DAGScheduler: failed: Set()
+[2026-05-08T00:53:28.929+0000] {subprocess.py:106} INFO - 26/05/08 00:53:28 INFO ShufflePartitionsUtil: For shuffle(7), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-05-08T00:53:29.038+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:29.042+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:29.044+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:29.051+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:29.054+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:29.058+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:29.061+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:29.148+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 13.526047 ms
+[2026-05-08T00:53:29.180+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 17.730872 ms
+[2026-05-08T00:53:29.240+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+[2026-05-08T00:53:29.246+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO DAGScheduler: Got job 16 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-05-08T00:53:29.252+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO DAGScheduler: Final stage: ResultStage 28 (parquet at NativeMethodAccessorImpl.java:0)
+[2026-05-08T00:53:29.256+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 27)
+[2026-05-08T00:53:29.260+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO DAGScheduler: Missing parents: List()
+[2026-05-08T00:53:29.262+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO DAGScheduler: Submitting ResultStage 28 (MapPartitionsRDD[86] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-05-08T00:53:29.300+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 268.3 KiB, free 433.2 MiB)
+[2026-05-08T00:53:29.307+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 100.1 KiB, free 433.1 MiB)
+[2026-05-08T00:53:29.313+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 10fff3231465:35127 (size: 100.1 KiB, free: 434.1 MiB)
+[2026-05-08T00:53:29.322+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SparkContext: Created broadcast 27 from broadcast at DAGScheduler.scala:1611
+[2026-05-08T00:53:29.326+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 28 (MapPartitionsRDD[86] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-05-08T00:53:29.332+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO TaskSchedulerImpl: Adding task set 28.0 with 1 tasks resource profile 0
+[2026-05-08T00:53:29.335+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO TaskSetManager: Starting task 0.0 in stage 28.0 (TID 20) (10fff3231465, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+[2026-05-08T00:53:29.337+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO Executor: Running task 0.0 in stage 28.0 (TID 20)
+[2026-05-08T00:53:29.428+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO ShuffleBlockFetcherIterator: Getting 1 (1862.0 B) non-empty blocks including 1 (1862.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-05-08T00:53:29.440+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 6 ms
+[2026-05-08T00:53:29.452+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 21.603772 ms
+[2026-05-08T00:53:29.515+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 17.687468 ms
+[2026-05-08T00:53:29.551+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 7.932214 ms
+[2026-05-08T00:53:29.564+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 7.860708 ms
+[2026-05-08T00:53:29.585+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 15.157973 ms
+[2026-05-08T00:53:29.602+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodeGenerator: Code generated in 13.161519 ms
+[2026-05-08T00:53:29.607+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:29.610+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:29.613+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:29.615+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+[2026-05-08T00:53:29.618+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+[2026-05-08T00:53:29.621+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-05-08T00:53:29.623+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:29.626+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO CodecConfig: Compression: SNAPPY
+[2026-05-08T00:53:29.630+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+[2026-05-08T00:53:29.633+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+[2026-05-08T00:53:29.637+0000] {subprocess.py:106} INFO - {
+[2026-05-08T00:53:29.640+0000] {subprocess.py:106} INFO -   "type" : "struct",
+[2026-05-08T00:53:29.642+0000] {subprocess.py:106} INFO -   "fields" : [ {
+[2026-05-08T00:53:29.645+0000] {subprocess.py:106} INFO -     "name" : "keyword",
+[2026-05-08T00:53:29.647+0000] {subprocess.py:106} INFO -     "type" : "string",
+[2026-05-08T00:53:29.650+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:29.653+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:29.657+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:29.661+0000] {subprocess.py:106} INFO -     "name" : "date",
+[2026-05-08T00:53:29.663+0000] {subprocess.py:106} INFO -     "type" : "date",
+[2026-05-08T00:53:29.667+0000] {subprocess.py:106} INFO -     "nullable" : true,
+[2026-05-08T00:53:29.672+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:29.675+0000] {subprocess.py:106} INFO -   }, {
+[2026-05-08T00:53:29.678+0000] {subprocess.py:106} INFO -     "name" : "count",
+[2026-05-08T00:53:29.681+0000] {subprocess.py:106} INFO -     "type" : "long",
+[2026-05-08T00:53:29.683+0000] {subprocess.py:106} INFO -     "nullable" : false,
+[2026-05-08T00:53:29.685+0000] {subprocess.py:106} INFO -     "metadata" : { }
+[2026-05-08T00:53:29.688+0000] {subprocess.py:106} INFO -   } ]
+[2026-05-08T00:53:29.690+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:29.694+0000] {subprocess.py:106} INFO - and corresponding Parquet message type:
+[2026-05-08T00:53:29.699+0000] {subprocess.py:106} INFO - message spark_schema {
+[2026-05-08T00:53:29.701+0000] {subprocess.py:106} INFO -   optional binary keyword (STRING);
+[2026-05-08T00:53:29.704+0000] {subprocess.py:106} INFO -   optional int32 date (DATE);
+[2026-05-08T00:53:29.708+0000] {subprocess.py:106} INFO -   required int64 count;
+[2026-05-08T00:53:29.710+0000] {subprocess.py:106} INFO - }
+[2026-05-08T00:53:29.713+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:29.718+0000] {subprocess.py:106} INFO - 
+[2026-05-08T00:53:29.990+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO FileOutputCommitter: Saved output of task 'attempt_202605080053293885901175687616467_0028_m_000000_20' to s3a://gold/top_keywords/date=2026-05-08/_temporary/0/task_202605080053293885901175687616467_0028_m_000000
+[2026-05-08T00:53:29.996+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO SparkHadoopMapRedUtil: attempt_202605080053293885901175687616467_0028_m_000000_20: Committed. Elapsed time: 237 ms.
+[2026-05-08T00:53:29.999+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO Executor: Finished task 0.0 in stage 28.0 (TID 20). 11315 bytes result sent to driver
+[2026-05-08T00:53:30.006+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO TaskSetManager: Finished task 0.0 in stage 28.0 (TID 20) in 685 ms on 10fff3231465 (executor driver) (1/1)
+[2026-05-08T00:53:30.010+0000] {subprocess.py:106} INFO - 26/05/08 00:53:29 INFO TaskSchedulerImpl: Removed TaskSet 28.0, whose tasks have all completed, from pool
+[2026-05-08T00:53:30.014+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO DAGScheduler: ResultStage 28 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.757 s
+[2026-05-08T00:53:30.022+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO DAGScheduler: Job 16 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-05-08T00:53:30.024+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO TaskSchedulerImpl: Killing all running tasks in stage 28: Stage finished
+[2026-05-08T00:53:30.029+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO DAGScheduler: Job 16 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.774529 s
+[2026-05-08T00:53:30.031+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO FileFormatWriter: Start to commit write Job b3bf7e9c-76bf-4436-9f0f-bff05368fc69.
+[2026-05-08T00:53:30.384+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO FileFormatWriter: Write Job b3bf7e9c-76bf-4436-9f0f-bff05368fc69 committed. Elapsed time: 369 ms.
+[2026-05-08T00:53:30.391+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO FileFormatWriter: Finished processing stats for write job b3bf7e9c-76bf-4436-9f0f-bff05368fc69.
+[2026-05-08T00:53:30.400+0000] {subprocess.py:106} INFO - INFO:__main__:Wrote top_keywords to s3a://gold/top_keywords/date=2026-05-08
+[2026-05-08T00:53:30.407+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-05-08T00:53:30.488+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO SparkUI: Stopped Spark web UI at http://10fff3231465:4040
+[2026-05-08T00:53:30.636+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-05-08T00:53:30.730+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO MemoryStore: MemoryStore cleared
+[2026-05-08T00:53:30.737+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO BlockManager: BlockManager stopped
+[2026-05-08T00:53:30.762+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-05-08T00:53:30.780+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-05-08T00:53:30.868+0000] {subprocess.py:106} INFO - 26/05/08 00:53:30 INFO SparkContext: Successfully stopped SparkContext
+[2026-05-08T00:53:31.026+0000] {subprocess.py:106} INFO - INFO:__main__:Silver to Gold processing complete
+[2026-05-08T00:53:31.028+0000] {subprocess.py:106} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-05-08T00:53:31.169+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO ShutdownHookManager: Shutdown hook called
+[2026-05-08T00:53:31.174+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO ShutdownHookManager: Deleting directory /tmp/spark-f13bc9db-f3ac-41d5-95db-bb872ff48949
+[2026-05-08T00:53:31.180+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO ShutdownHookManager: Deleting directory /tmp/spark-ffb0d048-0fb0-4521-9e55-3ec3eb6b8805
+[2026-05-08T00:53:31.192+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO ShutdownHookManager: Deleting directory /tmp/spark-ffb0d048-0fb0-4521-9e55-3ec3eb6b8805/pyspark-294a6a45-5205-4a0d-be60-d0bcab0bb2d0
+[2026-05-08T00:53:31.219+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+[2026-05-08T00:53:31.225+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+[2026-05-08T00:53:31.229+0000] {subprocess.py:106} INFO - 26/05/08 00:53:31 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+[2026-05-08T00:53:31.396+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-05-08T00:53:31.486+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T00:53:31.490+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=silver_to_gold, run_id=scheduled__2026-05-07T23:00:00+00:00, execution_date=20260507T230000, start_date=20260508T005246, end_date=20260508T005331
+[2026-05-08T00:53:31.732+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T00:53:31.806+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T00:53:31.813+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

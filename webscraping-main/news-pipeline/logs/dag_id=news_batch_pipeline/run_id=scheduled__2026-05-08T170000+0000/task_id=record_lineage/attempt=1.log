@@ -1,0 +1,18 @@
+[2026-05-08T18:14:00.129+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T18:14:00.162+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.record_lineage scheduled__2026-05-08T17:00:00+00:00 [queued]>
+[2026-05-08T18:14:00.178+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.record_lineage scheduled__2026-05-08T17:00:00+00:00 [queued]>
+[2026-05-08T18:14:00.180+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-08T18:14:00.199+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): record_lineage> on 2026-05-08 17:00:00+00:00
+[2026-05-08T18:14:00.207+0000] {standard_task_runner.py:72} INFO - Started process 15355 to run task
+[2026-05-08T18:14:00.213+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'record_lineage', 'scheduled__2026-05-08T17:00:00+00:00', '--job-id', '191', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmp2faeqqba']
+[2026-05-08T18:14:00.219+0000] {standard_task_runner.py:105} INFO - Job 191: Subtask record_lineage
+[2026-05-08T18:14:00.313+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.record_lineage scheduled__2026-05-08T17:00:00+00:00 [running]> on host f80ddb593c73
+[2026-05-08T18:14:00.497+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='record_lineage' AIRFLOW_CTX_EXECUTION_DATE='2026-05-08T17:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-08T17:00:00+00:00'
+[2026-05-08T18:14:00.499+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T18:14:00.574+0000] {lineage.py:55} INFO - Lineage recorded: /opt/***/data/governance/lineage_scheduled__2026-05-08T17:00:00+00:00.json
+[2026-05-08T18:14:00.576+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-05-08T18:14:00.602+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T18:14:00.604+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=record_lineage, run_id=scheduled__2026-05-08T17:00:00+00:00, execution_date=20260508T170000, start_date=20260508T181400, end_date=20260508T181400
+[2026-05-08T18:14:00.709+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T18:14:00.737+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T18:14:00.742+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

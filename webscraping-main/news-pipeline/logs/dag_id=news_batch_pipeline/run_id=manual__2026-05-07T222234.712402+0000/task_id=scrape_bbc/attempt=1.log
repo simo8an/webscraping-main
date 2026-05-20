@@ -1,0 +1,396 @@
+[2026-05-07T22:22:35.836+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T22:22:35.857+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_bbc manual__2026-05-07T22:22:34.712402+00:00 [queued]>
+[2026-05-07T22:22:35.866+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_bbc manual__2026-05-07T22:22:34.712402+00:00 [queued]>
+[2026-05-07T22:22:35.867+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-07T22:22:35.881+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): scrape_bbc> on 2026-05-07 22:22:34.712402+00:00
+[2026-05-07T22:22:35.887+0000] {standard_task_runner.py:72} INFO - Started process 1318 to run task
+[2026-05-07T22:22:35.891+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'scrape_bbc', 'manual__2026-05-07T22:22:34.712402+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpvnwrcyrc']
+[2026-05-07T22:22:35.894+0000] {standard_task_runner.py:105} INFO - Job 15: Subtask scrape_bbc
+[2026-05-07T22:22:35.981+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.scrape_bbc manual__2026-05-07T22:22:34.712402+00:00 [running]> on host 0efc5f0ea6d1
+[2026-05-07T22:22:36.099+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='scrape_bbc' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T22:22:34.712402+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-07T22:22:34.712402+00:00'
+[2026-05-07T22:22:36.101+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-07T22:22:36.114+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-07T22:22:36.116+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/project/scraper/scrapy_project && scrapy crawl bbc_spider']
+[2026-05-07T22:22:36.127+0000] {subprocess.py:99} INFO - Output:
+[2026-05-07T22:22:37.372+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: news_scraper)
+[2026-05-07T22:22:37.374+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.utils.log] INFO: Versions: lxml 5.2.0.0, libxml2 2.12.6, cssselect 1.4.0, parsel 1.11.0, w3lib 2.4.1, Twisted 25.5.0, Python 3.11.11 (main, Feb  4 2025, 04:55:09) [GCC 12.2.0], pyOpenSSL 24.3.0 (OpenSSL 3.2.2 4 Jun 2024), cryptography 42.0.8, Platform Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2026-05-07T22:22:37.377+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.addons] INFO: Enabled addons:
+[2026-05-07T22:22:37.378+0000] {subprocess.py:106} INFO - []
+[2026-05-07T22:22:37.379+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [py.warnings] WARNING: /home/***/.local/lib/python3.11/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+[2026-05-07T22:22:37.381+0000] {subprocess.py:106} INFO - 
+[2026-05-07T22:22:37.382+0000] {subprocess.py:106} INFO - It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+[2026-05-07T22:22:37.383+0000] {subprocess.py:106} INFO - 
+[2026-05-07T22:22:37.384+0000] {subprocess.py:106} INFO - See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+[2026-05-07T22:22:37.386+0000] {subprocess.py:106} INFO -   return cls(crawler)
+[2026-05-07T22:22:37.388+0000] {subprocess.py:106} INFO - 
+[2026-05-07T22:22:37.394+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.extensions.telnet] INFO: Telnet Password: fc2bf6ec0898660e
+[2026-05-07T22:22:37.590+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.middleware] INFO: Enabled extensions:
+[2026-05-07T22:22:37.591+0000] {subprocess.py:106} INFO - ['scrapy.extensions.corestats.CoreStats',
+[2026-05-07T22:22:37.593+0000] {subprocess.py:106} INFO -  'scrapy.extensions.telnet.TelnetConsole',
+[2026-05-07T22:22:37.594+0000] {subprocess.py:106} INFO -  'scrapy.extensions.memusage.MemoryUsage',
+[2026-05-07T22:22:37.595+0000] {subprocess.py:106} INFO -  'scrapy.extensions.logstats.LogStats']
+[2026-05-07T22:22:37.596+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.crawler] INFO: Overridden settings:
+[2026-05-07T22:22:37.597+0000] {subprocess.py:106} INFO - {'BOT_NAME': 'news_scraper',
+[2026-05-07T22:22:37.599+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS': 4,
+[2026-05-07T22:22:37.600+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+[2026-05-07T22:22:37.601+0000] {subprocess.py:106} INFO -  'DOWNLOAD_DELAY': 2,
+[2026-05-07T22:22:37.603+0000] {subprocess.py:106} INFO -  'DOWNLOAD_TIMEOUT': 30,
+[2026-05-07T22:22:37.604+0000] {subprocess.py:106} INFO -  'LOG_LEVEL': 'INFO',
+[2026-05-07T22:22:37.605+0000] {subprocess.py:106} INFO -  'NEWSPIDER_MODULE': 'news_scraper.spiders',
+[2026-05-07T22:22:37.607+0000] {subprocess.py:106} INFO -  'RETRY_HTTP_CODES': [500, 502, 503, 504, 408, 429],
+[2026-05-07T22:22:37.608+0000] {subprocess.py:106} INFO -  'RETRY_TIMES': 3,
+[2026-05-07T22:22:37.609+0000] {subprocess.py:106} INFO -  'ROBOTSTXT_OBEY': True,
+[2026-05-07T22:22:37.611+0000] {subprocess.py:106} INFO -  'SPIDER_MODULES': ['news_scraper.spiders'],
+[2026-05-07T22:22:37.612+0000] {subprocess.py:106} INFO -  'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+[2026-05-07T22:22:37.613+0000] {subprocess.py:106} INFO -                '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+[2026-05-07T22:22:37.669+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.middleware] INFO: Enabled downloader middlewares:
+[2026-05-07T22:22:37.670+0000] {subprocess.py:106} INFO - ['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+[2026-05-07T22:22:37.671+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.robotstxt.RobotsTxtMiddleware',
+[2026-05-07T22:22:37.673+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+[2026-05-07T22:22:37.674+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+[2026-05-07T22:22:37.675+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+[2026-05-07T22:22:37.676+0000] {subprocess.py:106} INFO -  'news_scraper.middlewares.RotateUserAgentMiddleware',
+[2026-05-07T22:22:37.678+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+[2026-05-07T22:22:37.679+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+[2026-05-07T22:22:37.680+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+[2026-05-07T22:22:37.681+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+[2026-05-07T22:22:37.682+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+[2026-05-07T22:22:37.684+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+[2026-05-07T22:22:37.685+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+[2026-05-07T22:22:37.687+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.stats.DownloaderStats']
+[2026-05-07T22:22:37.688+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.middleware] INFO: Enabled spider middlewares:
+[2026-05-07T22:22:37.689+0000] {subprocess.py:106} INFO - ['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+[2026-05-07T22:22:37.691+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.referer.RefererMiddleware',
+[2026-05-07T22:22:37.692+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+[2026-05-07T22:22:37.693+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.depth.DepthMiddleware']
+[2026-05-07T22:22:37.695+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.middleware] INFO: Enabled item pipelines:
+[2026-05-07T22:22:37.696+0000] {subprocess.py:106} INFO - ['news_scraper.pipelines.ArticleValidationPipeline',
+[2026-05-07T22:22:37.697+0000] {subprocess.py:106} INFO -  'news_scraper.pipelines.ArticleStoragePipeline']
+[2026-05-07T22:22:37.699+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.core.engine] INFO: Spider opened
+[2026-05-07T22:22:37.700+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+[2026-05-07T22:22:37.702+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:37 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6024
+[2026-05-07T22:22:46.008+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:46 [news_scraper.pipelines] INFO: Stored article: World Athletics rejects IOC proposal to lift Belar -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/87aeb2a5-fe5a-4a4d-93d0-dc5f6d0daa94.json
+[2026-05-07T22:22:48.043+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:48 [news_scraper.pipelines] INFO: Stored article: Watch: The Lebanese neighbourhoods shattered by Is -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cdb7ab65-899f-43aa-8816-0e552bd335e5.json
+[2026-05-07T22:22:50.786+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:50 [news_scraper.pipelines] INFO: Stored article: COP30: Trump and many leaders are skipping it, so  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7ba32723-1fe9-4c12-9ced-4d62fcf88598.json
+[2026-05-07T22:22:53.368+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:53 [news_scraper.pipelines] INFO: Stored article: The debate about whether the NHS should use magic  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/40ccde37-a834-428c-8f6a-3f7d5308b979.json
+[2026-05-07T22:22:55.920+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:55 [newspaper.network] INFO: Using requests library for http requests (alternative cloudscraper library is recommended for bypassing Cloudflare protection)
+[2026-05-07T22:22:55.958+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:55 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.co.uk/iplayer/episode/m002t71c?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:22:55.959+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:55 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.co.uk/iplayer/episode/m002t71c?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:22:56.121+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:56 [news_scraper.pipelines] INFO: Stored article: What do shoppers think about the future of their h -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c5dab5dc-4f5c-4bd4-91f0-2662260914a5.json
+[2026-05-07T22:22:57.084+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:57 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.co.uk/iplayer/episode/m002tkdv?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:22:57.086+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:57 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.co.uk/iplayer/episode/m002tkdv?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:22:58.652+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:58 [news_scraper.pipelines] INFO: Stored article: Why has the UAE left Opec - and why does this matt -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/6021ed4e-9c61-493e-91cd-a9f4ed7d614b.json
+[2026-05-07T22:22:59.813+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:59 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.co.uk/iplayer/episode/m002tvm7?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:22:59.814+0000] {subprocess.py:106} INFO - 2026-05-07 22:22:59 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.co.uk/iplayer/episode/m002tvm7?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:23:01.099+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:01 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.com/news/videos/c0l2glxr537o?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:23:01.101+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:01 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.com/news/videos/c0l2glxr537o?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:23:02.912+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:02 [news_scraper.pipelines] INFO: Stored article: Why did Paddington Bear need a police escort? -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/400520b5-2c1a-49ef-9e2f-90653d50e5ba.json
+[2026-05-07T22:23:05.010+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:05 [news_scraper.pipelines] INFO: Stored article: Sir John Curtice: Why Labour's Brexit focus has sh -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/511289da-6abd-4c49-afea-1080ce66f49a.json
+[2026-05-07T22:23:07.648+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:07 [news_scraper.pipelines] INFO: Stored article: Prepare for turbulence - how a prolonged Middle Ea -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/d4b834c1-4ec4-4de6-8f3c-49fe04715331.json
+[2026-05-07T22:23:09.772+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:09 [news_scraper.pipelines] INFO: Stored article: The £5.30 orange juice that tells the story of why -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/a09aafbb-6c31-4ee8-814a-5a25c30a26dd.json
+[2026-05-07T22:23:11.214+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:11 [news_scraper.pipelines] INFO: Stored article: Scammers are becoming ever more sophisticated - th -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/1641cc5e-8be9-48de-b8de-69f3758407ae.json
+[2026-05-07T22:23:14.080+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:14 [news_scraper.pipelines] INFO: Stored article: 'I have to make my own dog food' - voters counting -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/42bdf620-df98-400b-b178-4e91cb24ec4d.json
+[2026-05-07T22:23:16.769+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:16 [news_scraper.pipelines] INFO: Stored article: Border politics - how similar jobs in the same fir -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cb1df2af-aa74-4225-9687-67480b319206.json
+[2026-05-07T22:23:19.507+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:19 [news_scraper.pipelines] INFO: Stored article: Which airlines are cancelling flights to the UK -  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/0e9f7880-d5f8-4e77-bcb6-48f274c1b1cb.json
+[2026-05-07T22:23:22.176+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:22 [news_scraper.pipelines] INFO: Stored article: 'How loan shark threats keep victims like me silen -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/80d12bd5-968b-4f77-af72-315f6035ea7a.json
+[2026-05-07T22:23:25.055+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:25 [news_scraper.pipelines] INFO: Stored article: Average house price falls by 5%, report shows -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/b8b92b36-e5a4-4305-90ac-c17fac80e841.json
+[2026-05-07T22:23:27.920+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:27 [news_scraper.pipelines] INFO: Stored article: The 'dumb machine' promising a clean energy breakt -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/e6c1d411-91d7-4d46-ba9a-74fd186d6fec.json
+[2026-05-07T22:23:29.996+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:29 [news_scraper.pipelines] INFO: Stored article: What the Warner Bros deal could mean for streaming -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/3ee53097-6092-4533-92f0-efa4733efda6.json
+[2026-05-07T22:23:32.488+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:32 [news_scraper.pipelines] INFO: Stored article: How a pivot to hair accessories led to business su -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4224a553-c673-4e58-88b7-a2fffee8e29c.json
+[2026-05-07T22:23:35.359+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:35 [news_scraper.pipelines] INFO: Stored article: From scientist to silk farmer: India's silk indust -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7ab10a5c-9f6f-4d43-85a2-ccf874b90dee.json
+[2026-05-07T22:23:37.695+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:37 [scrapy.extensions.logstats] INFO: Crawled 32 pages (at 32 pages/min), scraped 20 items (at 20 items/min)
+[2026-05-07T22:23:38.336+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:38 [news_scraper.pipelines] INFO: Stored article: How climate change threatens the economic backbone -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/eb6a1cce-d9d8-4984-86ac-06654310fe70.json
+[2026-05-07T22:23:40.981+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:40 [news_scraper.pipelines] INFO: Stored article: Why Spotify has no button to filter out AI music -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/462d7064-0e1f-4e4e-919c-9f0496c45fad.json
+[2026-05-07T22:23:42.634+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:42 [news_scraper.pipelines] INFO: Stored article: The kelp producer who wants to get Americans eatin -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/90e84302-34ea-42f0-b9c1-f6ca41284125.json
+[2026-05-07T22:23:45.211+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:45 [news_scraper.pipelines] INFO: Stored article: Will AI lead to more accurate opinion polls? -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/01f8f166-1939-4865-b43c-13facd2197b1.json
+[2026-05-07T22:23:47.022+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:47 [news_scraper.pipelines] INFO: Stored article: Robots move in as waste firms struggle to find sta -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cab6aed9-b8f7-4837-a9e9-b6032fe7ca41.json
+[2026-05-07T22:23:49.988+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:49 [news_scraper.pipelines] INFO: Stored article: The threat to summer holidays looming from jet fue -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cff3e48d-dd8e-4cdc-9abf-6b22fd0bd4e5.json
+[2026-05-07T22:23:52.492+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:52 [news_scraper.pipelines] INFO: Stored article: What's happening to UK petrol and diesel prices? -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c826de9b-fc29-4d32-949a-a5a22bdfab48.json
+[2026-05-07T22:23:55.273+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:55 [news_scraper.pipelines] INFO: Stored article: 'Vodafone sold us a dream - the reality was someth -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/2341470f-20ff-46cc-915c-de7248b7e9da.json
+[2026-05-07T22:23:58.107+0000] {subprocess.py:106} INFO - 2026-05-07 22:23:58 [news_scraper.pipelines] INFO: Stored article: Gap co-founder Doris Fisher dies aged 94 -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/42f6e7b1-457c-4915-9842-106b5ffa427d.json
+[2026-05-07T22:24:00.150+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:00 [news_scraper.pipelines] INFO: Stored article: Nissan to close UK line and cut 900 European jobs -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/aa5a7d23-aa87-4ca6-aaf6-ea308cd7db34.json
+[2026-05-07T22:24:02.428+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:02 [news_scraper.pipelines] INFO: Stored article: Lidl's new loyalty scheme less generous, shoppers  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/53c54b63-e0bf-47c3-826c-501f1322d7e9.json
+[2026-05-07T22:24:04.043+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:04 [news_scraper.pipelines] INFO: Stored article: UK long-term borrowing costs reach 28-year high -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/fd00f4f1-c19d-41c8-a8ca-5f662e968a7d.json
+[2026-05-07T22:24:06.621+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:06 [news_scraper.pipelines] INFO: Stored article: Hedge fund founder hits back at Mamdani's 'creepy' -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/dae7895a-8f2e-48c3-bbcf-c2bea311ccd3.json
+[2026-05-07T22:24:09.355+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:09 [news_scraper.pipelines] INFO: Stored article: Oil prices drop and stock markets rise after repor -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/2ee6d825-ff76-4ecf-86e9-cd7fc6c7197e.json
+[2026-05-07T22:24:12.029+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:12 [news_scraper.pipelines] INFO: Stored article: Campaigners call for ban on use of weedkiller glyp -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/b87813c9-151b-4330-856b-5242812712a0.json
+[2026-05-07T22:24:14.475+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:14 [news_scraper.pipelines] INFO: Stored article: Next to hike prices by up to 8% outside Europe due -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4057adfc-e06a-4eb6-9702-cf5d06bebe6f.json
+[2026-05-07T22:24:17.249+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:17 [news_scraper.pipelines] INFO: Stored article: People urged not to cancel flights over fuel short -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cd86b8a4-943b-4b6f-94d6-749f448de972.json
+[2026-05-07T22:24:19.526+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:19 [news_scraper.pipelines] INFO: Stored article: Up to 150 former WHSmith high street stores to clo -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/5fe0ba74-6c15-4cdf-9c4f-edbf4ad3b9b4.json
+[2026-05-07T22:24:22.377+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:22 [news_scraper.pipelines] INFO: Stored article: $19bn order boosts Belfast Airbus factory -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/0581578d-30e9-4644-8609-8d3a1651e5e7.json
+[2026-05-07T22:24:25.332+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:25 [news_scraper.pipelines] INFO: Stored article: The AI fitness instructors selling unreal gains -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/e811d10d-552b-4a46-9b03-b3e1113637f0.json
+[2026-05-07T22:24:27.149+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:27 [news_scraper.pipelines] INFO: Stored article: 'We had people come just to see it': Amazon delive -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/f1e18466-4617-40c5-8b3b-bc91d7c4c969.json
+[2026-05-07T22:24:29.736+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:29 [news_scraper.pipelines] INFO: Stored article: Gulf economies face long-term hit from Iran confli -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/26daac88-2b0c-4942-82ad-f542b0b69535.json
+[2026-05-07T22:24:31.787+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:31 [news_scraper.pipelines] INFO: Stored article: Major rail disruption expected in southern England -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/84cdb9f1-0a5f-44a1-85fe-e1021f937f92.json
+[2026-05-07T22:24:34.598+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:34 [news_scraper.pipelines] INFO: Stored article: Morrisons supermarket in Wales fined £750k for dir -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/1c113b05-27eb-464b-ad03-2bd1919eb9b0.json
+[2026-05-07T22:24:37.280+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:37 [news_scraper.pipelines] INFO: Stored article: Shell latest oil giant to see profits surge due to -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/8314d560-83f9-4e77-9a43-d079fbe0f5de.json
+[2026-05-07T22:24:37.695+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:37 [scrapy.extensions.logstats] INFO: Crawled 57 pages (at 25 pages/min), scraped 45 items (at 25 items/min)
+[2026-05-07T22:24:39.817+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:39 [news_scraper.pipelines] INFO: Stored article: The science of soulmates: Is there someone out the -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/82e29e90-5335-45a5-a1c3-92f839fecd3f.json
+[2026-05-07T22:24:42.736+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:42 [news_scraper.pipelines] INFO: Stored article: Higgs boson breakthrough was UK triumph, but Briti -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/b36a20f7-b250-45e9-948b-2781670b22c5.json
+[2026-05-07T22:24:42.772+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:42 [news_scraper.pipelines] INFO: Stored article: The Interview -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/85faead9-274e-4fa7-ba05-7f4efe773ea4.json
+[2026-05-07T22:24:44.899+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:44 [news_scraper.pipelines] INFO: Stored article: Why cheap power could matter more than clean power -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/d6128d2d-e3c4-4e04-a2d6-a11eb3433ffe.json
+[2026-05-07T22:24:47.525+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:47 [news_scraper.pipelines] INFO: Stored article: Artemis II: Nasa targets early April for Moon miss -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7b673db0-41a0-466a-9276-58613610ff74.json
+[2026-05-07T22:24:47.563+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:47 [news_scraper.pipelines] INFO: Stored article: BBC Inside Science -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c1a7cec9-8c86-47e0-94fd-c6bd77235d46.json
+[2026-05-07T22:24:50.038+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:50 [news_scraper.pipelines] INFO: Stored article: BBC Inside Science -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/a2c0e4e5-e9af-4d53-aae5-3e3548112b8b.json
+[2026-05-07T22:24:50.389+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:50 [news_scraper.pipelines] INFO: Stored article: First stop, the Moon. Next stop, Mars? Why Nasa's  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c835c517-d600-46ac-84be-d8c7a15fab1e.json
+[2026-05-07T22:24:52.921+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:52 [news_scraper.pipelines] INFO: Stored article: BBC Inside Science -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/ea5efe39-5efd-43fe-9e93-d4b667510061.json
+[2026-05-07T22:24:53.361+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:53 [news_scraper.pipelines] INFO: Stored article: The 40 minutes when the Artemis crew loses contact -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/57d2e98d-b7e2-4659-830f-dc0ea45716b3.json
+[2026-05-07T22:24:55.726+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:55 [news_scraper.pipelines] INFO: Stored article: BBC Inside Science -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/73acb45f-c4d5-41a8-a308-7c8874f8d55d.json
+[2026-05-07T22:24:56.254+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:56 [news_scraper.pipelines] INFO: Stored article: From blast off to splashdown: My days following Na -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7e574aaa-6be7-46c8-8fe9-44dfd9934201.json
+[2026-05-07T22:24:58.263+0000] {subprocess.py:106} INFO - 2026-05-07 22:24:58 [news_scraper.pipelines] INFO: Stored article: 'Only so much' voters can worry about - are attitu -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/5288c70f-5c7d-46c4-b5b7-5b6ebd6a3b30.json
+[2026-05-07T22:25:00.523+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:00 [news_scraper.pipelines] INFO: Stored article: Sewage and agricultural pollution having 'alarming -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c9201a74-f987-4017-999a-2aded14ccaaa.json
+[2026-05-07T22:25:02.932+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:02 [news_scraper.pipelines] INFO: Stored article: Why is NI facing a growing threat from wildfires? -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/3a8ed7c4-2e07-44de-bdf3-002eb62e445c.json
+[2026-05-07T22:25:05.259+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:05 [news_scraper.pipelines] INFO: Stored article: Astronaut takes photo of his university from orbit -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/868df36c-a6ae-4496-af1a-d1efee724a33.json
+[2026-05-07T22:25:07.580+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:07 [news_scraper.pipelines] INFO: Stored article: Your snaps of changing skies from meteors to rays -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/18bb73ad-7d8d-4ff7-a476-4f6c1cb93577.json
+[2026-05-07T22:25:10.467+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:10 [news_scraper.pipelines] INFO: Stored article: Student uses space cosmic rays to make photographs -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/da9479df-c888-4dd7-a81c-cd3a9645225b.json
+[2026-05-07T22:25:13.234+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:13 [news_scraper.pipelines] INFO: Stored article: A 17th Century 'supercomputer' once owned by India -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/23dd723b-8bf4-46f5-8823-90e59a06b3da.json
+[2026-05-07T22:25:15.504+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:15 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.com/news/videos/c4g9p39wq91o?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:25:15.505+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:15 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.com/news/videos/c4g9p39wq91o?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:25:18.515+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:18 [news_scraper.pipelines] INFO: Stored article: Fears for 'hundreds' of young fish after pollution -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4e1d932c-fda0-408f-b2d0-b10d62bec17c.json
+[2026-05-07T22:25:21.006+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:21 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.com/news/videos/cn9pvge9g80o?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:25:21.008+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:21 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.com/news/videos/cn9pvge9g80o?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:25:23.759+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:23 [news_scraper.pipelines] INFO: Stored article: Drivers 'chucking stuff out of windows' blamed as  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4b5798fa-2ac3-4c37-93fc-4f513ecf4d69.json
+[2026-05-07T22:25:25.902+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:25 [news_scraper.pipelines] INFO: Stored article: Endangered eel population boost hopes -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/287c25f3-7f78-4dcf-a255-11b3a4037d8b.json
+[2026-05-07T22:25:28.183+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:28 [news_scraper.pipelines] INFO: Stored article: Butterfly numbers are dropping but here are five s -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4912d13a-6465-49b0-a049-34cf71b3705d.json
+[2026-05-07T22:25:30.720+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:30 [news_scraper.pipelines] INFO: Stored article: Artemis II crew: 'We left as friends - we came bac -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/43e40ab7-ce9f-4534-b0d2-a8e0f093d0e3.json
+[2026-05-07T22:25:33.558+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:33 [news_scraper.pipelines] INFO: Stored article: Electricity bills targeted in planned shakeup to e -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/234121f4-2c6e-474e-94f8-68dd5c000ac7.json
+[2026-05-07T22:25:35.593+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:35 [news_scraper.pipelines] INFO: Stored article: Ban 'forever chemicals' in uniforms and frying pan -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/bce7c30b-9e10-4f0b-860a-5a31e3ce5545.json
+[2026-05-07T22:25:37.694+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:37 [scrapy.extensions.logstats] INFO: Crawled 85 pages (at 28 pages/min), scraped 71 items (at 26 items/min)
+[2026-05-07T22:25:38.473+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:38 [news_scraper.pipelines] INFO: Stored article: Meet the 19-metre octopus that prowled the ancient -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/72260dc2-1a12-4c58-b02c-20cc80e5b803.json
+[2026-05-07T22:25:40.061+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:40 [news_scraper.pipelines] INFO: Stored article: First ever talks to ditch fossil fuels as UN deadl -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7e7f49a9-4050-4ab8-9e25-ecffdbe447aa.json
+[2026-05-07T22:25:42.687+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:42 [news_scraper.pipelines] INFO: Stored article: 'We're living in a shed because of river pollution -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/32de0e21-1d9d-4ae4-9309-5caaf1b39e6d.json
+[2026-05-07T22:25:44.679+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:44 [news_scraper.pipelines] INFO: Stored article: UK's biggest ever environmental pollution claim re -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c21db429-4d2d-4aae-9675-b5e1891df7ff.json
+[2026-05-07T22:25:47.694+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:47 [news_scraper.pipelines] INFO: Stored article: £20m mystery gift buys London Zoo new hospital whe -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7febb500-f32c-49c1-b6a8-4d4a5e459da4.json
+[2026-05-07T22:25:49.790+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:49 [news_scraper.pipelines] INFO: Stored article: Global forest loss slows but El Niño fires could t -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/a02a7b42-1d88-47a8-8bf2-b23cb4931732.json
+[2026-05-07T22:25:50.558+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:50 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.co.uk/iplayer/episode/m002w3sl?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:25:50.559+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:50 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.co.uk/iplayer/episode/m002w3sl?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:25:51.416+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:51 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.com/news/videos/c3d2e581k7do?at_medium=RSS&at_campaign=rss: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:25:51.418+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:51 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.com/news/videos/c3d2e581k7do?at_medium=RSS&at_campaign=rss
+[2026-05-07T22:25:52.939+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:52 [scrapy.core.scraper] WARNING: Dropped: Title too short or missing for https://www.bbc.co.uk/sounds/play/w3ct8jxq?at_medium=RSS&at_campaign=rss: 'Tech Life'
+[2026-05-07T22:25:52.941+0000] {subprocess.py:106} INFO - {'category': 'technology',
+[2026-05-07T22:25:52.942+0000] {subprocess.py:106} INFO -  'content': 'World Service,·14 Apr 2026,·26 mins\n'
+[2026-05-07T22:25:52.944+0000] {subprocess.py:106} INFO -             'Available for over a year\n'
+[2026-05-07T22:25:52.945+0000] {subprocess.py:106} INFO -             'Chris Vallance finds out about research to help self-driving cars '
+[2026-05-07T22:25:52.947+0000] {subprocess.py:106} INFO -             'communicate with other road users. Hear what happened when he '
+[2026-05-07T22:25:52.948+0000] {subprocess.py:106} INFO -             'came into contact with a virtual vehicle!\n'
+[2026-05-07T22:25:52.949+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:52.951+0000] {subprocess.py:106} INFO -             "Also this week: you've probably seen the app on TV news recently, "
+[2026-05-07T22:25:52.952+0000] {subprocess.py:106} INFO -             'but how does MarineTraffic know which ships are doing what in the '
+[2026-05-07T22:25:52.953+0000] {subprocess.py:106} INFO -             'Strait of Hormuz? And Shiona McCallum checks out changes to '
+[2026-05-07T22:25:52.954+0000] {subprocess.py:106} INFO -             'Roblox age checks for children.\n'
+[2026-05-07T22:25:52.955+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:52.957+0000] {subprocess.py:106} INFO -             'Presenter: Chris Vallance\n'
+[2026-05-07T22:25:52.958+0000] {subprocess.py:106} INFO -             'Producer: Tom Quinn\n'
+[2026-05-07T22:25:52.959+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:52.960+0000] {subprocess.py:106} INFO -             '(Photo: Illustration of a driverless car on a main road '
+[2026-05-07T22:25:52.961+0000] {subprocess.py:106} INFO -             'approaching a pedestrian crossing, with people walking in front '
+[2026-05-07T22:25:52.963+0000] {subprocess.py:106} INFO -             'of and around the side of the car and sensors detectimg its '
+[2026-05-07T22:25:52.964+0000] {subprocess.py:106} INFO -             'surroundings. Credit: Getty Images)',
+[2026-05-07T22:25:52.965+0000] {subprocess.py:106} INFO -  'image_url': 'https://ichef.bbci.co.uk/images/ic/240x135/p0nddh9q.jpg',
+[2026-05-07T22:25:52.966+0000] {subprocess.py:106} INFO -  'published_at': 'Tue, 14 Apr 2026 21:30:00 GMT',
+[2026-05-07T22:25:52.967+0000] {subprocess.py:106} INFO -  'scraped_at': '2026-05-07T22:22:45.493074+00:00',
+[2026-05-07T22:25:52.968+0000] {subprocess.py:106} INFO -  'source': 'BBC',
+[2026-05-07T22:25:52.969+0000] {subprocess.py:106} INFO -  'summary': 'Can pedestrians, runners and cyclists safely share the road with '
+[2026-05-07T22:25:52.970+0000] {subprocess.py:106} INFO -             'self-driving vehicles?',
+[2026-05-07T22:25:52.971+0000] {subprocess.py:106} INFO -  'tags': [],
+[2026-05-07T22:25:52.972+0000] {subprocess.py:106} INFO -  'title': 'Tech Life',
+[2026-05-07T22:25:52.973+0000] {subprocess.py:106} INFO -  'url': 'https://www.bbc.co.uk/sounds/play/w3ct8jxq?at_medium=RSS&at_campaign=rss'}
+[2026-05-07T22:25:54.143+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:54 [news_scraper.pipelines] INFO: Stored article: Is this the real face of Anne Boleyn? -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4bf8b1b5-61c2-4eb6-8b9d-9cd4e7451ad2.json
+[2026-05-07T22:25:55.851+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:55 [scrapy.core.scraper] WARNING: Dropped: Title too short or missing for https://www.bbc.co.uk/sounds/play/w3ct8jxr?at_medium=RSS&at_campaign=rss: 'Tech Life'
+[2026-05-07T22:25:55.853+0000] {subprocess.py:106} INFO - {'category': 'technology',
+[2026-05-07T22:25:55.855+0000] {subprocess.py:106} INFO -  'content': 'World Service,·21 Apr 2026,·26 mins\n'
+[2026-05-07T22:25:55.857+0000] {subprocess.py:106} INFO -             'Available for over a year\n'
+[2026-05-07T22:25:55.859+0000] {subprocess.py:106} INFO -             'Pam Cronrath tells her deeply personal story of creating a '
+[2026-05-07T22:25:55.862+0000] {subprocess.py:106} INFO -             'lifelike speaking hologram of her husband, Bill, after he passed '
+[2026-05-07T22:25:55.863+0000] {subprocess.py:106} INFO -             "away. Pam wanted to honour a promise she'd made to Bill, for a "
+[2026-05-07T22:25:55.865+0000] {subprocess.py:106} INFO -             '"super wake". And so Bill\'s hologram appeared in front of two '
+[2026-05-07T22:25:55.867+0000] {subprocess.py:106} INFO -             'hundred guests at the event, and surprised them with a verbal '
+[2026-05-07T22:25:55.868+0000] {subprocess.py:106} INFO -             'greeting.\n'
+[2026-05-07T22:25:55.870+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:55.872+0000] {subprocess.py:106} INFO -             "Also this week: if you've had a knee operation and have a smart "
+[2026-05-07T22:25:55.874+0000] {subprocess.py:106} INFO -             'device monitoring your health, the doctor might want to see you '
+[2026-05-07T22:25:55.875+0000] {subprocess.py:106} INFO -             'now. And virtual glucose monitoring tech for diabetics - with the '
+[2026-05-07T22:25:55.877+0000] {subprocess.py:106} INFO -             'help of AI.\n'
+[2026-05-07T22:25:55.879+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:55.880+0000] {subprocess.py:106} INFO -             'Presenter: Shiona McCallum\n'
+[2026-05-07T22:25:55.882+0000] {subprocess.py:106} INFO -             'Producer: Tom Quinn\n'
+[2026-05-07T22:25:55.883+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:55.885+0000] {subprocess.py:106} INFO -             '(Image: Pam Cronrath is standing beside the hologram of her '
+[2026-05-07T22:25:55.886+0000] {subprocess.py:106} INFO -             'husband, Bill. Credit: George Johnsen)',
+[2026-05-07T22:25:55.887+0000] {subprocess.py:106} INFO -  'image_url': 'https://ichef.bbci.co.uk/images/ic/240x135/p0ngd4cc.jpg',
+[2026-05-07T22:25:55.889+0000] {subprocess.py:106} INFO -  'published_at': 'Tue, 21 Apr 2026 20:15:00 GMT',
+[2026-05-07T22:25:55.890+0000] {subprocess.py:106} INFO -  'scraped_at': '2026-05-07T22:22:45.492894+00:00',
+[2026-05-07T22:25:55.891+0000] {subprocess.py:106} INFO -  'source': 'BBC',
+[2026-05-07T22:25:55.893+0000] {subprocess.py:106} INFO -  'summary': 'How to say goodbye and pay tribute to a loved one - with a '
+[2026-05-07T22:25:55.895+0000] {subprocess.py:106} INFO -             'hologram.',
+[2026-05-07T22:25:55.896+0000] {subprocess.py:106} INFO -  'tags': [],
+[2026-05-07T22:25:55.900+0000] {subprocess.py:106} INFO -  'title': 'Tech Life',
+[2026-05-07T22:25:55.902+0000] {subprocess.py:106} INFO -  'url': 'https://www.bbc.co.uk/sounds/play/w3ct8jxr?at_medium=RSS&at_campaign=rss'}
+[2026-05-07T22:25:56.206+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:56 [news_scraper.pipelines] INFO: Stored article: Spotify adds 'Verified' badges to distinguish huma -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/1f5e01d1-5729-4643-9eb5-9c1d032b716d.json
+[2026-05-07T22:25:57.874+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:57 [scrapy.core.scraper] WARNING: Dropped: Title too short or missing for https://www.bbc.co.uk/sounds/play/w3ct8jxs?at_medium=RSS&at_campaign=rss: 'Tech Life'
+[2026-05-07T22:25:57.876+0000] {subprocess.py:106} INFO - {'category': 'technology',
+[2026-05-07T22:25:57.878+0000] {subprocess.py:106} INFO -  'content': 'World Service,·28 Apr 2026,·26 mins\n'
+[2026-05-07T22:25:57.880+0000] {subprocess.py:106} INFO -             'Available for over a year\n'
+[2026-05-07T22:25:57.881+0000] {subprocess.py:106} INFO -             'We look at revelations about outsourced tech workers in Kenya, '
+[2026-05-07T22:25:57.883+0000] {subprocess.py:106} INFO -             'and try to find out why more than a thousand of them have been '
+[2026-05-07T22:25:57.884+0000] {subprocess.py:106} INFO -             'made redundant.\n'
+[2026-05-07T22:25:57.885+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:57.886+0000] {subprocess.py:106} INFO -             'Also this week: are you getting the best out of artificial '
+[2026-05-07T22:25:57.887+0000] {subprocess.py:106} INFO -             'intelligence? Could changing "how" you communicate with AI make a '
+[2026-05-07T22:25:57.889+0000] {subprocess.py:106} INFO -             'difference? We speak to an author and put his recommendations to '
+[2026-05-07T22:25:57.890+0000] {subprocess.py:106} INFO -             'an AI test. And we hear from a company turning lamp-posts into '
+[2026-05-07T22:25:57.891+0000] {subprocess.py:106} INFO -             'data centres.\n'
+[2026-05-07T22:25:57.892+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:57.893+0000] {subprocess.py:106} INFO -             'Presenter: Chris Vallance\n'
+[2026-05-07T22:25:57.895+0000] {subprocess.py:106} INFO -             'Producer: Tom Quinn\n'
+[2026-05-07T22:25:57.896+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:25:57.897+0000] {subprocess.py:106} INFO -             '(Image: The words "Meta AI" are displayed on a smartphone screen. '
+[2026-05-07T22:25:57.898+0000] {subprocess.py:106} INFO -             'The phone is resting on a laptop keyboard. Credit: Reuters)',
+[2026-05-07T22:25:57.899+0000] {subprocess.py:106} INFO -  'image_url': 'https://ichef.bbci.co.uk/images/ic/240x135/p0nh4hhr.jpg',
+[2026-05-07T22:25:57.900+0000] {subprocess.py:106} INFO -  'published_at': 'Tue, 28 Apr 2026 19:32:00 GMT',
+[2026-05-07T22:25:57.901+0000] {subprocess.py:106} INFO -  'scraped_at': '2026-05-07T22:22:45.492709+00:00',
+[2026-05-07T22:25:57.902+0000] {subprocess.py:106} INFO -  'source': 'BBC',
+[2026-05-07T22:25:57.902+0000] {subprocess.py:106} INFO -  'summary': 'Workers train AI to identify everyday objects by labelling items '
+[2026-05-07T22:25:57.903+0000] {subprocess.py:106} INFO -             'in photos and videos.',
+[2026-05-07T22:25:57.904+0000] {subprocess.py:106} INFO -  'tags': [],
+[2026-05-07T22:25:57.905+0000] {subprocess.py:106} INFO -  'title': 'Tech Life',
+[2026-05-07T22:25:57.906+0000] {subprocess.py:106} INFO -  'url': 'https://www.bbc.co.uk/sounds/play/w3ct8jxs?at_medium=RSS&at_campaign=rss'}
+[2026-05-07T22:25:58.829+0000] {subprocess.py:106} INFO - 2026-05-07 22:25:58 [news_scraper.pipelines] INFO: Stored article: Elon Musk's latest Tesla pay valued at $158bn - bu -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/ddda5ecf-1a6c-4492-842d-d8501eaecd4c.json
+[2026-05-07T22:26:00.787+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:00 [scrapy.core.scraper] WARNING: Dropped: Title too short or missing for https://www.bbc.co.uk/sounds/play/w3ct8jxt?at_medium=RSS&at_campaign=rss: 'Tech Life'
+[2026-05-07T22:26:00.789+0000] {subprocess.py:106} INFO - {'category': 'technology',
+[2026-05-07T22:26:00.790+0000] {subprocess.py:106} INFO -  'content': 'World Service,·05 May 2026,·26 mins\n'
+[2026-05-07T22:26:00.792+0000] {subprocess.py:106} INFO -             'Available for over a year\n'
+[2026-05-07T22:26:00.793+0000] {subprocess.py:106} INFO -             'An anti-snoring device is being trialled as a potential solution '
+[2026-05-07T22:26:00.795+0000] {subprocess.py:106} INFO -             'to sleep apnoea, a condition which affects millions and can have '
+[2026-05-07T22:26:00.796+0000] {subprocess.py:106} INFO -             'wide-ranging consequences on daily life. We speak to the team '
+[2026-05-07T22:26:00.797+0000] {subprocess.py:106} INFO -             'behind the trial. \n'
+[2026-05-07T22:26:00.798+0000] {subprocess.py:106} INFO -             'Also on the programme, two health tech entrepreneurs whose '
+[2026-05-07T22:26:00.799+0000] {subprocess.py:106} INFO -             'personal experiences informed their products: A man who had a '
+[2026-05-07T22:26:00.800+0000] {subprocess.py:106} INFO -             'heart attack at 44 and now works to help reduce hospital recovery '
+[2026-05-07T22:26:00.801+0000] {subprocess.py:106} INFO -             'times, and a woman who lost a close family member to breast '
+[2026-05-07T22:26:00.802+0000] {subprocess.py:106} INFO -             'cancer and is working to help inform women in Pakistan to spot '
+[2026-05-07T22:26:00.803+0000] {subprocess.py:106} INFO -             'the signs and get help.\n'
+[2026-05-07T22:26:00.805+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:26:00.806+0000] {subprocess.py:106} INFO -             'Presenter: Shiona McCallum\n'
+[2026-05-07T22:26:00.807+0000] {subprocess.py:106} INFO -             'Producers: Tom Quinn and Imran Rahman-Jones\n'
+[2026-05-07T22:26:00.808+0000] {subprocess.py:106} INFO -             '\n'
+[2026-05-07T22:26:00.809+0000] {subprocess.py:106} INFO -             '(Image: A man asleep in bed with a black boomerang-shaped device '
+[2026-05-07T22:26:00.810+0000] {subprocess.py:106} INFO -             'attached to his neck. Credit: Zeus Sleeps)',
+[2026-05-07T22:26:00.811+0000] {subprocess.py:106} INFO -  'image_url': 'https://ichef.bbci.co.uk/images/ic/240x135/p0njgdht.jpg',
+[2026-05-07T22:26:00.812+0000] {subprocess.py:106} INFO -  'published_at': 'Tue, 05 May 2026 19:30:00 GMT',
+[2026-05-07T22:26:00.813+0000] {subprocess.py:106} INFO -  'scraped_at': '2026-05-07T22:22:45.492515+00:00',
+[2026-05-07T22:26:00.814+0000] {subprocess.py:106} INFO -  'source': 'BBC',
+[2026-05-07T22:26:00.815+0000] {subprocess.py:106} INFO -  'summary': 'A sleep apnoea wearable. Plus, tech to free up hospital beds and '
+[2026-05-07T22:26:00.816+0000] {subprocess.py:106} INFO -             'a breast health app.',
+[2026-05-07T22:26:00.817+0000] {subprocess.py:106} INFO -  'tags': [],
+[2026-05-07T22:26:00.818+0000] {subprocess.py:106} INFO -  'title': 'Tech Life',
+[2026-05-07T22:26:00.819+0000] {subprocess.py:106} INFO -  'url': 'https://www.bbc.co.uk/sounds/play/w3ct8jxt?at_medium=RSS&at_campaign=rss'}
+[2026-05-07T22:26:01.614+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:01 [news_scraper.pipelines] INFO: Stored article: Pentagon says US military to be an 'AI-first' figh -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/0a4b4656-d2fc-4aac-85a9-05f9b6b651fb.json
+[2026-05-07T22:26:04.410+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:04 [news_scraper.pipelines] INFO: Stored article: Bright idea? UK firm pioneers data centres using l -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7331fc24-36a7-4094-86d3-d8c0e4c04c65.json
+[2026-05-07T22:26:07.349+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:07 [news_scraper.pipelines] INFO: Stored article: Oscars says AI actors and writing cannot win award -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4e8970e1-dd79-4445-98fd-33b79db6ae2d.json
+[2026-05-07T22:26:10.300+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:10 [news_scraper.pipelines] INFO: Stored article: Pornhub to become accessible again for some UK use -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/3dca0625-25d6-42ee-bf4c-0a54589920a3.json
+[2026-05-07T22:26:13.118+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:13 [news_scraper.pipelines] INFO: Stored article: US to safety test new AI models from Google, Micro -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/ca937ed0-68b1-4a38-b071-fd0881be58a9.json
+[2026-05-07T22:26:16.054+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:16 [news_scraper.pipelines] INFO: Stored article: Apple to pay up to $95 to some US iPhone buyers ov -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/32bc8a26-9f71-4d05-9f5d-4e52c8d77d92.json
+[2026-05-07T22:26:18.481+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:18 [news_scraper.pipelines] INFO: Stored article: 'I thought he was going to hit me,' OpenAI co-foun -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/4b5766ea-b7d1-48fb-abad-c3ed0047dace.json
+[2026-05-07T22:26:20.253+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:20 [news_scraper.pipelines] INFO: Stored article: Robot wars - what an operation in Ukraine tells us -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/6b704ece-1d1b-407e-8fb4-22377133b2d6.json
+[2026-05-07T22:26:22.926+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:22 [news_scraper.pipelines] INFO: Stored article: Former OpenAI board member says Elon Musk offered  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/935c6468-d8c0-4367-9c65-a2d1e50fca94.json
+[2026-05-07T22:26:25.927+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:25 [news_scraper.pipelines] INFO: Stored article: Watch: Passengers told virus-hit ship 'not infecti -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/322a78b2-7a1a-4a78-9d6c-fecc97a1c6da.json
+[2026-05-07T22:26:28.899+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:28 [news_scraper.pipelines] INFO: Stored article: US driver arrested after chasing down child on bik -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/0e194d02-1a7d-4760-bca0-bf1edbbb4248.json
+[2026-05-07T22:26:30.640+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:30 [news_scraper.pipelines] INFO: Stored article: Tenerife resident calls docking of hantavirus ship -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/2bd2fdc6-d5f9-400e-9338-bcaa3348f177.json
+[2026-05-07T22:26:32.350+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:32 [news_scraper.pipelines] INFO: Stored article: How operation to disembark passengers on virus-hit -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/bd5d78a7-ad2d-43b1-855d-b967c0dcb566.json
+[2026-05-07T22:26:35.120+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:35 [news_scraper.pipelines] INFO: Stored article: Key bridge linking North Korea and Russia almost f -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/75815040-2c9a-4a21-97f7-6bdc4a75f54f.json
+[2026-05-07T22:26:37.695+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:37 [scrapy.extensions.logstats] INFO: Crawled 114 pages (at 29 pages/min), scraped 94 items (at 23 items/min)
+[2026-05-07T22:26:38.118+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:38 [news_scraper.pipelines] INFO: Stored article: The no-nonsense judge calling the shots in Musk v  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/6fc36ecb-1ca6-481b-b7cd-49013b23f9cc.json
+[2026-05-07T22:26:40.026+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:40 [news_scraper.pipelines] INFO: Stored article: 'My heart is in a million pieces': Vigils in Austr -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/5bbf3f49-137d-445e-9984-ac347a3dcedc.json
+[2026-05-07T22:26:42.796+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:42 [news_scraper.pipelines] INFO: Stored article: Ukraine war 'led me to surrogacy' to earn money bu -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/1b7d3b3a-f2fa-495e-9b99-2ecb1e232606.json
+[2026-05-07T22:26:44.984+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:44 [news_scraper.pipelines] INFO: Stored article: Vivek Ramaswamy wins Republican nomination for Ohi -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/8cc98aff-10ba-41e8-9f98-fa5088abbfb4.json
+[2026-05-07T22:26:46.698+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:46 [news_scraper.pipelines] INFO: Stored article: China calls for Strait to be reopened 'as soon as  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/07f8db2e-b071-4188-87a1-e357a91529af.json
+[2026-05-07T22:26:49.057+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:49 [news_scraper.pipelines] INFO: Stored article: Trump's hopes for an Iran peace deal come with cav -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cfb0a1c8-da5f-4d0e-8699-f463e9ce5a3e.json
+[2026-05-07T22:26:51.559+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:51 [news_scraper.pipelines] INFO: Stored article: Russia ignores Ukraine's unilateral ceasefire and  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/8cc6d887-3a0f-4e6b-927f-3f28976d6a4c.json
+[2026-05-07T22:26:53.487+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:53 [news_scraper.pipelines] INFO: Stored article: German police raid neo-Nazi criminal youth groups -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/daacbb06-662d-4a20-90b9-1f66fe98fa34.json
+[2026-05-07T22:26:55.854+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:55 [news_scraper.pipelines] INFO: Stored article: To stay or risk the 'Road of Death' - Ukrainian ci -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/f69a6a0b-327d-4665-8c46-e3be67e07227.json
+[2026-05-07T22:26:58.229+0000] {subprocess.py:106} INFO - 2026-05-07 22:26:58 [news_scraper.pipelines] INFO: Stored article: Orphaned baby hippo to be hand-reared by keepers a -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/06229acb-da26-4d55-9830-a6b703670d24.json
+[2026-05-07T22:27:00.617+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:00 [news_scraper.pipelines] INFO: Stored article: Massive Alaska megatsunami was second largest ever -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/cdff4691-a7e1-455b-8ad1-e676c0815711.json
+[2026-05-07T22:27:02.176+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:02 [news_scraper.pipelines] INFO: Stored article: Top BJP leader's aide shot dead in violence after  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7a7658ff-f423-4113-b1ad-dc7849ee54be.json
+[2026-05-07T22:27:05.082+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:05 [news_scraper.pipelines] INFO: Stored article: Ted Turner, media mogul who revolutionised TV news -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/af6d6564-c373-4755-a87a-0bceb37c53b5.json
+[2026-05-07T22:27:07.134+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:07 [news_scraper.pipelines] INFO: Stored article: DR Congo president hints at extending his term and -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/d636d408-bae5-467f-b298-62e6c700b607.json
+[2026-05-07T22:27:10.133+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:10 [news_scraper.pipelines] INFO: Stored article: German tourist wins payout after losing sun lounge -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/39a70406-e705-46c1-9764-d478ce72a847.json
+[2026-05-07T22:27:12.219+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:12 [news_scraper.pipelines] INFO: Stored article: Disturbances and 127 arrests mar Paris party after -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/237bd4ea-b946-4624-800d-8663ec61223c.json
+[2026-05-07T22:27:14.983+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:14 [news_scraper.pipelines] INFO: Stored article: South Africa condemns 'fake videos' of alleged xen -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/99fb6ab5-795d-4413-9b65-315951969536.json
+[2026-05-07T22:27:17.519+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:17 [news_scraper.pipelines] INFO: Stored article: 'I wouldn't pay it' - Trump on USA ticket price -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/6eb1c4cc-6866-439a-86c1-3b0770ba9e95.json
+[2026-05-07T22:27:20.387+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:20 [news_scraper.pipelines] INFO: Stored article: China announces suspended death sentences for form -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/6e937eee-aaf8-4bcb-9a2a-4349352d5f9d.json
+[2026-05-07T22:27:22.818+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:22 [news_scraper.pipelines] INFO: Stored article: US judge releases Jeffrey Epstein's purported suic -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/96dcc839-19cd-447a-9256-4088b964400b.json
+[2026-05-07T22:27:25.287+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:25 [news_scraper.pipelines] INFO: Stored article: Rwandan singer dies as he was being released from  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/67dca2ab-3430-4195-9b36-2abc04823642.json
+[2026-05-07T22:27:28.140+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:28 [news_scraper.pipelines] INFO: Stored article: Fears of renewed Gaza war as Hamas disarmament tal -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/c466071e-f067-436c-91c7-504f7e3c57da.json
+[2026-05-07T22:27:31.070+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:31 [news_scraper.pipelines] INFO: Stored article: Trump's 'irresponsible war' to blame for economic  -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/1a349225-2431-4be0-ab70-d0da50786864.json
+[2026-05-07T22:27:32.873+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:32 [news_scraper.pipelines] INFO: Stored article: 'I'll collect the trash' - Dubois on Wardley's bin -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/b9e268b5-d581-4be2-b0ac-eda4a54f66ef.json
+[2026-05-07T22:27:35.229+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:35 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.bbc.co.uk/iplayer/episode/m002v46m?at_mid=LGSOf6Jgtl&at_campaign=McCartney_The_Hunt_for_the_Lost_Bass&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m002v46m&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=McCartney_The_Hunt_for_the_Lost_Bass&at_bbc_team=BBC: 'Article' object has no attribute 'set_html'
+[2026-05-07T22:27:35.231+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:35 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.bbc.co.uk/iplayer/episode/m002v46m?at_mid=LGSOf6Jgtl&at_campaign=McCartney_The_Hunt_for_the_Lost_Bass&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m002v46m&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=McCartney_The_Hunt_for_the_Lost_Bass&at_bbc_team=BBC
+[2026-05-07T22:27:35.527+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:35 [news_scraper.pipelines] INFO: Stored article: Rider dies in North West 200 Superbike incident -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/6ad127b9-0781-478a-9f33-cac621e8ff1d.json
+[2026-05-07T22:27:37.694+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:37 [scrapy.extensions.logstats] INFO: Crawled 140 pages (at 26 pages/min), scraped 119 items (at 25 items/min)
+[2026-05-07T22:27:37.945+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:37 [news_scraper.pipelines] INFO: Stored article: Valverde cut head when he 'accidentally hit table' -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/860d20d4-c260-412f-a2df-a9fca460dbad.json
+[2026-05-07T22:27:37.990+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:37 [news_scraper.pipelines] INFO: Stored article: Is Donald Trump close to finishing his war with Ir -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/43056aaa-a3bc-4401-bf36-807fe0320053.json
+[2026-05-07T22:27:40.195+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:40 [news_scraper.pipelines] INFO: Stored article: Littler beats Humphries for record-equalling win -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7fd747ff-59b4-4f96-bcbc-3743393b0a65.json
+[2026-05-07T22:27:40.481+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:40 [news_scraper.pipelines] INFO: Stored article: Electioncast: It’s Time To Vote! -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/0724a44a-5806-4b41-96e9-0b424f6325e8.json
+[2026-05-07T22:27:43.088+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:43 [news_scraper.pipelines] INFO: Stored article: William, Catherine and children name baby kangaroo -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7aee2a58-095f-4b5e-8008-80f325d62619.json
+[2026-05-07T22:27:43.119+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:43 [news_scraper.pipelines] INFO: Stored article: BBC News app -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/365e7880-64ab-4300-aad0-1c9de26df4bb.json
+[2026-05-07T22:27:44.844+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:44 [news_scraper.pipelines] INFO: Stored article: Meta brings High Court challenge over Ofcom fees -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/3f761507-4523-4a25-9a3d-38b00b02aa07.json
+[2026-05-07T22:27:46.940+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:46 [news_scraper.pipelines] INFO: Stored article: Superdry co-founder James Holder jailed for rape -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/114302e7-341a-4346-80ef-b5920fa65309.json
+[2026-05-07T22:27:49.709+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:49 [news_scraper.pipelines] INFO: Stored article: Trump gives 4 July ultimatum to EU to approve trad -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/27be3031-f217-492a-9ca3-c1478a8addc6.json
+[2026-05-07T22:27:52.661+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:52 [news_scraper.pipelines] INFO: Stored article: Five killed in huge fire at packed Mexico fairgrou -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/919ed5dc-e581-44be-86e6-d2cfaa48f96a.json
+[2026-05-07T22:27:55.421+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:55 [news_scraper.pipelines] INFO: Stored article: Shakira unveils official World Cup 2026 song -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/3f0398ee-29c4-40b9-9436-b1473a49379e.json
+[2026-05-07T22:27:58.284+0000] {subprocess.py:106} INFO - 2026-05-07 22:27:58 [news_scraper.pipelines] INFO: Stored article: Crowds cheer China's new snooker star on return fr -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/e56906c3-563f-4a7e-9f4e-74a33d7a6260.json
+[2026-05-07T22:28:00.282+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:00 [news_scraper.pipelines] INFO: Stored article: My daughter donated her hand to a stranger – holdi -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/8b4b9018-f302-4a36-9dcb-2db9a85e255a.json
+[2026-05-07T22:28:03.092+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:03 [news_scraper.pipelines] INFO: Stored article: Who is Kumanjayi Little Baby and why has her death -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/468495cb-0356-4666-a12d-86b67460e810.json
+[2026-05-07T22:28:04.834+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:04 [news_scraper.pipelines] INFO: Stored article: How worried should we be about hantavirus? -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/54849bfb-3229-49ea-b20c-1f8a23acd7a7.json
+[2026-05-07T22:28:06.422+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:06 [news_scraper.pipelines] INFO: Stored article: Hantavirus survivor says sickness was like 'hell o -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/a4a27a0b-7613-44a6-b8bd-de90aee1fabd.json
+[2026-05-07T22:28:08.406+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:08 [news_scraper.pipelines] INFO: Stored article: Anti-war protests rock Japan as PM pushes for stro -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/851bbb56-a39d-4586-bce0-4d4567519dbd.json
+[2026-05-07T22:28:10.559+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:10 [news_scraper.pipelines] INFO: Stored article: Grogu is real star of new Star Wars film, says Ped -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7a1474a5-7ad7-48a5-a456-d558da7f0d4d.json
+[2026-05-07T22:28:13.229+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:13 [news_scraper.pipelines] INFO: Stored article: Bonnie Tyler in induced coma after emergency surge -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/f3297536-8bec-4bd6-ae65-e65a5c154021.json
+[2026-05-07T22:28:16.169+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:16 [news_scraper.pipelines] INFO: Stored article: Portugal and Italy will not suspend digital border -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/3053c252-6fe4-427a-ae16-8b3320115136.json
+[2026-05-07T22:28:19.139+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:19 [news_scraper.pipelines] INFO: Stored article: Police say man arrested over 'intimidating behavio -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/7373987e-e776-4bf6-b4b7-c7f67364c948.json
+[2026-05-07T22:28:21.658+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:21 [news_scraper.pipelines] INFO: Stored article: UK immigration officer among two men guilty of wor -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/46c0d250-99de-46d0-b7c6-d3fa2708d957.json
+[2026-05-07T22:28:23.766+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:23 [news_scraper.pipelines] INFO: Stored article: Rosenberg: Russia's Victory Day parade with no tan -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/12d7fad5-cdb6-4142-92d5-c7a860ebc5af.json
+[2026-05-07T22:28:26.131+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:26 [news_scraper.pipelines] INFO: Stored article: Hantavirus outbreak on cruise ship not start of pa -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/565145ed-781b-459a-a085-f20c1cea23c4.json
+[2026-05-07T22:28:28.455+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:28 [news_scraper.pipelines] INFO: Stored article: David Attenborough says he is 'overwhelmed' by 100 -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/771d9535-c609-413f-b722-45bc6ad4c784.json
+[2026-05-07T22:28:30.646+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:30 [news_scraper.pipelines] INFO: Stored article: Labour expected to lose Senedd after century of wi -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/0fc969ad-6203-4d38-8d36-90851583a3d6.json
+[2026-05-07T22:28:32.721+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:32 [news_scraper.pipelines] INFO: Stored article: When will we know the results for the England, Sco -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/bbc/2026/05/07/f51a66a6-bd85-49e3-9892-4379938d9cfa.json
+[2026-05-07T22:28:32.723+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:32 [scrapy.core.engine] INFO: Closing spider (finished)
+[2026-05-07T22:28:32.724+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:32 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+[2026-05-07T22:28:32.726+0000] {subprocess.py:106} INFO - {'downloader/request_bytes': 72163,
+[2026-05-07T22:28:32.727+0000] {subprocess.py:106} INFO -  'downloader/request_count': 172,
+[2026-05-07T22:28:32.729+0000] {subprocess.py:106} INFO -  'downloader/request_method_count/GET': 172,
+[2026-05-07T22:28:32.730+0000] {subprocess.py:106} INFO -  'downloader/response_bytes': 8756917,
+[2026-05-07T22:28:32.731+0000] {subprocess.py:106} INFO -  'downloader/response_count': 172,
+[2026-05-07T22:28:32.732+0000] {subprocess.py:106} INFO -  'downloader/response_status_count/200': 167,
+[2026-05-07T22:28:32.733+0000] {subprocess.py:106} INFO -  'downloader/response_status_count/301': 5,
+[2026-05-07T22:28:32.734+0000] {subprocess.py:106} INFO -  'dupefilter/filtered': 23,
+[2026-05-07T22:28:32.735+0000] {subprocess.py:106} INFO -  'elapsed_time_seconds': 355.02959,
+[2026-05-07T22:28:32.736+0000] {subprocess.py:106} INFO -  'finish_reason': 'finished',
+[2026-05-07T22:28:32.737+0000] {subprocess.py:106} INFO -  'finish_time': datetime.datetime(2026, 5, 7, 22, 28, 32, 723646, tzinfo=datetime.timezone.utc),
+[2026-05-07T22:28:32.738+0000] {subprocess.py:106} INFO -  'httpcompression/response_bytes': 40699426,
+[2026-05-07T22:28:32.739+0000] {subprocess.py:106} INFO -  'httpcompression/response_count': 167,
+[2026-05-07T22:28:32.741+0000] {subprocess.py:106} INFO -  'item_dropped_count': 4,
+[2026-05-07T22:28:32.742+0000] {subprocess.py:106} INFO -  'item_dropped_reasons_count/DropItem': 4,
+[2026-05-07T22:28:32.743+0000] {subprocess.py:106} INFO -  'item_scraped_count': 146,
+[2026-05-07T22:28:32.744+0000] {subprocess.py:106} INFO -  'log_count/INFO': 162,
+[2026-05-07T22:28:32.745+0000] {subprocess.py:106} INFO -  'log_count/WARNING': 23,
+[2026-05-07T22:28:32.746+0000] {subprocess.py:106} INFO -  'memusage/max': 231747584,
+[2026-05-07T22:28:32.747+0000] {subprocess.py:106} INFO -  'memusage/startup': 183156736,
+[2026-05-07T22:28:32.748+0000] {subprocess.py:106} INFO -  'request_depth_max': 1,
+[2026-05-07T22:28:32.749+0000] {subprocess.py:106} INFO -  'response_received_count': 167,
+[2026-05-07T22:28:32.750+0000] {subprocess.py:106} INFO -  'robotstxt/request_count': 3,
+[2026-05-07T22:28:32.751+0000] {subprocess.py:106} INFO -  'robotstxt/response_count': 3,
+[2026-05-07T22:28:32.752+0000] {subprocess.py:106} INFO -  'robotstxt/response_status_count/200': 3,
+[2026-05-07T22:28:32.752+0000] {subprocess.py:106} INFO -  'scheduler/dequeued': 169,
+[2026-05-07T22:28:32.753+0000] {subprocess.py:106} INFO -  'scheduler/dequeued/memory': 169,
+[2026-05-07T22:28:32.754+0000] {subprocess.py:106} INFO -  'scheduler/enqueued': 169,
+[2026-05-07T22:28:32.756+0000] {subprocess.py:106} INFO -  'scheduler/enqueued/memory': 169,
+[2026-05-07T22:28:32.758+0000] {subprocess.py:106} INFO -  'start_time': datetime.datetime(2026, 5, 7, 22, 22, 37, 694056, tzinfo=datetime.timezone.utc)}
+[2026-05-07T22:28:32.759+0000] {subprocess.py:106} INFO - 2026-05-07 22:28:32 [scrapy.core.engine] INFO: Spider closed (finished)
+[2026-05-07T22:28:33.032+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-05-07T22:28:33.078+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-07T22:28:33.080+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=scrape_bbc, run_id=manual__2026-05-07T22:22:34.712402+00:00, execution_date=20260507T222234, start_date=20260507T222235, end_date=20260507T222833
+[2026-05-07T22:28:33.127+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T22:28:33.155+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T22:28:33.159+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

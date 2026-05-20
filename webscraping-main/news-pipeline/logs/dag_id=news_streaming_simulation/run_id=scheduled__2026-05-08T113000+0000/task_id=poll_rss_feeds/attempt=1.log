@@ -1,0 +1,95 @@
+[2026-05-08T11:59:18.639+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T11:59:18.692+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-08T11:30:00+00:00 [queued]>
+[2026-05-08T11:59:18.729+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-08T11:30:00+00:00 [queued]>
+[2026-05-08T11:59:18.732+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-05-08T11:59:18.760+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): poll_rss_feeds> on 2026-05-08 11:30:00+00:00
+[2026-05-08T11:59:18.774+0000] {standard_task_runner.py:72} INFO - Started process 267 to run task
+[2026-05-08T11:59:18.785+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_streaming_simulation', 'poll_rss_feeds', 'scheduled__2026-05-08T11:30:00+00:00', '--job-id', '93', '--raw', '--subdir', 'DAGS_FOLDER/streaming_dag.py', '--cfg-path', '/tmp/tmp17trux5q']
+[2026-05-08T11:59:18.791+0000] {standard_task_runner.py:105} INFO - Job 93: Subtask poll_rss_feeds
+[2026-05-08T11:59:18.934+0000] {task_command.py:467} INFO - Running <TaskInstance: news_streaming_simulation.poll_rss_feeds scheduled__2026-05-08T11:30:00+00:00 [running]> on host 10fff3231465
+[2026-05-08T11:59:19.615+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_streaming_simulation' AIRFLOW_CTX_TASK_ID='poll_rss_feeds' AIRFLOW_CTX_EXECUTION_DATE='2026-05-08T11:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-08T11:30:00+00:00'
+[2026-05-08T11:59:19.623+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T11:59:19.666+0000] {stream_ingest.py:64} INFO - Starting streaming ingestion...
+[2026-05-08T11:59:19.702+0000] {rss_reader.py:75} INFO - Reading BBC top_stories feed: https://feeds.bbci.co.uk/news/rss.xml
+[2026-05-08T11:59:20.121+0000] {rss_reader.py:77} INFO -   Found 35 articles
+[2026-05-08T11:59:20.126+0000] {rss_reader.py:75} INFO - Reading BBC world feed: https://feeds.bbci.co.uk/news/world/rss.xml
+[2026-05-08T11:59:20.496+0000] {rss_reader.py:77} INFO -   Found 40 articles
+[2026-05-08T11:59:20.506+0000] {rss_reader.py:75} INFO - Reading BBC technology feed: https://feeds.bbci.co.uk/news/technology/rss.xml
+[2026-05-08T11:59:20.858+0000] {rss_reader.py:77} INFO -   Found 21 articles
+[2026-05-08T11:59:20.863+0000] {rss_reader.py:75} INFO - Reading BBC science feed: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+[2026-05-08T11:59:21.299+0000] {rss_reader.py:77} INFO -   Found 42 articles
+[2026-05-08T11:59:21.309+0000] {rss_reader.py:75} INFO - Reading BBC business feed: https://feeds.bbci.co.uk/news/business/rss.xml
+[2026-05-08T11:59:21.664+0000] {rss_reader.py:77} INFO -   Found 49 articles
+[2026-05-08T11:59:21.667+0000] {rss_reader.py:75} INFO - Reading CNN top_stories feed: http://rss.cnn.com/rss/cnn_topstories.rss
+[2026-05-08T11:59:22.327+0000] {rss_reader.py:77} INFO -   Found 69 articles
+[2026-05-08T11:59:22.330+0000] {rss_reader.py:75} INFO - Reading CNN world feed: http://rss.cnn.com/rss/cnn_world.rss
+[2026-05-08T11:59:22.617+0000] {rss_reader.py:77} INFO -   Found 29 articles
+[2026-05-08T11:59:22.619+0000] {rss_reader.py:75} INFO - Reading CNN technology feed: http://rss.cnn.com/rss/cnn_tech.rss
+[2026-05-08T11:59:22.944+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-08T11:59:22.946+0000] {rss_reader.py:75} INFO - Reading CNN business feed: http://rss.cnn.com/rss/money_news_international.rss
+[2026-05-08T11:59:23.246+0000] {rss_reader.py:77} INFO -   Found 20 articles
+[2026-05-08T11:59:23.249+0000] {rss_reader.py:88} INFO - Total: 325, New: 53
+[2026-05-08T11:59:23.251+0000] {stream_ingest.py:77} INFO - Found 53 new articles
+[2026-05-08T11:59:23.690+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/028f6b57-2e4b-41e3-b69d-f6cf7a0ba60c.json
+[2026-05-08T11:59:24.121+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/960b6b20-57ec-4856-ad2d-41d619a54a66.json
+[2026-05-08T11:59:24.482+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/706a260a-d381-4c7c-ba01-ff4f4d4c6d77.json
+[2026-05-08T11:59:24.829+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/c4769b0b-d952-4943-a58c-832437f3cf28.json
+[2026-05-08T11:59:25.203+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/363a904e-919e-4177-87ec-05f211f3000c.json
+[2026-05-08T11:59:25.669+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/22eacdfc-ad5b-46e2-bc1c-0b252fdcd54d.json
+[2026-05-08T11:59:26.076+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/20d08825-96d2-49d6-9979-1818d0bcd3ec.json
+[2026-05-08T11:59:26.516+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/5b19e7bc-82ec-433a-88bc-87683882b9a2.json
+[2026-05-08T11:59:26.806+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/3fa406e1-cc9f-4a78-9fae-f264d688f179.json
+[2026-05-08T11:59:27.171+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/b848822a-2a64-4f6b-9d7e-7f09e3b84dac.json
+[2026-05-08T11:59:27.508+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/3fd93ee9-55e4-4f30-8276-37d7d130ea4d.json
+[2026-05-08T11:59:27.819+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/eff8fcbd-6f24-4e20-a7b6-9d843ddc1717.json
+[2026-05-08T11:59:28.367+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/6db43f06-8b85-45c9-b970-49f26e5e852e.json
+[2026-05-08T11:59:28.691+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/34372aad-5996-45e5-b1db-c09336234325.json
+[2026-05-08T11:59:29.231+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/563507ac-d90b-48a5-95cb-aa35c4acce68.json
+[2026-05-08T11:59:29.721+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/69e29d8b-c7c6-4038-89fb-087041c8fae6.json
+[2026-05-08T11:59:30.269+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/c5a4e2a7-4318-470d-855a-eb8daaf5aae3.json
+[2026-05-08T11:59:30.719+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/55c8ccca-622f-4c1a-badc-a0c94f8ad7d5.json
+[2026-05-08T11:59:31.200+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/edebafd2-c492-43de-a0b5-9917cdddf8ce.json
+[2026-05-08T11:59:31.606+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/7b42a637-ce88-4720-a268-b4c347346672.json
+[2026-05-08T11:59:33.206+0000] {network.py:40} INFO - Using requests library for http requests (alternative cloudscraper library is recommended for bypassing Cloudflare protection)
+[2026-05-08T11:59:33.248+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m0014bvq/booksmart?at_mid=0yA8wbq8bt&at_campaign=Booksmart&at_medium=display_ad&at_campaign_type=owned&at_audience_id=SS&at_product=iplayer&at_brand=m0014bvq&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=Booksmart&at_bbc_team=BBC: 'Article' object has no attribute 'set_html'
+[2026-05-08T11:59:33.250+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m0014bvq/booksmart?at_mid=0yA8wbq8bt&at_campaign=Booksmart&at_medium=display_ad&at_campaign_type=owned&at_audience_id=SS&at_product=iplayer&at_brand=m0014bvq&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=Booksmart&at_bbc_team=BBC: validation failed - ['Content is missing or not a string']
+[2026-05-08T11:59:34.402+0000] {article_parser.py:124} WARNING - newspaper4k extraction failed for https://www.bbc.co.uk/iplayer/episode/m002rxvm?at_mid=wWtQvZdmNp&at_campaign=L_S_Lowry_The_Unheard_Tapes&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m002rxvm&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=L_S_Lowry_The_Unheard_Tapes&at_bbc_team=BBC: 'Article' object has no attribute 'set_html'
+[2026-05-08T11:59:34.406+0000] {stream_ingest.py:103} WARNING - Skipping https://www.bbc.co.uk/iplayer/episode/m002rxvm?at_mid=wWtQvZdmNp&at_campaign=L_S_Lowry_The_Unheard_Tapes&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m002rxvm&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=L_S_Lowry_The_Unheard_Tapes&at_bbc_team=BBC: validation failed - ['Content is missing or not a string']
+[2026-05-08T11:59:35.350+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/d06e27cb-5d50-4a76-8db0-26e04c4455b2.json
+[2026-05-08T11:59:36.870+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/c2418cc0-997a-4d41-9a7b-f6f83834c3ee.json
+[2026-05-08T11:59:37.772+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/db552b2e-3a9d-446c-be5f-21356b886397.json
+[2026-05-08T11:59:39.150+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/6229a8e4-f244-4843-a8f9-f62e9e8a2b74.json
+[2026-05-08T11:59:39.958+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/f3ff7a09-f225-47a8-a4d9-0deaf5a59556.json
+[2026-05-08T11:59:40.482+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/0bf99ea5-cdaf-48ad-a35b-ff3383f43f57.json
+[2026-05-08T11:59:41.142+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/ae641df8-8e60-4aea-8748-77bc3e0563b2.json
+[2026-05-08T11:59:41.830+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/738bad6d-f652-49b2-9001-96c971255215.json
+[2026-05-08T11:59:42.395+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/8693e4bd-964a-49a0-aa1e-39cb42c6e8bc.json
+[2026-05-08T11:59:42.881+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/f52a65f9-fbe4-4f65-8609-860ab9b5ea7b.json
+[2026-05-08T11:59:43.402+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/a1b8b545-9898-4674-8998-54294dccdb3b.json
+[2026-05-08T11:59:43.996+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/9fef549d-3b4f-47ee-92d7-e1d4ee5b2786.json
+[2026-05-08T11:59:44.474+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/938b0aed-c561-4fa0-bba7-31e64dc5907e.json
+[2026-05-08T11:59:45.197+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/bb8510ed-66cc-4a51-8cd6-6a3eff0773ae.json
+[2026-05-08T11:59:46.092+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/3b09a572-1766-4683-a014-9e1d474d1319.json
+[2026-05-08T11:59:46.739+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/21ca7b35-169c-4e0a-87f1-af3feda031ad.json
+[2026-05-08T11:59:47.457+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/5a00fc24-004a-46d9-8e3e-0b5a6efef46a.json
+[2026-05-08T11:59:48.040+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/462b8864-a74a-458b-b35a-343bdcc2492e.json
+[2026-05-08T11:59:48.578+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/d3b5d98e-0d78-4b80-a78f-6bed8aaf2adb.json
+[2026-05-08T11:59:49.342+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/dca2f7d4-8375-4a0e-ab3b-c457976b00b0.json
+[2026-05-08T11:59:50.078+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/bf838594-2e04-4196-8824-df962de6ed7a.json
+[2026-05-08T11:59:50.671+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/b0a348dd-64ca-4530-8ad9-3729b456692e.json
+[2026-05-08T11:59:51.240+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/7b3a95e2-b62f-4f83-b407-9f3a87ddaa25.json
+[2026-05-08T11:59:51.748+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/61755b38-f55d-41f6-b831-d95b252f893a.json
+[2026-05-08T11:59:52.236+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/fc7adb12-45eb-4692-8b2c-e30e58489e48.json
+[2026-05-08T11:59:52.559+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/906b298b-e001-4a19-824e-75b3b76115e7.json
+[2026-05-08T11:59:52.920+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/5f257d04-6b8c-4355-b61a-fd0ba8ba34e2.json
+[2026-05-08T11:59:53.377+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/6e99dc04-59ea-4730-82bc-7849f223b6ac.json
+[2026-05-08T11:59:53.714+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/f817720e-0e4d-4a06-8ecc-85e34f70b47b.json
+[2026-05-08T11:59:54.088+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/dba20a3e-304e-4ec7-a16a-b6a19d6d104f.json
+[2026-05-08T11:59:54.425+0000] {storage.py:46} INFO - Uploaded JSON: bronze/bbc/2026/05/08/a5acde59-4c57-4521-a6e0-eb0b1a5a32f1.json
+[2026-05-08T11:59:54.465+0000] {stream_ingest.py:118} INFO - Stream ingestion complete: 51 stored, 2 skipped
+[2026-05-08T11:59:54.466+0000] {python.py:240} INFO - Done. Returned value was: (51, 2)
+[2026-05-08T11:59:54.516+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T11:59:54.520+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_streaming_simulation, task_id=poll_rss_feeds, run_id=scheduled__2026-05-08T11:30:00+00:00, execution_date=20260508T113000, start_date=20260508T115918, end_date=20260508T115954
+[2026-05-08T11:59:54.582+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T11:59:54.607+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T11:59:54.611+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

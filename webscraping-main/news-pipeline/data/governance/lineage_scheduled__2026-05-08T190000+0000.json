@@ -1,0 +1,35 @@
+{
+  "run_id": "scheduled__2026-05-08T19:00:00+00:00",
+  "timestamp": "2026-05-08T20:13:54.276232+00:00",
+  "source_files": [
+    "bronze/bbc",
+    "bronze/cnn"
+  ],
+  "output_files": [
+    "silver/bbc",
+    "silver/cnn",
+    "gold/articles_per_day",
+    "gold/articles_per_source",
+    "gold/articles_per_category",
+    "gold/top_keywords"
+  ],
+  "transformations": [
+    "strip_html",
+    "normalize_whitespace",
+    "deduplicate",
+    "aggregate",
+    "postgres_write"
+  ],
+  "row_counts": {
+    "input": 557,
+    "output": 292,
+    "dropped": 265
+  },
+  "quality_checks": {},
+  "postgres_status": {
+    "articles_per_day": "written",
+    "articles_per_source": "written",
+    "articles_per_category": "written",
+    "top_keywords": "written"
+  }
+}

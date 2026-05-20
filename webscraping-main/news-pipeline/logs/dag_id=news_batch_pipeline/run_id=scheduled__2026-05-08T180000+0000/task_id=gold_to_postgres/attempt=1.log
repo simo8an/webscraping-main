@@ -1,0 +1,34 @@
+[2026-05-08T19:13:21.647+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T19:13:21.671+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.gold_to_postgres scheduled__2026-05-08T18:00:00+00:00 [queued]>
+[2026-05-08T19:13:21.683+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.gold_to_postgres scheduled__2026-05-08T18:00:00+00:00 [queued]>
+[2026-05-08T19:13:21.685+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-08T19:13:21.700+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): gold_to_postgres> on 2026-05-08 18:00:00+00:00
+[2026-05-08T19:13:21.708+0000] {standard_task_runner.py:72} INFO - Started process 18217 to run task
+[2026-05-08T19:13:21.711+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'gold_to_postgres', 'scheduled__2026-05-08T18:00:00+00:00', '--job-id', '200', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpwkqu1qp6']
+[2026-05-08T19:13:21.715+0000] {standard_task_runner.py:105} INFO - Job 200: Subtask gold_to_postgres
+[2026-05-08T19:13:21.788+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.gold_to_postgres scheduled__2026-05-08T18:00:00+00:00 [running]> on host f80ddb593c73
+[2026-05-08T19:13:21.895+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='gold_to_postgres' AIRFLOW_CTX_EXECUTION_DATE='2026-05-08T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-08T18:00:00+00:00'
+[2026-05-08T19:13:21.902+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T19:13:25.811+0000] {gold_to_postgres.py:51} INFO - Reading articles_per_day from s3a://gold/articles_per_day
+[2026-05-08T19:13:31.972+0000] {gold_to_postgres.py:54} INFO -   Read 2 rows from articles_per_day
+[2026-05-08T19:13:31.978+0000] {gold_to_postgres.py:78} INFO -   Writing 2 rows to PostgreSQL table articles_per_day
+[2026-05-08T19:13:33.903+0000] {gold_to_postgres.py:90} INFO -   Successfully wrote 2 rows to articles_per_day
+[2026-05-08T19:13:33.905+0000] {gold_to_postgres.py:51} INFO - Reading articles_per_source from s3a://gold/articles_per_source
+[2026-05-08T19:13:34.367+0000] {gold_to_postgres.py:54} INFO -   Read 2 rows from articles_per_source
+[2026-05-08T19:13:34.375+0000] {gold_to_postgres.py:78} INFO -   Writing 2 rows to PostgreSQL table articles_per_source
+[2026-05-08T19:13:34.766+0000] {gold_to_postgres.py:90} INFO -   Successfully wrote 2 rows to articles_per_source
+[2026-05-08T19:13:34.769+0000] {gold_to_postgres.py:51} INFO - Reading articles_per_category from s3a://gold/articles_per_category
+[2026-05-08T19:13:35.193+0000] {gold_to_postgres.py:54} INFO -   Read 8 rows from articles_per_category
+[2026-05-08T19:13:35.199+0000] {gold_to_postgres.py:78} INFO -   Writing 8 rows to PostgreSQL table articles_per_category
+[2026-05-08T19:13:35.539+0000] {gold_to_postgres.py:90} INFO -   Successfully wrote 8 rows to articles_per_category
+[2026-05-08T19:13:35.541+0000] {gold_to_postgres.py:51} INFO - Reading top_keywords from s3a://gold/top_keywords
+[2026-05-08T19:13:36.042+0000] {gold_to_postgres.py:54} INFO -   Read 100 rows from top_keywords
+[2026-05-08T19:13:36.050+0000] {gold_to_postgres.py:78} INFO -   Writing 100 rows to PostgreSQL table top_keywords
+[2026-05-08T19:13:36.517+0000] {gold_to_postgres.py:90} INFO -   Successfully wrote 100 rows to top_keywords
+[2026-05-08T19:13:36.648+0000] {gold_to_postgres.py:98} INFO - Gold to PostgreSQL complete: {'articles_per_day': {'rows': 2, 'status': 'written'}, 'articles_per_source': {'rows': 2, 'status': 'written'}, 'articles_per_category': {'rows': 8, 'status': 'written'}, 'top_keywords': {'rows': 100, 'status': 'written'}}
+[2026-05-08T19:13:36.678+0000] {python.py:240} INFO - Done. Returned value was: {'articles_per_day': {'rows': 2, 'status': 'written'}, 'articles_per_source': {'rows': 2, 'status': 'written'}, 'articles_per_category': {'rows': 8, 'status': 'written'}, 'top_keywords': {'rows': 100, 'status': 'written'}}
+[2026-05-08T19:13:36.717+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T19:13:36.718+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=gold_to_postgres, run_id=scheduled__2026-05-08T18:00:00+00:00, execution_date=20260508T180000, start_date=20260508T191321, end_date=20260508T191336
+[2026-05-08T19:13:36.795+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T19:13:36.838+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T19:13:36.843+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

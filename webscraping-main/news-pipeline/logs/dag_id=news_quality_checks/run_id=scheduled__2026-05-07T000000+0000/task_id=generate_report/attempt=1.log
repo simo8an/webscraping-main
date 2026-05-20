@@ -1,0 +1,21 @@
+[2026-05-08T00:00:37.905+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T00:00:37.980+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_quality_checks.generate_report scheduled__2026-05-07T00:00:00+00:00 [queued]>
+[2026-05-08T00:00:38.007+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_quality_checks.generate_report scheduled__2026-05-07T00:00:00+00:00 [queued]>
+[2026-05-08T00:00:38.010+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-05-08T00:00:38.045+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): generate_report> on 2026-05-07 00:00:00+00:00
+[2026-05-08T00:00:38.063+0000] {standard_task_runner.py:72} INFO - Started process 471 to run task
+[2026-05-08T00:00:38.072+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_quality_checks', 'generate_report', 'scheduled__2026-05-07T00:00:00+00:00', '--job-id', '57', '--raw', '--subdir', 'DAGS_FOLDER/quality_check_dag.py', '--cfg-path', '/tmp/tmpilw28f6t']
+[2026-05-08T00:00:38.084+0000] {standard_task_runner.py:105} INFO - Job 57: Subtask generate_report
+[2026-05-08T00:00:38.300+0000] {task_command.py:467} INFO - Running <TaskInstance: news_quality_checks.generate_report scheduled__2026-05-07T00:00:00+00:00 [running]> on host 5cded6209f17
+[2026-05-08T00:00:38.866+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_quality_checks' AIRFLOW_CTX_TASK_ID='generate_report' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T00:00:00+00:00'
+[2026-05-08T00:00:38.876+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T00:01:05.565+0000] {checks.py:50} ERROR - Failed to load Silver data: [PATH_NOT_FOUND] Path does not exist: s3a://silver/**/*.parquet.
+[2026-05-08T00:01:05.581+0000] {checks.py:167} ERROR - Cannot run quality checks: no Silver data available
+[2026-05-08T00:01:05.626+0000] {report.py:46} INFO - Quality report saved: /opt/***/data/quality_reports/quality_report_20260508_000105.json
+[2026-05-08T00:01:05.638+0000] {report.py:47} INFO - Summary: 0/0 checks passed (0 failed)
+[2026-05-08T00:01:05.668+0000] {python.py:240} INFO - Done. Returned value was: {'generated_at': '2026-05-08T00:01:05.594491+00:00', 'summary': {'total_checks': 0, 'passed': 0, 'failed': 0, 'pass_rate': 'N/A'}, 'checks': []}
+[2026-05-08T00:01:05.796+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T00:01:05.800+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_quality_checks, task_id=generate_report, run_id=scheduled__2026-05-07T00:00:00+00:00, execution_date=20260507T000000, start_date=20260508T000037, end_date=20260508T000105
+[2026-05-08T00:01:05.977+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T00:01:06.046+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T00:01:06.053+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

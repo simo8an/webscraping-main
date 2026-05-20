@@ -1,0 +1,253 @@
+[2026-05-10T15:17:39.438+0000] {processor.py:186} INFO - Started process (PID=249) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:17:39.440+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:17:39.442+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.442+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:17:39.537+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:17:39.636+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.635+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG:news_batch_pipeline
+[2026-05-10T15:17:39.645+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.644+0000] {override.py:1912} INFO - Created Permission View: can edit on DAG:news_batch_pipeline
+[2026-05-10T15:17:39.653+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.653+0000] {override.py:1912} INFO - Created Permission View: can read on DAG:news_batch_pipeline
+[2026-05-10T15:17:39.661+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.661+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG Run:news_batch_pipeline
+[2026-05-10T15:17:39.668+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.668+0000] {override.py:1912} INFO - Created Permission View: can create on DAG Run:news_batch_pipeline
+[2026-05-10T15:17:39.676+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.675+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Run:news_batch_pipeline
+[2026-05-10T15:17:39.681+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.681+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Run:news_batch_pipeline
+[2026-05-10T15:17:39.682+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.682+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:17:39.692+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.691+0000] {dag.py:3262} INFO - Creating ORM DAG for news_batch_pipeline
+[2026-05-10T15:17:39.700+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:17:39.700+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 14:00:00+00:00, run_after=2026-05-10 15:00:00+00:00
+[2026-05-10T15:17:39.720+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.288 seconds
+[2026-05-10T15:18:10.961+0000] {processor.py:186} INFO - Started process (PID=582) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:18:10.962+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:18:10.965+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:18:10.964+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:18:11.041+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:18:11.068+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:18:11.068+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:18:11.088+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:18:11.088+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:18:11.112+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.157 seconds
+[2026-05-10T15:18:42.028+0000] {processor.py:186} INFO - Started process (PID=599) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:18:42.029+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:18:42.031+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:18:42.031+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:18:42.068+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:18:42.100+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:18:42.100+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:18:42.121+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:18:42.121+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:18:42.142+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.121 seconds
+[2026-05-10T15:19:13.090+0000] {processor.py:186} INFO - Started process (PID=616) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:19:13.091+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:19:13.094+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:19:13.093+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:19:13.132+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:19:13.158+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:19:13.158+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:19:13.180+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:19:13.179+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:19:13.200+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.116 seconds
+[2026-05-10T15:19:44.126+0000] {processor.py:186} INFO - Started process (PID=633) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:19:44.128+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:19:44.130+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:19:44.130+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:19:44.158+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:19:44.189+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:19:44.189+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:19:44.210+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:19:44.210+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:19:44.227+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.106 seconds
+[2026-05-10T15:20:15.284+0000] {processor.py:186} INFO - Started process (PID=650) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:20:15.286+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:20:15.288+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:20:15.288+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:20:15.318+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:20:15.345+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:20:15.345+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:20:15.363+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:20:15.363+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:20:15.377+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.098 seconds
+[2026-05-10T15:20:46.217+0000] {processor.py:186} INFO - Started process (PID=667) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:20:46.218+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:20:46.220+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:20:46.220+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:20:46.250+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:20:46.275+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:20:46.275+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:20:46.293+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:20:46.292+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:20:46.313+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.102 seconds
+[2026-05-10T15:21:17.239+0000] {processor.py:186} INFO - Started process (PID=684) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:21:17.240+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:21:17.242+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:21:17.241+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:21:17.273+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:21:17.298+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:21:17.298+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:21:17.316+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:21:17.316+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:21:17.334+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.101 seconds
+[2026-05-10T15:21:48.358+0000] {processor.py:186} INFO - Started process (PID=701) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:21:48.360+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:21:48.363+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:21:48.363+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:21:48.486+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:21:48.513+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:21:48.513+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:21:48.534+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:21:48.533+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:21:48.555+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.203 seconds
+[2026-05-10T15:22:19.901+0000] {processor.py:186} INFO - Started process (PID=718) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:22:19.921+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:22:19.924+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:22:19.924+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:22:19.990+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:22:20.019+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:22:20.018+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:22:20.040+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:22:20.040+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:22:20.058+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.163 seconds
+[2026-05-10T15:22:51.269+0000] {processor.py:186} INFO - Started process (PID=735) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:22:51.271+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:22:51.273+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:22:51.273+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:22:51.308+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:22:51.333+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:22:51.333+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:22:51.352+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:22:51.352+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:22:51.377+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.113 seconds
+[2026-05-10T15:23:22.634+0000] {processor.py:186} INFO - Started process (PID=752) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:23:22.636+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:23:22.638+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:23:22.638+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:23:22.812+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:23:22.846+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:23:22.846+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:23:22.870+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:23:22.870+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:23:22.892+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.264 seconds
+[2026-05-10T15:23:53.808+0000] {processor.py:186} INFO - Started process (PID=769) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:23:53.809+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:23:53.811+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:23:53.811+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:23:53.846+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:23:53.874+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:23:53.874+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:23:53.894+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:23:53.894+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:23:53.912+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.110 seconds
+[2026-05-10T15:24:24.988+0000] {processor.py:186} INFO - Started process (PID=786) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:24:24.990+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:24:24.992+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:24:24.992+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:24:25.027+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:24:25.054+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:24:25.054+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:24:25.075+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:24:25.074+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:24:25.091+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.109 seconds
+[2026-05-10T15:24:56.110+0000] {processor.py:186} INFO - Started process (PID=803) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:24:56.112+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:24:56.116+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:24:56.115+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:24:56.173+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:24:56.198+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:24:56.198+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:24:56.220+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:24:56.220+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:24:56.245+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.141 seconds
+[2026-05-10T15:25:27.008+0000] {processor.py:186} INFO - Started process (PID=820) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:25:27.009+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:25:27.011+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:25:27.011+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:25:27.045+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:25:27.069+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:25:27.068+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:25:27.090+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:25:27.090+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:25:27.111+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.109 seconds
+[2026-05-10T15:25:58.002+0000] {processor.py:186} INFO - Started process (PID=837) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:25:58.003+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:25:58.005+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:25:58.004+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:25:58.038+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:25:58.062+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:25:58.062+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:25:58.083+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:25:58.083+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:25:58.098+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.101 seconds
+[2026-05-10T15:26:29.211+0000] {processor.py:186} INFO - Started process (PID=856) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:26:29.212+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:26:29.214+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:26:29.214+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:26:29.254+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:26:29.282+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:26:29.281+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:26:29.301+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:26:29.301+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:26:29.319+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.114 seconds
+[2026-05-10T15:27:00.206+0000] {processor.py:186} INFO - Started process (PID=871) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:27:00.207+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:27:00.209+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:27:00.209+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:27:00.273+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:27:00.301+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:27:00.301+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:27:00.325+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:27:00.325+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:27:00.349+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.149 seconds
+[2026-05-10T15:27:31.165+0000] {processor.py:186} INFO - Started process (PID=888) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:27:31.166+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:27:31.169+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:27:31.168+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:27:31.207+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:27:31.231+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:27:31.231+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:27:31.250+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:27:31.250+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:27:31.271+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.111 seconds
+[2026-05-10T15:28:02.225+0000] {processor.py:186} INFO - Started process (PID=905) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:28:02.226+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:28:02.229+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:28:02.228+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:28:02.270+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:28:02.295+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:28:02.295+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:28:02.314+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:28:02.314+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:28:02.332+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.112 seconds
+[2026-05-10T15:28:33.445+0000] {processor.py:186} INFO - Started process (PID=922) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:28:33.446+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:28:33.448+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:28:33.448+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:28:33.481+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:28:33.504+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:28:33.504+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:28:33.524+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:28:33.524+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:28:33.538+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.099 seconds
+[2026-05-10T15:29:04.648+0000] {processor.py:186} INFO - Started process (PID=939) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:29:04.650+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:29:04.652+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:29:04.652+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:29:04.683+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:29:04.708+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:29:04.708+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:29:04.735+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:29:04.735+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:29:04.796+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.153 seconds
+[2026-05-10T15:29:36.107+0000] {processor.py:186} INFO - Started process (PID=956) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:29:36.109+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:29:36.112+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:29:36.112+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:29:36.172+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:29:36.201+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:29:36.200+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:29:36.225+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:29:36.225+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:29:36.252+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.152 seconds
+[2026-05-10T15:30:07.361+0000] {processor.py:186} INFO - Started process (PID=1286) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:30:07.362+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:30:07.364+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:30:07.364+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:30:07.411+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:30:07.440+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:30:07.440+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:30:07.467+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:30:07.466+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:30:07.499+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.144 seconds
+[2026-05-10T15:30:38.567+0000] {processor.py:186} INFO - Started process (PID=2112) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:30:38.569+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:30:38.571+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:30:38.571+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:30:38.629+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:30:38.657+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:30:38.657+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:30:38.677+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:30:38.677+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:30:38.695+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.134 seconds
+[2026-05-10T15:31:09.699+0000] {processor.py:186} INFO - Started process (PID=2158) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:31:09.700+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:31:09.704+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:31:09.704+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:31:09.754+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:31:09.787+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:31:09.786+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:31:09.812+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:31:09.811+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:31:09.830+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.138 seconds
+[2026-05-10T15:31:40.603+0000] {processor.py:186} INFO - Started process (PID=2175) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:31:40.604+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:31:40.607+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:31:40.607+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:31:40.640+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:31:40.667+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:31:40.667+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:31:40.688+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:31:40.688+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:31:40.709+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.111 seconds
+[2026-05-10T15:32:11.642+0000] {processor.py:186} INFO - Started process (PID=2192) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:32:11.647+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:32:11.651+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:32:11.651+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:32:11.705+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:32:11.733+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:32:11.733+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:32:11.757+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:32:11.756+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:32:11.794+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.158 seconds
+[2026-05-10T15:32:42.712+0000] {processor.py:186} INFO - Started process (PID=2209) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:32:42.713+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:32:42.715+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:32:42.715+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:32:42.744+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:32:42.767+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:32:42.767+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:32:42.786+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:32:42.785+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:32:42.803+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.097 seconds
+[2026-05-10T15:33:13.901+0000] {processor.py:186} INFO - Started process (PID=2226) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:33:13.903+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:33:13.905+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:33:13.905+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:33:13.944+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:33:13.968+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:33:13.968+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:33:13.986+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:33:13.986+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:33:14.003+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.107 seconds
+[2026-05-10T15:33:44.920+0000] {processor.py:186} INFO - Started process (PID=2243) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:33:44.921+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:33:44.924+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:33:44.923+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:33:44.991+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:33:45.017+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:33:45.017+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:33:45.040+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:33:45.039+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:33:45.079+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.165 seconds
+[2026-05-10T15:34:15.987+0000] {processor.py:186} INFO - Started process (PID=2260) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:34:15.988+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:34:15.990+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:34:15.990+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:34:16.031+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:34:16.060+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:34:16.060+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:34:16.084+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:34:16.084+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:34:16.105+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.122 seconds
+[2026-05-10T15:34:48.855+0000] {processor.py:186} INFO - Started process (PID=2277) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:34:48.857+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:34:48.863+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:34:48.863+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:34:48.990+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:34:49.023+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:34:49.023+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:34:49.051+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:34:49.050+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:34:49.076+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.229 seconds
+[2026-05-10T15:35:20.342+0000] {processor.py:186} INFO - Started process (PID=2294) to work on /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:35:20.343+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/batch_pipeline_dag.py for tasks to queue
+[2026-05-10T15:35:20.345+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:35:20.345+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:35:20.388+0000] {processor.py:925} INFO - DAG(s) 'news_batch_pipeline' retrieved from /opt/airflow/dags/batch_pipeline_dag.py
+[2026-05-10T15:35:20.417+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:35:20.417+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T15:35:20.435+0000] {logging_mixin.py:190} INFO - [2026-05-10T15:35:20.435+0000] {dag.py:4180} INFO - Setting next_dagrun for news_batch_pipeline to 2026-05-10 15:00:00+00:00, run_after=2026-05-10 16:00:00+00:00
+[2026-05-10T15:35:20.454+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/batch_pipeline_dag.py took 0.118 seconds

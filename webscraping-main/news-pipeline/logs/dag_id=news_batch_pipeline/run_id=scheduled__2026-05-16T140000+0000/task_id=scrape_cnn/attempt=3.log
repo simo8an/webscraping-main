@@ -1,0 +1,298 @@
+[2026-05-16T15:45:56.214+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-16T15:45:56.320+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_cnn scheduled__2026-05-16T14:00:00+00:00 [queued]>
+[2026-05-16T15:45:56.404+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_cnn scheduled__2026-05-16T14:00:00+00:00 [queued]>
+[2026-05-16T15:45:56.426+0000] {taskinstance.py:2867} INFO - Starting attempt 3 of 3
+[2026-05-16T15:45:56.551+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): scrape_cnn> on 2026-05-16 14:00:00+00:00
+[2026-05-16T15:45:56.587+0000] {standard_task_runner.py:72} INFO - Started process 247 to run task
+[2026-05-16T15:45:56.608+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'scrape_cnn', 'scheduled__2026-05-16T14:00:00+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpd7r62igo']
+[2026-05-16T15:45:56.621+0000] {standard_task_runner.py:105} INFO - Job 11: Subtask scrape_cnn
+[2026-05-16T15:45:57.079+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.scrape_cnn scheduled__2026-05-16T14:00:00+00:00 [running]> on host 3075d89a6399
+[2026-05-16T15:45:58.327+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='scrape_cnn' AIRFLOW_CTX_EXECUTION_DATE='2026-05-16T14:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-16T14:00:00+00:00'
+[2026-05-16T15:45:58.360+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-16T15:45:58.684+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-16T15:45:58.702+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/project/scraper/scrapy_project && scrapy crawl cnn_spider']
+[2026-05-16T15:45:58.995+0000] {subprocess.py:99} INFO - Output:
+[2026-05-16T15:46:10.511+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:10 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: news_scraper)
+[2026-05-16T15:46:11.583+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:11 [scrapy.utils.log] INFO: Versions: lxml 5.2.0.0, libxml2 2.12.6, cssselect 1.4.0, parsel 1.11.0, w3lib 2.4.1, Twisted 26.4.0, Python 3.11.11 (main, Feb  4 2025, 04:55:09) [GCC 12.2.0], pyOpenSSL 24.3.0 (OpenSSL 3.2.2 4 Jun 2024), cryptography 42.0.8, Platform Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2026-05-16T15:46:11.602+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:11 [scrapy.addons] INFO: Enabled addons:
+[2026-05-16T15:46:11.608+0000] {subprocess.py:106} INFO - []
+[2026-05-16T15:46:11.617+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:11 [py.warnings] WARNING: /home/***/.local/lib/python3.11/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+[2026-05-16T15:46:11.624+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:11.630+0000] {subprocess.py:106} INFO - It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+[2026-05-16T15:46:11.637+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:11.645+0000] {subprocess.py:106} INFO - See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+[2026-05-16T15:46:11.658+0000] {subprocess.py:106} INFO -   return cls(crawler)
+[2026-05-16T15:46:11.663+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:11.971+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:11 [scrapy.extensions.telnet] INFO: Telnet Password: 4a8d578bd47034a2
+[2026-05-16T15:46:14.037+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [scrapy.middleware] INFO: Enabled extensions:
+[2026-05-16T15:46:14.041+0000] {subprocess.py:106} INFO - ['scrapy.extensions.corestats.CoreStats',
+[2026-05-16T15:46:14.048+0000] {subprocess.py:106} INFO -  'scrapy.extensions.telnet.TelnetConsole',
+[2026-05-16T15:46:14.054+0000] {subprocess.py:106} INFO -  'scrapy.extensions.memusage.MemoryUsage',
+[2026-05-16T15:46:14.056+0000] {subprocess.py:106} INFO -  'scrapy.extensions.logstats.LogStats']
+[2026-05-16T15:46:14.068+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [scrapy.crawler] INFO: Overridden settings:
+[2026-05-16T15:46:14.069+0000] {subprocess.py:106} INFO - {'BOT_NAME': 'news_scraper',
+[2026-05-16T15:46:14.071+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS': 4,
+[2026-05-16T15:46:14.073+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+[2026-05-16T15:46:14.074+0000] {subprocess.py:106} INFO -  'DOWNLOAD_DELAY': 2,
+[2026-05-16T15:46:14.075+0000] {subprocess.py:106} INFO -  'DOWNLOAD_TIMEOUT': 30,
+[2026-05-16T15:46:14.079+0000] {subprocess.py:106} INFO -  'LOG_LEVEL': 'INFO',
+[2026-05-16T15:46:14.082+0000] {subprocess.py:106} INFO -  'NEWSPIDER_MODULE': 'news_scraper.spiders',
+[2026-05-16T15:46:14.084+0000] {subprocess.py:106} INFO -  'RETRY_HTTP_CODES': [500, 502, 503, 504, 408, 429],
+[2026-05-16T15:46:14.085+0000] {subprocess.py:106} INFO -  'RETRY_TIMES': 3,
+[2026-05-16T15:46:14.087+0000] {subprocess.py:106} INFO -  'ROBOTSTXT_OBEY': True,
+[2026-05-16T15:46:14.088+0000] {subprocess.py:106} INFO -  'SPIDER_MODULES': ['news_scraper.spiders'],
+[2026-05-16T15:46:14.090+0000] {subprocess.py:106} INFO -  'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+[2026-05-16T15:46:14.091+0000] {subprocess.py:106} INFO -                '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+[2026-05-16T15:46:14.124+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [scrapy.core.downloader.handlers] ERROR: Loading "scrapy.core.downloader.handlers.http.HTTPDownloadHandler" for scheme "http"
+[2026-05-16T15:46:14.127+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-05-16T15:46:14.130+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/__init__.py", line 55, in _load_handler
+[2026-05-16T15:46:14.132+0000] {subprocess.py:106} INFO -     dhcls = load_object(path)
+[2026-05-16T15:46:14.134+0000] {subprocess.py:106} INFO -             ^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.135+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 79, in load_object
+[2026-05-16T15:46:14.136+0000] {subprocess.py:106} INFO -     mod = import_module(module)
+[2026-05-16T15:46:14.137+0000] {subprocess.py:106} INFO -           ^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.139+0000] {subprocess.py:106} INFO -   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+[2026-05-16T15:46:14.141+0000] {subprocess.py:106} INFO -     return _bootstrap._gcd_import(name[level:], package, level)
+[2026-05-16T15:46:14.146+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.148+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+[2026-05-16T15:46:14.150+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+[2026-05-16T15:46:14.152+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+[2026-05-16T15:46:14.153+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+[2026-05-16T15:46:14.154+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+[2026-05-16T15:46:14.156+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[2026-05-16T15:46:14.157+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http.py", line 2, in <module>
+[2026-05-16T15:46:14.158+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.handlers.http11 import (
+[2026-05-16T15:46:14.159+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http11.py", line 28, in <module>
+[2026-05-16T15:46:14.162+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.contextfactory import load_context_factory_from_settings
+[2026-05-16T15:46:14.164+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/contextfactory.py", line 5, in <module>
+[2026-05-16T15:46:14.166+0000] {subprocess.py:106} INFO -     from twisted.internet._sslverify import _setAcceptableProtocols
+[2026-05-16T15:46:14.167+0000] {subprocess.py:106} INFO - ImportError: cannot import name '_setAcceptableProtocols' from 'twisted.internet._sslverify' (/home/***/.local/lib/python3.11/site-packages/twisted/internet/_sslverify.py)
+[2026-05-16T15:46:14.169+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [scrapy.core.downloader.handlers] ERROR: Loading "scrapy.core.downloader.handlers.http.HTTPDownloadHandler" for scheme "https"
+[2026-05-16T15:46:14.170+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-05-16T15:46:14.171+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/__init__.py", line 55, in _load_handler
+[2026-05-16T15:46:14.172+0000] {subprocess.py:106} INFO -     dhcls = load_object(path)
+[2026-05-16T15:46:14.173+0000] {subprocess.py:106} INFO -             ^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.176+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 79, in load_object
+[2026-05-16T15:46:14.179+0000] {subprocess.py:106} INFO -     mod = import_module(module)
+[2026-05-16T15:46:14.181+0000] {subprocess.py:106} INFO -           ^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.183+0000] {subprocess.py:106} INFO -   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+[2026-05-16T15:46:14.184+0000] {subprocess.py:106} INFO -     return _bootstrap._gcd_import(name[level:], package, level)
+[2026-05-16T15:46:14.185+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.188+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+[2026-05-16T15:46:14.190+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+[2026-05-16T15:46:14.192+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+[2026-05-16T15:46:14.193+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+[2026-05-16T15:46:14.196+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+[2026-05-16T15:46:14.200+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[2026-05-16T15:46:14.202+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http.py", line 2, in <module>
+[2026-05-16T15:46:14.206+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.handlers.http11 import (
+[2026-05-16T15:46:14.207+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http11.py", line 28, in <module>
+[2026-05-16T15:46:14.208+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.contextfactory import load_context_factory_from_settings
+[2026-05-16T15:46:14.210+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/contextfactory.py", line 5, in <module>
+[2026-05-16T15:46:14.219+0000] {subprocess.py:106} INFO -     from twisted.internet._sslverify import _setAcceptableProtocols
+[2026-05-16T15:46:14.221+0000] {subprocess.py:106} INFO - ImportError: cannot import name '_setAcceptableProtocols' from 'twisted.internet._sslverify' (/home/***/.local/lib/python3.11/site-packages/twisted/internet/_sslverify.py)
+[2026-05-16T15:46:14.223+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [scrapy.core.downloader.handlers] ERROR: Loading "scrapy.core.downloader.handlers.s3.S3DownloadHandler" for scheme "s3"
+[2026-05-16T15:46:14.225+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-05-16T15:46:14.229+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/__init__.py", line 55, in _load_handler
+[2026-05-16T15:46:14.232+0000] {subprocess.py:106} INFO -     dhcls = load_object(path)
+[2026-05-16T15:46:14.241+0000] {subprocess.py:106} INFO -             ^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.246+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 79, in load_object
+[2026-05-16T15:46:14.250+0000] {subprocess.py:106} INFO -     mod = import_module(module)
+[2026-05-16T15:46:14.268+0000] {subprocess.py:106} INFO -           ^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.285+0000] {subprocess.py:106} INFO -   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+[2026-05-16T15:46:14.292+0000] {subprocess.py:106} INFO -     return _bootstrap._gcd_import(name[level:], package, level)
+[2026-05-16T15:46:14.297+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.299+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+[2026-05-16T15:46:14.302+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+[2026-05-16T15:46:14.305+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+[2026-05-16T15:46:14.309+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+[2026-05-16T15:46:14.316+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+[2026-05-16T15:46:14.319+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[2026-05-16T15:46:14.322+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/s3.py", line 1, in <module>
+[2026-05-16T15:46:14.330+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.handlers.http import HTTPDownloadHandler
+[2026-05-16T15:46:14.337+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http.py", line 2, in <module>
+[2026-05-16T15:46:14.339+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.handlers.http11 import (
+[2026-05-16T15:46:14.357+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http11.py", line 28, in <module>
+[2026-05-16T15:46:14.359+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.contextfactory import load_context_factory_from_settings
+[2026-05-16T15:46:14.362+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/contextfactory.py", line 5, in <module>
+[2026-05-16T15:46:14.364+0000] {subprocess.py:106} INFO -     from twisted.internet._sslverify import _setAcceptableProtocols
+[2026-05-16T15:46:14.365+0000] {subprocess.py:106} INFO - ImportError: cannot import name '_setAcceptableProtocols' from 'twisted.internet._sslverify' (/home/***/.local/lib/python3.11/site-packages/twisted/internet/_sslverify.py)
+[2026-05-16T15:46:14.388+0000] {subprocess.py:106} INFO - Unhandled error in Deferred:
+[2026-05-16T15:46:14.391+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [twisted] CRITICAL: Unhandled error in Deferred:
+[2026-05-16T15:46:14.396+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.400+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-05-16T15:46:14.406+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/twisted/internet/defer.py", line 1838, in _inlineCallbacks
+[2026-05-16T15:46:14.413+0000] {subprocess.py:106} INFO -     result = context.run(gen.send, result)
+[2026-05-16T15:46:14.417+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/crawler.py", line 158, in crawl
+[2026-05-16T15:46:14.419+0000] {subprocess.py:106} INFO -     self.engine = self._create_engine()
+[2026-05-16T15:46:14.422+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/crawler.py", line 172, in _create_engine
+[2026-05-16T15:46:14.426+0000] {subprocess.py:106} INFO -     return ExecutionEngine(self, lambda _: self.stop())
+[2026-05-16T15:46:14.430+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/engine.py", line 100, in __init__
+[2026-05-16T15:46:14.434+0000] {subprocess.py:106} INFO -     self.downloader: Downloader = downloader_cls(crawler)
+[2026-05-16T15:46:14.437+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/__init__.py", line 97, in __init__
+[2026-05-16T15:46:14.439+0000] {subprocess.py:106} INFO -     DownloaderMiddlewareManager.from_crawler(crawler)
+[2026-05-16T15:46:14.444+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/middleware.py", line 90, in from_crawler
+[2026-05-16T15:46:14.448+0000] {subprocess.py:106} INFO -     return cls.from_settings(crawler.settings, crawler)
+[2026-05-16T15:46:14.451+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/middleware.py", line 67, in from_settings
+[2026-05-16T15:46:14.453+0000] {subprocess.py:106} INFO -     mw = create_instance(mwcls, settings, crawler)
+[2026-05-16T15:46:14.457+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 188, in create_instance
+[2026-05-16T15:46:14.459+0000] {subprocess.py:106} INFO -     instance = objcls.from_crawler(crawler, *args, **kwargs)
+[2026-05-16T15:46:14.462+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 157, in from_crawler
+[2026-05-16T15:46:14.465+0000] {subprocess.py:106} INFO -     return cls(crawler.settings)
+[2026-05-16T15:46:14.469+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 150, in __init__
+[2026-05-16T15:46:14.471+0000] {subprocess.py:106} INFO -     self.exceptions_to_retry = tuple(
+[2026-05-16T15:46:14.474+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 151, in <genexpr>
+[2026-05-16T15:46:14.477+0000] {subprocess.py:106} INFO -     load_object(x) if isinstance(x, str) else x
+[2026-05-16T15:46:14.483+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 79, in load_object
+[2026-05-16T15:46:14.489+0000] {subprocess.py:106} INFO -     mod = import_module(module)
+[2026-05-16T15:46:14.492+0000] {subprocess.py:106} INFO -   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+[2026-05-16T15:46:14.497+0000] {subprocess.py:106} INFO -     return _bootstrap._gcd_import(name[level:], package, level)
+[2026-05-16T15:46:14.501+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+[2026-05-16T15:46:14.504+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.507+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+[2026-05-16T15:46:14.510+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.513+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+[2026-05-16T15:46:14.521+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.522+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+[2026-05-16T15:46:14.524+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.526+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+[2026-05-16T15:46:14.528+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.530+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[2026-05-16T15:46:14.532+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.533+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http11.py", line 28, in <module>
+[2026-05-16T15:46:14.534+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.contextfactory import load_context_factory_from_settings
+[2026-05-16T15:46:14.535+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/contextfactory.py", line 5, in <module>
+[2026-05-16T15:46:14.537+0000] {subprocess.py:106} INFO -     from twisted.internet._sslverify import _setAcceptableProtocols
+[2026-05-16T15:46:14.539+0000] {subprocess.py:106} INFO - builtins.ImportError: cannot import name '_setAcceptableProtocols' from 'twisted.internet._sslverify' (/home/***/.local/lib/python3.11/site-packages/twisted/internet/_sslverify.py)
+[2026-05-16T15:46:14.541+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.542+0000] {subprocess.py:106} INFO - 2026-05-16 15:46:14 [twisted] CRITICAL:
+[2026-05-16T15:46:14.544+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-05-16T15:46:14.546+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 147, in __init__
+[2026-05-16T15:46:14.547+0000] {subprocess.py:106} INFO -     self.exceptions_to_retry = self.__getattribute__("EXCEPTIONS_TO_RETRY")
+[2026-05-16T15:46:14.549+0000] {subprocess.py:106} INFO -                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.550+0000] {subprocess.py:106} INFO - AttributeError: 'RetryMiddleware' object has no attribute 'EXCEPTIONS_TO_RETRY'
+[2026-05-16T15:46:14.553+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.554+0000] {subprocess.py:106} INFO - During handling of the above exception, another exception occurred:
+[2026-05-16T15:46:14.556+0000] {subprocess.py:106} INFO - 
+[2026-05-16T15:46:14.558+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-05-16T15:46:14.559+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/twisted/internet/defer.py", line 1838, in _inlineCallbacks
+[2026-05-16T15:46:14.562+0000] {subprocess.py:106} INFO -     result = context.run(gen.send, result)
+[2026-05-16T15:46:14.564+0000] {subprocess.py:106} INFO -              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.567+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/crawler.py", line 158, in crawl
+[2026-05-16T15:46:14.568+0000] {subprocess.py:106} INFO -     self.engine = self._create_engine()
+[2026-05-16T15:46:14.570+0000] {subprocess.py:106} INFO -                   ^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.572+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/crawler.py", line 172, in _create_engine
+[2026-05-16T15:46:14.573+0000] {subprocess.py:106} INFO -     return ExecutionEngine(self, lambda _: self.stop())
+[2026-05-16T15:46:14.575+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.577+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/engine.py", line 100, in __init__
+[2026-05-16T15:46:14.579+0000] {subprocess.py:106} INFO -     self.downloader: Downloader = downloader_cls(crawler)
+[2026-05-16T15:46:14.581+0000] {subprocess.py:106} INFO -                                   ^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.583+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/__init__.py", line 97, in __init__
+[2026-05-16T15:46:14.586+0000] {subprocess.py:106} INFO -     DownloaderMiddlewareManager.from_crawler(crawler)
+[2026-05-16T15:46:14.589+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/middleware.py", line 90, in from_crawler
+[2026-05-16T15:46:14.591+0000] {subprocess.py:106} INFO -     return cls.from_settings(crawler.settings, crawler)
+[2026-05-16T15:46:14.594+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.597+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/middleware.py", line 67, in from_settings
+[2026-05-16T15:46:14.600+0000] {subprocess.py:106} INFO -     mw = create_instance(mwcls, settings, crawler)
+[2026-05-16T15:46:14.602+0000] {subprocess.py:106} INFO -          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.604+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 188, in create_instance
+[2026-05-16T15:46:14.607+0000] {subprocess.py:106} INFO -     instance = objcls.from_crawler(crawler, *args, **kwargs)
+[2026-05-16T15:46:14.609+0000] {subprocess.py:106} INFO -                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.611+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 157, in from_crawler
+[2026-05-16T15:46:14.614+0000] {subprocess.py:106} INFO -     return cls(crawler.settings)
+[2026-05-16T15:46:14.617+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.621+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 150, in __init__
+[2026-05-16T15:46:14.623+0000] {subprocess.py:106} INFO -     self.exceptions_to_retry = tuple(
+[2026-05-16T15:46:14.626+0000] {subprocess.py:106} INFO -                                ^^^^^^
+[2026-05-16T15:46:14.629+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/downloadermiddlewares/retry.py", line 151, in <genexpr>
+[2026-05-16T15:46:14.631+0000] {subprocess.py:106} INFO -     load_object(x) if isinstance(x, str) else x
+[2026-05-16T15:46:14.633+0000] {subprocess.py:106} INFO -     ^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.636+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/utils/misc.py", line 79, in load_object
+[2026-05-16T15:46:14.637+0000] {subprocess.py:106} INFO -     mod = import_module(module)
+[2026-05-16T15:46:14.639+0000] {subprocess.py:106} INFO -           ^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.641+0000] {subprocess.py:106} INFO -   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+[2026-05-16T15:46:14.643+0000] {subprocess.py:106} INFO -     return _bootstrap._gcd_import(name[level:], package, level)
+[2026-05-16T15:46:14.645+0000] {subprocess.py:106} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-05-16T15:46:14.647+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+[2026-05-16T15:46:14.649+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+[2026-05-16T15:46:14.651+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+[2026-05-16T15:46:14.653+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+[2026-05-16T15:46:14.655+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+[2026-05-16T15:46:14.656+0000] {subprocess.py:106} INFO -   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[2026-05-16T15:46:14.658+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/handlers/http11.py", line 28, in <module>
+[2026-05-16T15:46:14.661+0000] {subprocess.py:106} INFO -     from scrapy.core.downloader.contextfactory import load_context_factory_from_settings
+[2026-05-16T15:46:14.664+0000] {subprocess.py:106} INFO -   File "/home/***/.local/lib/python3.11/site-packages/scrapy/core/downloader/contextfactory.py", line 5, in <module>
+[2026-05-16T15:46:14.667+0000] {subprocess.py:106} INFO -     from twisted.internet._sslverify import _setAcceptableProtocols
+[2026-05-16T15:46:14.669+0000] {subprocess.py:106} INFO - ImportError: cannot import name '_setAcceptableProtocols' from 'twisted.internet._sslverify' (/home/***/.local/lib/python3.11/site-packages/twisted/internet/_sslverify.py)
+[2026-05-16T15:46:14.938+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-05-16T15:46:15.010+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-16T15:46:15.027+0000] {taskinstance.py:1226} INFO - Marking task as FAILED. dag_id=news_batch_pipeline, task_id=scrape_cnn, run_id=scheduled__2026-05-16T14:00:00+00:00, execution_date=20260516T140000, start_date=20260516T154556, end_date=20260516T154615
+[2026-05-16T15:46:15.136+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-16T15:46:15.140+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 11 for task scrape_cnn (Bash command failed. The command returned a non-zero exit code 1.; 247)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-16T15:46:15.189+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-05-16T15:46:15.304+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-16T15:46:15.313+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

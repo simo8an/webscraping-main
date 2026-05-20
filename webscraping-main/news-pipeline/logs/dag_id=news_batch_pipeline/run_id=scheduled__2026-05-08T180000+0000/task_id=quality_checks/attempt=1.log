@@ -1,0 +1,18 @@
+[2026-05-08T19:13:37.857+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-08T19:13:37.882+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.quality_checks scheduled__2026-05-08T18:00:00+00:00 [queued]>
+[2026-05-08T19:13:37.892+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.quality_checks scheduled__2026-05-08T18:00:00+00:00 [queued]>
+[2026-05-08T19:13:37.894+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-08T19:13:37.909+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): quality_checks> on 2026-05-08 18:00:00+00:00
+[2026-05-08T19:13:37.916+0000] {standard_task_runner.py:72} INFO - Started process 18544 to run task
+[2026-05-08T19:13:37.920+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'quality_checks', 'scheduled__2026-05-08T18:00:00+00:00', '--job-id', '201', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpq3lksx3x']
+[2026-05-08T19:13:37.924+0000] {standard_task_runner.py:105} INFO - Job 201: Subtask quality_checks
+[2026-05-08T19:13:37.993+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.quality_checks scheduled__2026-05-08T18:00:00+00:00 [running]> on host f80ddb593c73
+[2026-05-08T19:13:38.098+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='quality_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-05-08T18:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-08T18:00:00+00:00'
+[2026-05-08T19:13:38.101+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-08T19:13:45.872+0000] {checks.py:175} ERROR - Cannot run quality checks: no Silver data available
+[2026-05-08T19:13:45.920+0000] {python.py:240} INFO - Done. Returned value was: []
+[2026-05-08T19:13:45.997+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-05-08T19:13:46.000+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=news_batch_pipeline, task_id=quality_checks, run_id=scheduled__2026-05-08T18:00:00+00:00, execution_date=20260508T180000, start_date=20260508T191337, end_date=20260508T191346
+[2026-05-08T19:13:46.143+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-08T19:13:46.233+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-08T19:13:46.240+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

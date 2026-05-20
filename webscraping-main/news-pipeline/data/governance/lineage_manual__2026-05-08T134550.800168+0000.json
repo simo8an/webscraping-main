@@ -1,0 +1,28 @@
+{
+  "run_id": "manual__2026-05-08T13:45:50.800168+00:00",
+  "timestamp": "2026-05-08T13:59:49.510102+00:00",
+  "source_files": [
+    "bronze/bbc",
+    "bronze/cnn"
+  ],
+  "output_files": [
+    "silver/bbc",
+    "silver/cnn",
+    "gold/articles_per_day",
+    "gold/articles_per_source",
+    "gold/articles_per_category",
+    "gold/top_keywords"
+  ],
+  "transformations": [
+    "strip_html",
+    "normalize_whitespace",
+    "deduplicate",
+    "aggregate"
+  ],
+  "row_counts": {
+    "input": 534,
+    "output": 270,
+    "dropped": 264
+  },
+  "quality_checks": {}
+}

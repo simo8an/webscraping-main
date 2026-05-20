@@ -1,0 +1,80 @@
+[2026-05-07T23:18:58.959+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T23:18:58.990+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_cnn manual__2026-05-07T23:18:57+00:00 [queued]>
+[2026-05-07T23:18:59.005+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: news_batch_pipeline.scrape_cnn manual__2026-05-07T23:18:57+00:00 [queued]>
+[2026-05-07T23:18:59.009+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-05-07T23:18:59.032+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): scrape_cnn> on 2026-05-07 23:18:57+00:00
+[2026-05-07T23:18:59.043+0000] {standard_task_runner.py:72} INFO - Started process 250 to run task
+[2026-05-07T23:18:59.049+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'news_batch_pipeline', 'scrape_cnn', 'manual__2026-05-07T23:18:57+00:00', '--job-id', '37', '--raw', '--subdir', 'DAGS_FOLDER/batch_pipeline_dag.py', '--cfg-path', '/tmp/tmpnvdgy8ox']
+[2026-05-07T23:18:59.054+0000] {standard_task_runner.py:105} INFO - Job 37: Subtask scrape_cnn
+[2026-05-07T23:18:59.174+0000] {task_command.py:467} INFO - Running <TaskInstance: news_batch_pipeline.scrape_cnn manual__2026-05-07T23:18:57+00:00 [running]> on host 0efc5f0ea6d1
+[2026-05-07T23:18:59.342+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='news_pipeline' AIRFLOW_CTX_DAG_ID='news_batch_pipeline' AIRFLOW_CTX_TASK_ID='scrape_cnn' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T23:18:57+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-07T23:18:57+00:00'
+[2026-05-07T23:18:59.347+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-05-07T23:18:59.370+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-05-07T23:18:59.373+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/project/scraper/scrapy_project && scrapy crawl cnn_spider']
+[2026-05-07T23:18:59.389+0000] {subprocess.py:99} INFO - Output:
+[2026-05-07T23:19:01.861+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:01 [scrapy.utils.log] INFO: Scrapy 2.11.2 started (bot: news_scraper)
+[2026-05-07T23:19:01.864+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:01 [scrapy.utils.log] INFO: Versions: lxml 5.2.0.0, libxml2 2.12.6, cssselect 1.4.0, parsel 1.11.0, w3lib 2.4.1, Twisted 25.5.0, Python 3.11.11 (main, Feb  4 2025, 04:55:09) [GCC 12.2.0], pyOpenSSL 24.3.0 (OpenSSL 3.2.2 4 Jun 2024), cryptography 42.0.8, Platform Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2026-05-07T23:19:01.869+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:01 [scrapy.addons] INFO: Enabled addons:
+[2026-05-07T23:19:01.871+0000] {subprocess.py:106} INFO - []
+[2026-05-07T23:19:01.872+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:01 [py.warnings] WARNING: /home/***/.local/lib/python3.11/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+[2026-05-07T23:19:01.875+0000] {subprocess.py:106} INFO - 
+[2026-05-07T23:19:01.876+0000] {subprocess.py:106} INFO - It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+[2026-05-07T23:19:01.879+0000] {subprocess.py:106} INFO - 
+[2026-05-07T23:19:01.880+0000] {subprocess.py:106} INFO - See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+[2026-05-07T23:19:01.882+0000] {subprocess.py:106} INFO -   return cls(crawler)
+[2026-05-07T23:19:01.884+0000] {subprocess.py:106} INFO - 
+[2026-05-07T23:19:01.896+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:01 [scrapy.extensions.telnet] INFO: Telnet Password: 335b5ea35223d288
+[2026-05-07T23:19:02.257+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.middleware] INFO: Enabled extensions:
+[2026-05-07T23:19:02.259+0000] {subprocess.py:106} INFO - ['scrapy.extensions.corestats.CoreStats',
+[2026-05-07T23:19:02.260+0000] {subprocess.py:106} INFO -  'scrapy.extensions.telnet.TelnetConsole',
+[2026-05-07T23:19:02.262+0000] {subprocess.py:106} INFO -  'scrapy.extensions.memusage.MemoryUsage',
+[2026-05-07T23:19:02.264+0000] {subprocess.py:106} INFO -  'scrapy.extensions.logstats.LogStats']
+[2026-05-07T23:19:02.266+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.crawler] INFO: Overridden settings:
+[2026-05-07T23:19:02.268+0000] {subprocess.py:106} INFO - {'BOT_NAME': 'news_scraper',
+[2026-05-07T23:19:02.269+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS': 4,
+[2026-05-07T23:19:02.271+0000] {subprocess.py:106} INFO -  'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+[2026-05-07T23:19:02.273+0000] {subprocess.py:106} INFO -  'DOWNLOAD_DELAY': 2,
+[2026-05-07T23:19:02.275+0000] {subprocess.py:106} INFO -  'DOWNLOAD_TIMEOUT': 30,
+[2026-05-07T23:19:02.276+0000] {subprocess.py:106} INFO -  'LOG_LEVEL': 'INFO',
+[2026-05-07T23:19:02.279+0000] {subprocess.py:106} INFO -  'NEWSPIDER_MODULE': 'news_scraper.spiders',
+[2026-05-07T23:19:02.281+0000] {subprocess.py:106} INFO -  'RETRY_HTTP_CODES': [500, 502, 503, 504, 408, 429],
+[2026-05-07T23:19:02.283+0000] {subprocess.py:106} INFO -  'RETRY_TIMES': 3,
+[2026-05-07T23:19:02.285+0000] {subprocess.py:106} INFO -  'ROBOTSTXT_OBEY': True,
+[2026-05-07T23:19:02.287+0000] {subprocess.py:106} INFO -  'SPIDER_MODULES': ['news_scraper.spiders'],
+[2026-05-07T23:19:02.289+0000] {subprocess.py:106} INFO -  'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+[2026-05-07T23:19:02.290+0000] {subprocess.py:106} INFO -                '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+[2026-05-07T23:19:02.374+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.middleware] INFO: Enabled downloader middlewares:
+[2026-05-07T23:19:02.376+0000] {subprocess.py:106} INFO - ['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+[2026-05-07T23:19:02.378+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.robotstxt.RobotsTxtMiddleware',
+[2026-05-07T23:19:02.380+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+[2026-05-07T23:19:02.381+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+[2026-05-07T23:19:02.383+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+[2026-05-07T23:19:02.385+0000] {subprocess.py:106} INFO -  'news_scraper.middlewares.RotateUserAgentMiddleware',
+[2026-05-07T23:19:02.387+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+[2026-05-07T23:19:02.389+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+[2026-05-07T23:19:02.390+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+[2026-05-07T23:19:02.392+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+[2026-05-07T23:19:02.394+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+[2026-05-07T23:19:02.396+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+[2026-05-07T23:19:02.398+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+[2026-05-07T23:19:02.400+0000] {subprocess.py:106} INFO -  'scrapy.downloadermiddlewares.stats.DownloaderStats']
+[2026-05-07T23:19:02.402+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.middleware] INFO: Enabled spider middlewares:
+[2026-05-07T23:19:02.404+0000] {subprocess.py:106} INFO - ['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+[2026-05-07T23:19:02.406+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.referer.RefererMiddleware',
+[2026-05-07T23:19:02.408+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+[2026-05-07T23:19:02.410+0000] {subprocess.py:106} INFO -  'scrapy.spidermiddlewares.depth.DepthMiddleware']
+[2026-05-07T23:19:02.412+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.middleware] INFO: Enabled item pipelines:
+[2026-05-07T23:19:02.414+0000] {subprocess.py:106} INFO - ['news_scraper.pipelines.ArticleValidationPipeline',
+[2026-05-07T23:19:02.416+0000] {subprocess.py:106} INFO -  'news_scraper.pipelines.ArticleStoragePipeline']
+[2026-05-07T23:19:02.418+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.core.engine] INFO: Spider opened
+[2026-05-07T23:19:02.420+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+[2026-05-07T23:19:02.422+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:02 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+[2026-05-07T23:19:13.391+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:13 [news_scraper.spiders.base_spider] ERROR: Article request failed: https://www.lendingtree.com/?splitterid=home-equity&cproduct=he&cchannel=content&csource=cnn&cmethod=heform&ccreative=cashoutoptions_housemoneystack&placement_name=sectionfronts&ad_headline=cashoutoptions&ad_image_name=housemoneystack&ctype=sectionfronts&bdst=revshare&mtaid=AC53E&esourceid=6348616 - Ignoring non-200 response
+[2026-05-07T23:19:14.487+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:14 [news_scraper.pipelines] INFO: Stored article: Some on-air claims about Dominion Voting Systems w -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/cnn/2026/05/07/3b80d03d-5f1c-4b07-961d-84e22f9447f9.json
+[2026-05-07T23:19:19.963+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:19 [news_scraper.pipelines] INFO: Stored article: Review: 'Barry' takes a whack at its farewell seas -> /opt/***/project/scraper/scrapy_project/news_scraper/../../../data/bronze/cnn/2026/05/07/04e34e48-f9e2-497c-a7ed-d47bb743e330.json
+[2026-05-07T23:19:22.783+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:22 [newspaper.network] INFO: Using requests library for http requests (alternative cloudscraper library is recommended for bypassing Cloudflare protection)
+[2026-05-07T23:19:22.825+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:22 [news_scraper.spiders.base_spider] WARNING: newspaper4k failed for https://www.cnn.com/videos/tech/2024/01/11/social-media-protection-orig-contd-nn.cnn: 'Article' object has no attribute 'set_html'
+[2026-05-07T23:19:22.826+0000] {subprocess.py:106} INFO - 2026-05-07 23:19:22 [news_scraper.spiders.base_spider] WARNING: Failed to extract content for https://www.cnn.com/videos/tech/2024/01/11/social-media-protection-orig-contd-nn.cnn
+[2026-05-07T23:20:02.416+0000] {subprocess.py:106} INFO - 2026-05-07 23:20:02 [scrapy.extensions.logstats] INFO: Crawled 13 pages (at 13 pages/min), scraped 2 items (at 2 items/min)
+[2026-05-07T23:21:02.416+0000] {subprocess.py:106} INFO - 2026-05-07 23:21:02 [scrapy.extensions.logstats] INFO: Crawled 13 pages (at 0 pages/min), scraped 2 items (at 0 items/min)
+[2026-05-07T23:22:02.415+0000] {subprocess.py:106} INFO - 2026-05-07 23:22:02 [scrapy.extensions.logstats] INFO: Crawled 13 pages (at 0 pages/min), scraped 2 items (at 0 items/min)
